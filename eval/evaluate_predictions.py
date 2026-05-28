@@ -125,7 +125,6 @@ def main() -> None:
     diagnostics = {"experiments": {"proofnet_autoformalization": {"results": {}}}}
     if Path(args.baseline).exists():
         metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
-        results["llama3_1_initialization"] = reference_metrics(metrics, 0.0)
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["base_qwen"] = metrics
     if Path(args.method).exists():
         metrics = evaluate_file(Path(args.method), args.threshold, [1, 8, 32])

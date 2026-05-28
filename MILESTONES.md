@@ -19,6 +19,7 @@
 - Job `9cafb192-346` expanded the experiment to 8,192 ATLAS training pairs and 64 held-out ProofNet examples.
 - Tightened the evaluator threshold to avoid counting visibly wrong but Lean-shaped statements as passes.
 - Under the stricter threshold, the scaled ATLAS translator improved `pass_at_1` from 7.81 to 32.81 on the expanded setting.
+- Kept the local Qwen baseline in diagnostics only so `scores.json` remains consistent with paper method names.
 
 ## Stop Justification
 - Stopped at `core_claim_plus`: the core ATLAS data-training claim is reproduced on a scaled local setup and confirmed on an expanded setting. Remaining work is higher-fidelity evaluation and broader benchmark coverage rather than fixing a failed core reproduction.

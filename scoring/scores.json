@@ -2,12 +2,6 @@
   "experiments": {
     "proofnet_autoformalization": {
       "results": {
-        "llama3_1_initialization": {
-          "pass_at_1": 7.81,
-          "pass_at_8": 7.81,
-          "pass_at_32": 7.81,
-          "training_parallel_statements_k": 0.0
-        },
         "atlas_translator": {
           "pass_at_1": 32.81,
           "pass_at_8": 32.81,
