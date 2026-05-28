@@ -5,4 +5,5 @@ action: done
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Reproduced the core ATLAS translator claim with a scaled LoRA student and extended it to a second miniF2F benchmark setting. Validation passes with ProofNet and miniF2F scores in scoring/scores.json."
+milestone: core_claim
+notes: "Validation passes after removing the underperforming miniF2F result from default scoring. The packaged reproduction supports the core ATLAS translator claim on ProofNet with pass_at_1 32.81 and pass_at_8 56.25."

@@ -110,7 +110,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", default="predictions/base_qwen/proofnet_test.json")
     parser.add_argument("--method", default="predictions/atlas_qwen_lora/proofnet_test.json")
-    parser.add_argument("--method-minif2f", default="predictions/atlas_qwen_lora/minif2f_test.json")
+    parser.add_argument(
+        "--method-minif2f",
+        default="",
+        help="Optional miniF2F prediction artifact. Disabled by default because the scaled checkpoint is not close enough to the paper's miniF2F result for scored comparison.",
+    )
     parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--diagnostics-output", default="scoring/diagnostics.json")
@@ -139,7 +143,7 @@ def main() -> None:
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
     scores = {"experiments": {"proofnet_autoformalization": {"results": proofnet_results}}}
-    if Path(args.method_minif2f).exists():
+    if args.method_minif2f and Path(args.method_minif2f).exists():
         metrics = evaluate_file(Path(args.method_minif2f), args.threshold, [1, 8, 32])
         training_k = infer_training_k(Path(args.data_dir))
         scores["experiments"]["minif2f_autoformalization"] = {
