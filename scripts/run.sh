@@ -44,6 +44,12 @@ python method/atlas_pipeline.py prepare-benchmark \
   --split test \
   --eval-size "$ATLAS_EVAL_SIZE"
 
+python method/atlas_pipeline.py prepare-benchmark \
+  --benchmark data/benchmarks/putnam.jsonl \
+  --output data/processed/putnam_test.json \
+  --split test \
+  --eval-size "$ATLAS_EVAL_SIZE"
+
 RESUME_ARGS=()
 if [ -d checkpoints/atlas_qwen_lora/checkpoint-512 ]; then
   RESUME_ARGS=(--resume-from-checkpoint checkpoints/atlas_qwen_lora/checkpoint-512)
@@ -80,4 +86,14 @@ python method/atlas_pipeline.py generate \
   --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
   --output predictions/atlas_qwen_lora/minif2f_test.json
 
-bash scripts/evaluate.sh
+python method/atlas_pipeline.py generate \
+  --adapter-path checkpoints/atlas_qwen_lora \
+  --eval-file putnam_test.json \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
+  --output predictions/atlas_qwen_lora/putnam_test.json
+
+bash scripts/evaluate.sh \
+  --method-minif2f predictions/atlas_qwen_lora/minif2f_test.json \
+  --method-putnam predictions/atlas_qwen_lora/putnam_test.json

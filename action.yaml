@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Continue the actual ATLAS NL-to-Lean LoRA training pipeline on 32.768k released ATLAS pairs, then regenerate ProofNet and miniF2F 8-candidate artifacts and evaluate ProofNet scores. Standalone entrypoints now force offline HF behavior."
+notes: "Continue the actual ATLAS NL-to-Lean LoRA training pipeline on 32.768k released ATLAS pairs, then regenerate ProofNet, miniF2F, and PutnamBench 8-candidate artifacts. ProofNet remains the scored target; miniF2F and PutnamBench are diagnostics for possible core_claim_plus."

@@ -35,3 +35,4 @@ fi
 
 cp method/ATLAS/benchmarks/proofnet.jsonl data/benchmarks/proofnet.jsonl
 cp method/ATLAS/benchmarks/minif2f.jsonl data/benchmarks/minif2f.jsonl
+cp method/ATLAS/benchmarks/putnam.jsonl data/benchmarks/putnam.jsonl

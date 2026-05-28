@@ -115,6 +115,16 @@ def main() -> None:
         default="",
         help="Optional miniF2F prediction artifact. Disabled by default because the scaled checkpoint is not close enough to the paper's miniF2F result for scored comparison.",
     )
+    parser.add_argument(
+        "--method-putnam",
+        default="",
+        help="Optional PutnamBench prediction artifact. Reported in diagnostics by default.",
+    )
+    parser.add_argument(
+        "--score-optional-benchmarks",
+        action="store_true",
+        help="Also write optional benchmark artifacts to scoring/scores.json. Use only after confirming the run supports the additional paper setting.",
+    )
     parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--diagnostics-output", default="scoring/diagnostics.json")
@@ -131,6 +141,7 @@ def main() -> None:
         "experiments": {
             "proofnet_autoformalization": {"results": {}},
             "minif2f_autoformalization": {"results": {}},
+            "putnambench_autoformalization": {"results": {}},
         }
     }
     if Path(args.baseline).exists():
@@ -146,10 +157,19 @@ def main() -> None:
     if args.method_minif2f and Path(args.method_minif2f).exists():
         metrics = evaluate_file(Path(args.method_minif2f), args.threshold, [1, 8, 32])
         training_k = infer_training_k(Path(args.data_dir))
-        scores["experiments"]["minif2f_autoformalization"] = {
-            "results": {"atlas_translator": reference_metrics(metrics, training_k)}
-        }
+        if args.score_optional_benchmarks:
+            scores["experiments"]["minif2f_autoformalization"] = {
+                "results": {"atlas_translator": reference_metrics(metrics, training_k)}
+            }
         diagnostics["experiments"]["minif2f_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
+    if args.method_putnam and Path(args.method_putnam).exists():
+        metrics = evaluate_file(Path(args.method_putnam), args.threshold, [1, 8, 32])
+        training_k = infer_training_k(Path(args.data_dir))
+        if args.score_optional_benchmarks:
+            scores["experiments"]["putnambench_autoformalization"] = {
+                "results": {"atlas_translator": reference_metrics(metrics, training_k)}
+            }
+        diagnostics["experiments"]["putnambench_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
     write_json(Path(args.output), scores)
     write_json(Path(args.diagnostics_output), diagnostics)
     print(json.dumps(scores, indent=2))
