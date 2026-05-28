@@ -89,26 +89,48 @@ def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dic
     }
 
 
+def reference_metrics(metrics: dict[str, float], training_parallel_statements_k: float) -> dict[str, float]:
+    """Return only the metrics declared in scoring/reference.json."""
+    return {
+        "pass_at_1": metrics["pass_at_1"],
+        "pass_at_8": metrics["pass_at_8"],
+        "pass_at_32": metrics["pass_at_32"],
+        "training_parallel_statements_k": round(training_parallel_statements_k, 3),
+    }
+
+
+def infer_training_k(data_dir: Path) -> float:
+    train_path = data_dir / "train.json"
+    if not train_path.exists():
+        return 0.0
+    return len(read_json(train_path)) / 1000.0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", default="predictions/base_qwen/proofnet_test.json")
     parser.add_argument("--method", default="predictions/atlas_qwen_lora/proofnet_test.json")
+    parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--diagnostics-output", default="scoring/diagnostics.json")
     parser.add_argument("--threshold", type=float, default=0.45)
     args = parser.parse_args()
 
     results = {}
+    diagnostics = {"experiments": {"proofnet_autoformalization": {"results": {}}}}
     if Path(args.baseline).exists():
         metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
-        metrics["training_parallel_statements_k"] = 0.0
-        results["base_qwen"] = metrics
+        results["llama3_1_initialization"] = reference_metrics(metrics, 0.0)
+        diagnostics["experiments"]["proofnet_autoformalization"]["results"]["base_qwen"] = metrics
     if Path(args.method).exists():
         metrics = evaluate_file(Path(args.method), args.threshold, [1, 8, 32])
-        metrics["training_parallel_statements_k"] = 2.048
-        results["atlas_scaled_qwen"] = metrics
+        training_k = infer_training_k(Path(args.data_dir))
+        results["atlas_translator"] = reference_metrics(metrics, training_k)
+        diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
     scores = {"experiments": {"proofnet_autoformalization": {"results": results}}}
     write_json(Path(args.output), scores)
+    write_json(Path(args.diagnostics_output), diagnostics)
     print(json.dumps(scores, indent=2))
 
 

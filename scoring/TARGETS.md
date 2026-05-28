@@ -12,4 +12,4 @@ Tests whether a system translates held-out natural-language theorem statements i
 Tracks whether the improvement is data-efficient rather than obtained by scaling to substantially more parallel training data than the paper emphasizes.
 
 - **Metric**: `training_parallel_statements_k` (lower is better, subject to maintaining pass@k).
-- **How to run**: the evaluator records this from the run configuration when writing `scoring/scores.json`.
+- **How to run**: the evaluator infers this from `data/processed/train.json` when writing `scoring/scores.json`.

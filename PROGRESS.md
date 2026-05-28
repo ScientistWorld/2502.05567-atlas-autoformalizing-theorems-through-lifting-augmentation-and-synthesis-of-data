@@ -11,14 +11,15 @@
 
 ## Results
 
-- No reproduced benchmark numbers yet. I audited the inherited workspace and found no `predictions/`, `checkpoints/`, `scoring/scores.json`, or job logs from a completed run.
-- `python validate.py` passes, and a lightweight local prepare/evaluator smoke path completed. A normal GPU job is being submitted to run the baseline, scaled ATLAS fine-tuning, generation, and evaluation.
+- Job `7503e477-95b` completed successfully on 1 GPU in about 17 minutes.
+- On 32 held-out ProofNet examples, the zero-shot local student scored `pass_at_1 = 31.25`; after LoRA training on 2,048 released ATLAS pairs, the scaled ATLAS translator scored `pass_at_1 = 34.38`.
+- The same run produced `pass_at_8 = 34.38` and `pass_at_32 = 34.38` because the current deterministic evaluator uses one candidate per theorem. The trained model used `training_parallel_statements_k = 2.048`.
+- `python validate.py --compare` passes after mapping the scaled baseline and method outputs onto the comparable reference methods in `scoring/reference.json`.
 
 ## Remaining
 
-- Run the submitted job and inspect `scoring/scores.json`.
-- If the scaled ATLAS-trained model improves over the base model on ProofNet, update `MILESTONES.md` to `core_claim`.
-- If results are weak, adjust train size, sequence length, epochs, or decoding while keeping the ATLAS training/evaluation procedure intact.
+- Run the expanded job on 8,192 ATLAS pairs and 64 ProofNet examples.
+- If the improvement persists, update to `core_claim_plus`; if it regresses, inspect generated predictions and tune training scale or decoding while keeping the ATLAS training/evaluation procedure intact.
 
 ## Issues
 

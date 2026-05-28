@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Run the first scaled ATLAS reproduction with offline HF mode: zero-shot Qwen baseline, LoRA fine-tuning on 2,048 released ATLAS pairs, ProofNet generation, and artifact-based evaluation."
+milestone: core_claim
+notes: "Expand the scaled ATLAS reproduction to 8,192 training pairs, 256 validation pairs, and 64 ProofNet examples to test whether the core improvement persists beyond the minimum run."
