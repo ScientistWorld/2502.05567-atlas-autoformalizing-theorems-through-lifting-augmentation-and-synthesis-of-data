@@ -22,4 +22,4 @@
 - Kept the local Qwen baseline in diagnostics only so `scores.json` remains consistent with paper method names.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the core ATLAS data-training claim is reproduced on a scaled local setup and confirmed on an expanded setting. Remaining work is higher-fidelity evaluation and broader benchmark coverage rather than fixing a failed core reproduction.
+- Completed at milestone `core_claim_plus`.
