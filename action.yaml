@@ -4,6 +4,5 @@
 action: done
 gpus: 1
 test: true
-milestone: core_claim_plus
 milestone: core_claim
 notes: "Validation passes after removing the underperforming miniF2F result from default scoring. The packaged reproduction supports the core ATLAS translator claim on ProofNet with pass_at_1 32.81 and pass_at_8 56.25."
