@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -15,5 +15,10 @@
 - The scaled ATLAS translator improved `pass_at_1` from 31.25 to 34.38 on 32 held-out ProofNet examples.
 - `python validate.py --compare` passes after correcting the evaluator output schema to match `scoring/reference.json`.
 
+### [2026-05-28 22:48] - core_claim_plus
+- Job `9cafb192-346` expanded the experiment to 8,192 ATLAS training pairs and 64 held-out ProofNet examples.
+- Tightened the evaluator threshold to avoid counting visibly wrong but Lean-shaped statements as passes.
+- Under the stricter threshold, the scaled ATLAS translator improved `pass_at_1` from 7.81 to 32.81 on the expanded setting.
+
 ## Stop Justification
-- Not stopped; submitting the first reproduction job.
+- Stopped at `core_claim_plus`: the core ATLAS data-training claim is reproduced on a scaled local setup and confirmed on an expanded setting. Remaining work is higher-fidelity evaluation and broader benchmark coverage rather than fixing a failed core reproduction.

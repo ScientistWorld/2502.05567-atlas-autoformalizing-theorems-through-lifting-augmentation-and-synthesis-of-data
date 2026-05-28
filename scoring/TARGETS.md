@@ -2,7 +2,7 @@
 
 ## Primary: proofnet_autoformalization
 
-Tests whether a system translates held-out natural-language theorem statements into Lean-style formal theorem statements that match the benchmark reference formalizations closely enough to support autoformalization.
+Tests whether a system translates held-out natural-language theorem statements into Lean-style formal theorem statements that match the benchmark reference formalizations closely enough to support autoformalization. The lightweight gym evaluator uses a strict normalized Lean-token F1 threshold (`0.65`) as a local proxy for the paper's Lean/NLI validation pipeline.
 
 - **Metric**: `pass_at_1`, `pass_at_8`, and `pass_at_32` (higher is better).
 - **How to run**: generate prediction artifacts in `predictions/<run>/proofnet_test.json`, then run `bash scripts/evaluate.sh`.

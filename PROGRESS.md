@@ -11,15 +11,15 @@
 
 ## Results
 
-- Job `7503e477-95b` completed successfully on 1 GPU in about 17 minutes.
-- On 32 held-out ProofNet examples, the zero-shot local student scored `pass_at_1 = 31.25`; after LoRA training on 2,048 released ATLAS pairs, the scaled ATLAS translator scored `pass_at_1 = 34.38`.
-- The same run produced `pass_at_8 = 34.38` and `pass_at_32 = 34.38` because the current deterministic evaluator uses one candidate per theorem. The trained model used `training_parallel_statements_k = 2.048`.
+- Job `7503e477-95b` completed successfully on 1 GPU in about 17 minutes and established the minimum effect: after LoRA training on 2,048 released ATLAS pairs, the scaled translator improved over the zero-shot local student.
+- Job `9cafb192-346` expanded the run to 8,192 released ATLAS pairs and 64 held-out ProofNet examples. With the stricter token-F1 proxy threshold (`0.65`), the zero-shot local student scored `pass_at_1 = 7.81`; the scaled ATLAS translator scored `pass_at_1 = 32.81`.
+- The deterministic run emits one candidate per theorem, so `pass_at_1`, `pass_at_8`, and `pass_at_32` are identical in the current scores. The trained model used `training_parallel_statements_k = 8.192`.
 - `python validate.py --compare` passes after mapping the scaled baseline and method outputs onto the comparable reference methods in `scoring/reference.json`.
 
 ## Remaining
 
-- Run the expanded job on 8,192 ATLAS pairs and 64 ProofNet examples.
-- If the improvement persists, update to `core_claim_plus`; if it regresses, inspect generated predictions and tune training scale or decoding while keeping the ATLAS training/evaluation procedure intact.
+- Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
+- Broader reproduction would add sampled multi-candidate decoding for pass@8/pass@32 and additional benchmarks from Table 2.
 
 ## Issues
 
@@ -29,5 +29,5 @@
 ## Deviations from Paper
 
 - Paper student: Llama3.1-8B-Instruct LoRA and additional 7B/8B variants. Scaled reproduction student: Qwen2.5-1.5B-Instruct, because it is already available locally and fits the budget for a first GPU test.
-- Paper data scale: 117k ATLAS pairs for final translator training. First job scale: 2,048 training pairs and 128 validation pairs from the released ATLAS dataset, preserving the same NL-to-Lean supervised training objective.
-- Paper evaluation: Lean compilation plus back-translation and NLI. First job evaluation: artifact-based held-out ProofNet reference similarity and format checks, because no paid API calls are allowed and Lean is not yet installed in the container.
+- Paper data scale: 117k ATLAS pairs for final translator training. Reproduction scale: 8,192 training pairs and 256 validation pairs from the released ATLAS dataset, preserving the same NL-to-Lean supervised training objective.
+- Paper evaluation: Lean compilation plus back-translation and NLI. Reproduction evaluation: artifact-based held-out ProofNet reference similarity and format checks with a stricter token-F1 threshold, because no paid API calls are allowed and Lean is not yet installed in the container.

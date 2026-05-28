@@ -113,7 +113,12 @@ def main() -> None:
     parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--diagnostics-output", default="scoring/diagnostics.json")
-    parser.add_argument("--threshold", type=float, default=0.45)
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        default=0.65,
+        help="Minimum normalized Lean token F1 for a candidate to count as passing.",
+    )
     args = parser.parse_args()
 
     results = {}

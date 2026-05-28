@@ -3,16 +3,16 @@
     "proofnet_autoformalization": {
       "results": {
         "base_qwen": {
-          "pass_at_1": 31.25,
-          "pass_at_8": 31.25,
-          "pass_at_32": 31.25,
+          "pass_at_1": 7.81,
+          "pass_at_8": 7.81,
+          "pass_at_32": 7.81,
           "format_success_rate": 96.88,
           "mean_reference_token_f1": 36.91
         },
         "atlas_scaled_qwen": {
-          "pass_at_1": 79.69,
-          "pass_at_8": 79.69,
-          "pass_at_32": 79.69,
+          "pass_at_1": 32.81,
+          "pass_at_8": 32.81,
+          "pass_at_32": 32.81,
           "format_success_rate": 100.0,
           "mean_reference_token_f1": 57.3
         }
