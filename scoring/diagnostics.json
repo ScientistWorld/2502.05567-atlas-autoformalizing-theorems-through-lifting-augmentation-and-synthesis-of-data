@@ -3,6 +3,9 @@
     "proofnet_autoformalization": {
       "results": {
         "base_qwen": {
+          "examples": 64,
+          "candidates": 512,
+          "reference_available": true,
           "pass_at_1": 9.38,
           "pass_at_8": 23.44,
           "pass_at_32": 23.44,
@@ -10,6 +13,9 @@
           "mean_reference_token_f1": 58.22
         },
         "atlas_scaled_qwen": {
+          "examples": 64,
+          "candidates": 512,
+          "reference_available": true,
           "pass_at_1": 32.81,
           "pass_at_8": 56.25,
           "pass_at_32": 56.25,
@@ -21,6 +27,9 @@
     "minif2f_autoformalization": {
       "results": {
         "atlas_scaled_qwen": {
+          "examples": 64,
+          "candidates": 512,
+          "reference_available": true,
           "pass_at_1": 25.0,
           "pass_at_8": 64.06,
           "pass_at_32": 64.06,

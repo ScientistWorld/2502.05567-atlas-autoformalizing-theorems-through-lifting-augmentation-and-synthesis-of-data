@@ -20,18 +20,20 @@
 - Job `9548fc87-0c4` completed successfully and generated eight sampled candidates per theorem. ProofNet now scores `pass_at_1 = 32.81`, `pass_at_8 = 56.25`; the local zero-shot diagnostic baseline scores `pass_at_1 = 9.38`, `pass_at_8 = 23.44`.
 - The same ATLAS-trained checkpoint produced optional miniF2F diagnostics (`pass_at_1 = 25.00`, `pass_at_8 = 64.06`), but this is not claimed as a reproduced target because the primary metric is 2.66x below the paper's Table 4 value.
 - Prepared a follow-up GPU job that continues the same ATLAS LoRA training pipeline on `32,768` released ATLAS pairs, starting from the existing `checkpoint-512` adapter state when present. The job will regenerate ProofNet and miniF2F artifacts with eight sampled candidates.
-- Added PutnamBench as an additional generated diagnostic for the next expansion job. The evaluator reports miniF2F and PutnamBench diagnostics without promoting them into `scoring/scores.json` unless `--score-optional-benchmarks` is explicitly used after the numbers are known to support an additional setting.
+- Added PutnamBench as an additional format-only generated diagnostic for the next expansion job. The released ATLAS PutnamBench file has informal statements but no reference formal statements, so it is not eligible for scored pass@k under this lightweight evaluator.
 - Hardened `scripts/download.sh` so a fresh host can fetch the Hugging Face model through `uv tool run` even when `huggingface-cli` is not preinstalled; verified the fallback CLI starts successfully on the login node.
+- Hardened evaluation after audit: missing required method prediction artifacts now fail instead of writing empty scores, future generation writes metadata sidecars for the training-data constraint, optional benchmarks without references cannot be promoted to scored pass@k, and old generated job logs were removed from git tracking.
 
 ## Remaining
 
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
-- Higher milestones would require the expanded training job to improve an additional benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI, or training ablation variants for the paper's component studies.
+- Higher milestones would require the expanded training job to improve the reference-backed miniF2F benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI for no-reference benchmarks such as the released PutnamBench file, or training ablation variants for the paper's component studies.
 
 ## Issues
 
 - The paper uses paid/API teacher and NLI models. This reproduction avoids paid API calls and uses the released ATLAS-generated data plus a local open model for the core training/evaluation loop.
 - Lean/Mathlib compilation is included in the official cloned code but is not yet wired into the scaled evaluator because the current container focuses on GPU fine-tuning. The evaluator uses held-out reference formal statements as a lightweight semantic proxy for the first run.
+- Current committed scores come from existing prediction artifacts generated before metadata sidecars were added; the pending expansion job will regenerate artifacts with sidecar provenance for `training_parallel_statements_k`.
 
 ## Deviations from Paper
 

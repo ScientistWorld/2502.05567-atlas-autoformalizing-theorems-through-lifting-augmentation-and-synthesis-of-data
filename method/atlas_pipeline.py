@@ -47,6 +47,10 @@ def write_json(path: Path, data) -> None:
         json.dump(data, handle, indent=2, ensure_ascii=False)
 
 
+def metadata_path(path: Path) -> Path:
+    return path.with_name(f"{path.stem}.metadata.json")
+
+
 def strip_imports(formal_statement: str) -> str:
     formal_statement = formal_statement.replace("```lean", "").replace("```", "").strip()
     formal_statement = re.sub(r"^\s*import\s+Mathlib\s*", "", formal_statement, flags=re.MULTILINE)
@@ -179,6 +183,25 @@ def train(args: argparse.Namespace) -> None:
     trainer.train(resume_from_checkpoint=args.resume_from_checkpoint or None)
     trainer.save_model(args.output_dir)
     tokenizer.save_pretrained(args.output_dir)
+    write_json(
+        Path(args.output_dir) / "training_metadata.json",
+        {
+            "train_examples": len(train_records),
+            "valid_examples": len(valid_records),
+            "training_parallel_statements_k": round(len(train_records) / 1000.0, 3),
+            "model_path": args.model_path,
+            "epochs": args.epochs,
+            "batch_size": args.batch_size,
+            "gradient_accumulation_steps": args.grad_accum,
+            "learning_rate": args.learning_rate,
+            "max_length": args.max_length,
+            "lora_rank": args.lora_rank,
+            "lora_alpha": args.lora_alpha,
+            "lora_dropout": args.lora_dropout,
+            "seed": args.seed,
+            "resume_from_checkpoint": args.resume_from_checkpoint,
+        },
+    )
 
 
 def extract_theorem(text: str) -> str:
@@ -243,7 +266,31 @@ def generate(args: argparse.Namespace) -> None:
                 "candidates": candidates,
             }
         )
-    write_json(Path(args.output), outputs)
+    output_path = Path(args.output)
+    write_json(output_path, outputs)
+
+    metadata = {
+        "model_path": args.model_path,
+        "adapter_path": args.adapter_path,
+        "data_dir": args.data_dir,
+        "eval_file": args.eval_file,
+        "examples": len(examples),
+        "num_return_sequences": args.num_return_sequences,
+        "max_new_tokens": args.max_new_tokens,
+        "temperature": args.temperature,
+        "top_p": args.top_p,
+    }
+    if args.adapter_path:
+        training_metadata_path = Path(args.adapter_path) / "training_metadata.json"
+        if training_metadata_path.exists():
+            metadata["training"] = read_json(training_metadata_path)
+            if "training_parallel_statements_k" in metadata["training"]:
+                metadata["training_parallel_statements_k"] = metadata["training"][
+                    "training_parallel_statements_k"
+                ]
+            if "train_examples" in metadata["training"]:
+                metadata["train_examples"] = metadata["training"]["train_examples"]
+    write_json(metadata_path(output_path), metadata)
 
 
 def main() -> None:

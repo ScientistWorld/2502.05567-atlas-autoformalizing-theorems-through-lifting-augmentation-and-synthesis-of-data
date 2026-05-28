@@ -24,6 +24,25 @@ def write_json(path: Path, data) -> None:
         json.dump(data, handle, indent=2, ensure_ascii=False)
 
 
+def prediction_metadata_path(path: Path) -> Path:
+    return path.with_name(f"{path.stem}.metadata.json")
+
+
+def read_prediction_artifact(path: Path) -> tuple[list[dict], dict]:
+    data = read_json(path)
+    metadata = {}
+    if isinstance(data, dict):
+        rows = data.get("predictions", data.get("rows", []))
+        metadata.update(data.get("metadata", {}))
+    else:
+        rows = data
+
+    sidecar = prediction_metadata_path(path)
+    if sidecar.exists():
+        metadata.update(read_json(sidecar))
+    return rows, metadata
+
+
 def normalize_formal(text: str) -> str:
     text = text.replace("```lean", "").replace("```", "")
     text = re.sub(r"^\s*import\s+Mathlib\s*", "", text, flags=re.MULTILINE)
@@ -60,14 +79,19 @@ def format_success(candidate: str) -> bool:
 
 
 def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dict[str, float]:
-    rows = read_json(path)
+    rows, metadata = read_prediction_artifact(path)
     solved = {k: 0 for k in ks}
     format_ok = 0
     best_scores = []
+    reference_rows = 0
+    candidate_count = 0
 
     for row in rows:
         reference = row.get("reference_formal_statement", "")
+        if reference.strip():
+            reference_rows += 1
         candidates = row.get("candidates", [])
+        candidate_count += len(candidates)
         candidate_scores = []
         for candidate in candidates:
             ok = format_success(candidate)
@@ -80,17 +104,27 @@ def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dic
                 solved[k] += 1
 
     total = max(len(rows), 1)
-    return {
+    metrics = {
+        "examples": len(rows),
+        "candidates": candidate_count,
+        "reference_available": reference_rows == len(rows) and len(rows) > 0,
         "pass_at_1": round(100.0 * solved.get(1, 0) / total, 2),
         "pass_at_8": round(100.0 * solved.get(8, solved.get(1, 0)) / total, 2),
         "pass_at_32": round(100.0 * solved.get(32, solved.get(8, solved.get(1, 0))) / total, 2),
-        "format_success_rate": round(100.0 * format_ok / max(sum(len(r.get("candidates", [])) for r in rows), 1), 2),
+        "format_success_rate": round(100.0 * format_ok / max(candidate_count, 1), 2),
         "mean_reference_token_f1": round(100.0 * sum(best_scores) / total, 2),
     }
+    if "training_parallel_statements_k" in metadata:
+        metrics["artifact_training_parallel_statements_k"] = metadata["training_parallel_statements_k"]
+    elif "train_examples" in metadata:
+        metrics["artifact_training_parallel_statements_k"] = round(metadata["train_examples"] / 1000.0, 3)
+    return metrics
 
 
-def reference_metrics(metrics: dict[str, float], training_parallel_statements_k: float) -> dict[str, float]:
+def reference_metrics(metrics: dict[str, float], training_parallel_statements_k: float | None = None) -> dict[str, float]:
     """Return only the metrics declared in scoring/reference.json."""
+    if training_parallel_statements_k is None:
+        training_parallel_statements_k = metrics.get("artifact_training_parallel_statements_k", 0.0)
     return {
         "pass_at_1": metrics["pass_at_1"],
         "pass_at_8": metrics["pass_at_8"],
@@ -104,6 +138,13 @@ def infer_training_k(data_dir: Path) -> float:
     if not train_path.exists():
         return 0.0
     return len(read_json(train_path)) / 1000.0
+
+
+def require_prediction(path_text: str, label: str) -> Path:
+    path = Path(path_text)
+    if not path.exists():
+        raise SystemExit(f"Required {label} prediction artifact is missing: {path}")
+    return path
 
 
 def main() -> None:
@@ -144,28 +185,32 @@ def main() -> None:
             "putnambench_autoformalization": {"results": {}},
         }
     }
-    if Path(args.baseline).exists():
+    if args.baseline and Path(args.baseline).exists():
         metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["base_qwen"] = metrics
-    if Path(args.method).exists():
-        metrics = evaluate_file(Path(args.method), args.threshold, [1, 8, 32])
-        training_k = infer_training_k(Path(args.data_dir))
-        proofnet_results["atlas_translator"] = reference_metrics(metrics, training_k)
-        diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
+    method_path = require_prediction(args.method, "method")
+    metrics = evaluate_file(method_path, args.threshold, [1, 8, 32])
+    training_k = metrics.get("artifact_training_parallel_statements_k", infer_training_k(Path(args.data_dir)))
+    if not metrics["reference_available"]:
+        raise SystemExit(f"Required method prediction artifact has no reference formal statements: {method_path}")
+    proofnet_results["atlas_translator"] = reference_metrics(metrics, training_k)
+    diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
     scores = {"experiments": {"proofnet_autoformalization": {"results": proofnet_results}}}
-    if args.method_minif2f and Path(args.method_minif2f).exists():
-        metrics = evaluate_file(Path(args.method_minif2f), args.threshold, [1, 8, 32])
-        training_k = infer_training_k(Path(args.data_dir))
-        if args.score_optional_benchmarks:
+    if args.method_minif2f:
+        minif2f_path = require_prediction(args.method_minif2f, "miniF2F method")
+        metrics = evaluate_file(minif2f_path, args.threshold, [1, 8, 32])
+        training_k = metrics.get("artifact_training_parallel_statements_k", infer_training_k(Path(args.data_dir)))
+        if args.score_optional_benchmarks and metrics["reference_available"]:
             scores["experiments"]["minif2f_autoformalization"] = {
                 "results": {"atlas_translator": reference_metrics(metrics, training_k)}
             }
         diagnostics["experiments"]["minif2f_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
-    if args.method_putnam and Path(args.method_putnam).exists():
-        metrics = evaluate_file(Path(args.method_putnam), args.threshold, [1, 8, 32])
-        training_k = infer_training_k(Path(args.data_dir))
-        if args.score_optional_benchmarks:
+    if args.method_putnam:
+        putnam_path = require_prediction(args.method_putnam, "PutnamBench method")
+        metrics = evaluate_file(putnam_path, args.threshold, [1, 8, 32])
+        training_k = metrics.get("artifact_training_parallel_statements_k", infer_training_k(Path(args.data_dir)))
+        if args.score_optional_benchmarks and metrics["reference_available"]:
             scores["experiments"]["putnambench_autoformalization"] = {
                 "results": {"atlas_translator": reference_metrics(metrics, training_k)}
             }

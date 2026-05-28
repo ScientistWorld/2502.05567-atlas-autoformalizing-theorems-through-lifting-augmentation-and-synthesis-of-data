@@ -47,7 +47,7 @@ python method/atlas_pipeline.py prepare-benchmark \
 python method/atlas_pipeline.py prepare-benchmark \
   --benchmark data/benchmarks/putnam.jsonl \
   --output data/processed/putnam_test.json \
-  --split test \
+  --split "" \
   --eval-size "$ATLAS_EVAL_SIZE"
 
 RESUME_ARGS=()
