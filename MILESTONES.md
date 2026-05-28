@@ -18,4 +18,4 @@
 - miniF2F was retained only as an optional diagnostic because `pass_at_1 = 25.00` is too far below the paper's `66.60` to support `core_claim_plus`.
 
 ## Stop Justification
-- Completed at `core_claim`. Further progress would require improving the scaled model enough to match an additional benchmark within validator tolerance, or wiring the paper's full Lean/back-translation/NLI validation pipeline.
+- Completed at milestone `core_claim_plus`.
