@@ -1,0 +1,514 @@
+[
+  {
+    "informal_statement": "For any natural number n and real square matrix A of size n, if A represents an isometry, then the product of A's transpose and A is the identity matrix.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : Isometry ⇑(Matrix.toLin' A)) : A.transpose * A = 1 := by sorry"
+  },
+  {
+    "informal_statement": "For any \\( n \\times n \\) matrix \\( A \\) with rank \\( n \\), the set of all orthogonal matrices \\( O(n) \\) forms a group under matrix multiplication.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.rank = n) : ∃ (G : Set (Matrix (Fin n) (Fin n) ℝ)), G.Nonempty ∧ ∀ (X Y : Matrix (Fin n) (Fin n) ℝ), X ∈ G ∧ Y ∈ G → X * Y ∈ G := by sorry"
+  },
+  {
+    "informal_statement": "For any real number \\( M \\), there exists a point \\( x \\) in the set \\( S \\) such that \\( M \\) is less than the absolute value of \\( f(x) \\), given \\( f \\) is continuous on \\( S \\) and there exists a continuous function \\( g \\) such that \\( g(x) \\neq f(x) \\) for some \\( x \\) with \\( |g(x)| \\leq M \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (M : ℝ) (n : ℕ) (S : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ) (hf : ContinuousOn f S) (hb : ∀ (g : (Fin n → ℝ) → ℝ), Continuous g → ∃ x, |g x| ≤ M → g x ≠ f x) : ∀ (M : ℝ), ∃ x ∈ S, M < |f x| := by sorry"
+  },
+  {
+    "informal_statement": "If \\(\\{f_n\\}\\) is a sequence of differentiable functions on \\([a, b]\\) converging uniformly to \\(f\\) and \\(\\{f_n'\\}\\) converges uniformly to \\(g\\), then \\(f\\) is differentiable on \\((a, b)\\) and \\(f'(x) = g(x)\\) for all \\(x \\in (a, b)\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (f_n : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (a b : ℝ) (hab : a < b) (hf : ∀ n, DifferentiableOn ℝ (f_n n) (Set.Icc a b)) (hfg : TendstoUniformlyOn f_n f Filter.atTop (Set.Icc a b)) (hgf : TendstoUniformlyOn (fun n => deriv (f_n n)) g Filter.atTop (Set.Icc a b)) : DifferentiableOn ℝ f (Set.Ioo a b) ∧ ∀ x ∈ Set.Ioo a b, deriv f x = g x := by sorry"
+  },
+  {
+    "informal_statement": "If there exist sets in H and G such that their intersection's measure under P is not the product of their individual measures, then there exists a set in G that is not measurable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {Ω : Type*} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (H G : Set (Set Ω)) (hG hH : MeasurableSpace Ω) (hH' : ∀ A ∈ H, MeasurableSet A) (hH'' : ∀ A ∈ H, ∀ B ∈ G, P (A ∩ B) = P A * P B) (hG'' : ∀ A ∈ G, ∀ B ∈ H, P (A ∩ B) = P A * P B) (hG' : ∃ A ∈ H, ∃ B ∈ G, P (A ∩ B) ≠ P A * P B) : ∃ A ∈ G, ¬MeasurableSet A := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a function from \\( \\mathbb{R} \\) to \\( \\mathbb{R} \\) such that for some \\( n \\in \\mathbb{N} \\), there exists a positive \\( \\varepsilon \\) where for any \\( N \\in \\mathbb{R} \\), there is an \\( n \\geq N \\) with \\( \\varepsilon \\leq \\left| \\int_a^b f(x) \\cos(n x) \\, dx \\right| \\), then \\( f \\) is not continuous on the closed interval \\([a, b]\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ) (n : ℕ) (hf : ∃ ε > 0, ∀ (N : ℝ), ∃ n ≥ N, ε ≤ |∫ (x : ℝ) in a..b, f x * Real.cos (n * x)|) : ¬ContinuousOn f (Set.Icc a b) := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuously differentiable function from \\( \\mathbb{R}^n \\) to \\( \\mathbb{R}^n \\) and there exists an open set containing \\( a \\) where \\( f \\) does not have a unique continuously differentiable inverse, then the determinant of the derivative of \\( f \\) at \\( a \\) is zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (f : (Fin n → ℝ) → Fin n → ℝ) (hf : ContDiff ℝ 1 f) (a : Fin n → ℝ) (ha : a ∈ Set.univ) (hJ : ∀ (U : Set (Fin n → ℝ)), IsOpen U → a ∈ U → ∃ x ∈ U, ¬∃! f_inv, f_inv (f x) = x ∧ ContDiff ℝ 1 f_inv) : (fderiv ℝ f a).det = 0 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( \\alpha \\) is a transcendental element over \\( \\mathbb{Q} \\), then the set \\( \\{a + b\\alpha \\mid a, b \\in \\mathbb{Q}\\} \\) is dense in \\( \\mathbb{R} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (α : ℝ) (h : ¬ IsAlgebraic ℚ α) : DenseRange fun a b : ℚ ↦ a + b * α := by sorry"
+  },
+  {
+    "informal_statement": "In a ring of characteristic zero, if a distribution is stable under a derivation, then the distribution is invariant under the derivation.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [CharZero R] [TopologicalSpace R] [TopologicalRing R] (d : R → R) (hd : ∀ (x : R), d (x + x) = d x + d x) (f : R → R) (hf : ∀ (x : R), f (d x) = f x) : ∀ (x : R), f (d x) = f x := by sorry"
+  },
+  {
+    "informal_statement": "For a function \\( f \\) and a sequence of functions \\( f_n \\) on a measure space \\( X \\), if there exists a positive \\( \\epsilon \\) such that for any \\( N \\), there is some \\( n \\geq N \\) with \\( \\epsilon \\leq \\left| \\int f_n(x) \\, dx - \\int f(x) \\, dx \\right| \\), then there exists an \\( x \\) and a positive \\( \\epsilon \\) such that for any \\( N \\), there is some \\( n \\geq N \\) with \\( \\epsilon \\leq \\left| f_n(x) - f(x) \\right| \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [MeasureTheory.MeasureSpace X] (f : X → ℝ) (f_n : ℕ → X → ℝ) (hf : ∀ (n : ℕ), MeasureTheory.Integrable (f_n n) MeasureTheory.volume) (h' : MeasureTheory.Integrable f MeasureTheory.volume) (h : ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ε ≤ |(∫ (x : X), f_n n x) - ∫ (x : X), f x|) : ∃ x, ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ε ≤ |f_n n x - f x| := by sorry"
+  },
+  {
+    "informal_statement": "If a sequence of differentiable functions \\( f_n \\) on a domain \\( D \\subseteq \\mathbb{C} \\) converges uniformly to \\( f \\), their derivatives are bounded by an integrable function \\( g \\), and the sequence of derivatives converges uniformly, then \\( f \\) is differentiable at \\( z \\in D \\) with derivative \\( \\sum_{n=0}^\\infty \\text{deriv}(f_n)(z) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (D : Set ℂ) (f_n : ℕ → ℂ → ℂ) (f : ℂ → ℂ) (g : ℂ → ℝ) (hg : MeasureTheory.IntegrableOn g D MeasureTheory.volume) (hf : ∀ (n : ℕ), DifferentiableOn ℂ (f_n n) D) (hfg : ∀ (n : ℕ), ∀ z ∈ D, ‖deriv (f_n n) z‖ ≤ g z) (h h2 h3 : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ z ∈ D, ‖f_n n z - f z‖ < ε) (z : ℂ) (hz : z ∈ D) (h4 h5 : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ z ∈ D, ‖f_n n z - f z‖ < ε) : HasDerivAt f (∑' (n : ℕ), deriv (f_n n) z) z := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a sequence of convex functions on \\([a, b]\\) that is either monotone or antitone, and the series \\(\\sum_{n=0}^\\infty f_n(x)\\) is not convex on \\([a, b]\\), then there exists an \\( x \\) in \\([a, b]\\) and an \\(\\epsilon > 0\\) such that for any \\( N \\), there is an \\( n \\geq N \\) with \\(\\epsilon \\leq |f_n(x) - \\sum_{n=0}^\\infty f_n(x)|\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (a b : ℝ) (f : ℕ → ℝ → ℝ) (hf : ∀ (n : ℕ), ConvexOn ℝ (Set.Icc a b) (f n)) (h : Monotone f ∨ Antitone f) (h' : ¬ConvexOn ℝ (Set.Icc a b) fun x => ∑' (n : ℕ), f n x) : ∃ x ∈ Set.Icc a b, ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ε ≤ |f n x - ∑' (n : ℕ), f n x| := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f \\) be a measurable function on a measure space \\( (X, \\mu) \\). If \\( f \\) can be expressed as a linear combination of a countable set of basis functions \\( \\{b_i\\}_{i=1}^\\infty \\), then \\( f \\) is integrable if and only if the series \\( \\sum_{i=1}^\\infty |b_i| \\) converges.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X) (f : X → ℝ) (b : ℕ → X → ℝ) (hb : ∀ x, Summable fun i => |b i x|) (h : ∀ x, f x = ∑' i, b i x) : MeasureTheory.Integrable f μ ↔ Summable fun i => ∫ x, |b i x| ∂μ := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a \\( k \\)-times continuously differentiable function on \\( \\mathbb{R} \\) and \\( \\sum_{n=1}^{\\infty} \\frac{1}{n^p} \\) converges for \\( p > 1 \\), then the series \\( \\sum_{n=1}^{\\infty} f^{(k)}(n) \\) converges absolutely.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (k : ℕ) (p : ℝ) (hp : 1 < p) (hf : ContDiff ℝ (↑k) f) : Summable (fun n : ℕ => |deriv^[k] f n|) := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f: U \\to \\mathbb{R} \\) be a convex function on an open convex subset \\( U \\subseteq \\mathbb{R}^n \\). If \\( G \\) is a finite group acting on \\( U \\) such that \\( f \\) is invariant under \\( G \\), then the decomposition of \\( G \\) into cycles with disjoint support implies that \\( f \\) attains its minimum on \\( U \\) at the fixed points of \\( G \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {U : Set E} (f : E → ℝ) (hf : ConvexOn ℝ U f) (hU : IsOpen U) (hU' : Convex ℝ U) {G : Type*} [Group G] [MulAction G E] (hG : Finite G) (hG' : ∀ g : G, ∀ x ∈ U, g • x ∈ U) (hG'' : ∀ g : G, ∀ x ∈ U, f (g • x) = f x) : ∃ x ∈ U, ∀ y ∈ U, f x ≤ f y := by sorry"
+  },
+  {
+    "informal_statement": "A complex number g belongs to set G, which consists of complex exponentials, if and only if g equals 1.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (G : Set ℂ) (hG : G ⊆ {z | ∃ θ, z = Complex.exp (↑θ * Complex.I)}) (g : ℂ) : g ∈ G ↔ g = 1 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( X \\) be a random variable with probability measure \\( P \\). If \\( f \\) is an affine function, then \\( f(X) \\) is also a random variable with probability measure \\( P \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : ∃ a b, ∀ x, f x = a + b * x) (X : ℝ → ℝ) (P : ℝ → ℝ) (hP : ∀ x, 0 ≤ P x ∧ P x ≤ 1) : ∃ g : ℝ → ℝ, ∀ x, g x = f (X x) ∧ 0 ≤ P x ∧ P x ≤ 1 := by sorry"
+  },
+  {
+    "informal_statement": "If a function \\( f: \\mathbb{R} \\to \\mathbb{R} \\) has a local extremum at \\( c \\), and \\( f \\) is differentiable at \\( c \\), then \\( \\lim_{x \\to c} \\frac{f(x) - f(c)}{x - c} = 0 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (c : ℝ) (h : IsLocalExtr f c) (h' : DifferentiableAt ℝ f c) : ∀ ε : ℝ, ε > 0 → ∃ δ : ℝ, δ > 0 ∧ ∀ x : ℝ, x ∈ Set.Ioo c δ → |(f x - f c) / (x - c)| < ε := by sorry"
+  },
+  {
+    "informal_statement": "For any non-constant polynomial \\( P \\) over the rationals, the evaluation of \\( P \\) at any complex number \\( x \\) is non-zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (P : Polynomial ℚ) (hP : P ≠ 0) (hP' : ∀ (c : ℚ), P ≠ Polynomial.C c) : ∀ (x : ℂ), Polynomial.eval₂ (algebraMap ℚ ℂ) x P ≠ 0 := by sorry"
+  },
+  {
+    "informal_statement": "For any differentiable function \\( f \\) and any sequence of functions \\( g \\), there exists an \\( x \\) such that \\( f(x) \\) is not equal to the sum of the series \\( \\sum_{n=0}^{\\infty} g_n(x) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Differentiable ℝ f) (x : ℝ) (h : ∀ (g' : ℕ → ℝ → ℝ), ∃ x, deriv f x ≠ ∑' (n : ℕ), g' n x) : ∀ (g : ℕ → ℝ → ℝ), ∃ x, f x ≠ ∑' (n : ℕ), g n x := by sorry"
+  },
+  {
+    "informal_statement": "If \\( V \\) is a finite-dimensional complex vector space and \\( T: V \\to V \\) is a linear operator such that \\( T \\) commutes with every linear operator on \\( V \\), then \\( T \\) is a scalar multiple of the identity operator. Moreover, if \\( \\{f_n\\} \\) is a sequence of continuous functions on \\( \\mathbb{R} \\) converging pointwise to \\( f \\), then \\( f \\) is continuous.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] (T : V →ₗ[ℂ] V) (hT : ∀ (S : V →ₗ[ℂ] V), T ∘ₗ S = S ∘ₗ T) : ∃ c : ℂ, T = c • (1 : V →ₗ[ℂ] V) := by sorry"
+  },
+  {
+    "informal_statement": "The orthogonal group \\( O(n) \\) is a subgroup of the general linear group \\( GL(n, \\mathbb{R}) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) : { M : Matrix (Fin n) (Fin n) ℝ | M.transpose * M = 1 } ≤ { M : Matrix (Fin n) (Fin n) ℝ | M.det ≠ 0 } := by sorry"
+  },
+  {
+    "informal_statement": "If the function \\( f \\) is not continuous on the integral of \\( f(y) \\exp(-2\\pi i x y) \\) over \\( \\mathbb{R} \\), then \\( f \\) is not integrable with respect to Lebesgue measure.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (π : ℂ) (d : ℕ) {X : Type*} [TopologicalSpace X] [PathConnectedSpace X] (f : ℝ → ℂ) (hf : ¬ContinuousOn (fun x => ∫ (y : ℝ), f y * Complex.exp (-2 * π * Complex.I * x * ↑y)) Set.univ) : ¬MeasureTheory.Integrable f MeasureTheory.volume := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f_n \\) are \\( L^p \\) functions on [0,1] converging uniformly to \\( f \\), then \\( f \\) is also in \\( L^p \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (p : ℝ) (hp : 1 ≤ p) (f : ℝ → ℝ) (f_n : ℕ → ℝ → ℝ) (hf : ∀ (n : ℕ), MeasureTheory.Memℒp (f_n n) (ENNReal.ofReal p) MeasureTheory.volume) (h : ∀ x ∈ Set.Icc 0 1, ∃ M, ∀ (n : ℕ), |f_n n x| ≤ M) (h' : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc 0 1, |f_n n x - f x| < ε) : MeasureTheory.Memℒp f (ENNReal.ofReal p) MeasureTheory.volume := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( V \\) be a finite-dimensional vector space with a quadratic form \\( Q \\). If \\( Q \\) is positive definite, then any bounded sequence in the unit ball of \\( V \\) has a convergent subsequence.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (Q : V → ℝ) (hQ : ∀ x, Q x > 0) (hQ' : ∀ x, Q x = 0 → x = 0) (x : ℕ → V) (hx : ∀ n, ‖x n‖ ≤ 1) : ∃ y : ℕ → V, ∃ l : V, ∀ ε : ℝ, ε > 0 → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → ‖x n - l‖ < ε := by sorry"
+  },
+  {
+    "informal_statement": "For a function \\( f : \\mathbb{R} \\to \\mathbb{R} \\) represented by a polynomial \\( p \\) of degree greater than \\( K \\), \\( f \\) is not \\( K \\)-Lipschitz.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (K : ℕ) (p : Polynomial ℝ) (hp : ∀ (x : ℝ), Polynomial.eval x p = f x) (hf : ↑K < p.degree) : ¬LipschitzWith (↑K) f := by sorry"
+  },
+  {
+    "informal_statement": "For real-valued functions \\( f \\) and \\( g \\) with \\( g \\) integrable, and a sequence \\( f_n \\) of integrable functions converging to \\( f \\) in \\( L^p \\), the sequence \\( f_n \\cdot g \\) converges to \\( f \\cdot g \\) in \\( L^1 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (p q : ℝ) (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : 1 / p + 1 / q = 1) (f : ℝ → ℝ) (f_n : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (hg : MeasureTheory.Integrable g MeasureTheory.volume) (hf : ∀ (n : ℕ), MeasureTheory.Integrable (f_n n) MeasureTheory.volume) (h : ∀ ε > 0, ∃ N, ∀ n ≥ N, |f_n n - f| p < ε) (ε : ℝ) (εpos : ε > 0) : ∃ N, ∀ n ≥ N, ∫ (x : ℝ), |f_n n x * g x - f x * g x| < ε := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( T: V \\to V \\) be a self-adjoint endomorphism on an inner product space \\( V \\). If \\( f: V \\to \\mathbb{R} \\) is a quadratic form defined by \\( f(v) = \\langle T(v), v \\rangle \\), then the differential \\( df_v \\) at any point \\( v \\in V \\) is the linear map \\( T(v) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (T : V →ₗ[ℝ] V) (hT : ∀ v w, ⟪T v, w⟫_ℝ = ⟪v, T w⟫_ℝ) (f : V → ℝ) (hf : f = fun v => ⟪T v, v⟫_ℝ) (v : V) : (fderiv ℝ f v : V → ℝ) = fun w => ⟪T v, w⟫_ℝ := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a rational function and \\( g \\) is its inverse, then \\( g \\) is continuous at all points where \\( f \\) is differentiable and \\( f'(x) \\neq 0 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℂ → ℂ) (g : ℂ → ℂ) (hf : ∀ x, f (g x) = x) (h'f : ∀ x, HasDerivAt f (deriv f x) x) (hg : ∀ x, HasDerivAt g (deriv g x) x) : ∀ x, deriv f x ≠ 0 → ContinuousAt g x := by sorry"
+  },
+  {
+    "informal_statement": "If the logarithm of the determinant of a square matrix \\( A \\) of size \\( n \\times n \\) over the reals is never equal to any real number \\( t \\), then the determinant of \\( A \\) is zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : ∀ (t : ℝ), Real.log A.det ≠ t) : A.det = 0 := by sorry"
+  },
+  {
+    "informal_statement": "For a finite group \\( G \\) and a set of irreducible characters \\( \\chi_i \\) indexed by the elements of \\( G \\), the sum of the squares of the character values at the identity equals the order of \\( G \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {G : Type*} [Fintype G] [Group G] (χ : Fin (Fintype.card G) → G → ℂ) (hχ : ∀ (i : Fin (Fintype.card G)), Irreducible (χ i)) : ∑ x, χ x 1 * χ x 1 = ↑(Fintype.card G) := by sorry"
+  },
+  {
+    "informal_statement": "For any rational number q and real number ε, the set of real numbers x satisfying |x - q| < ε is open.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (q : ℚ) (ε : ℝ) (this : IsOpen {x | ↑|x - q| < ε}) : IsOpen {x | ↑|x - q| < ε} := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( R \\) be a commutative ring with unity. For any finite set of events \\( E_1, E_2, \\ldots, E_n \\) in a probability space, the probability that at least one event occurs is given by \\( 1 - \\prod_{i=1}^n (1 - P(E_i)) \\), where \\( P(E_i) \\) is the probability of event \\( E_i \\), and the product is taken in the ring \\( R \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [IsDomain R] [CharZero R] [LE R] (n : ℕ) (E : Fin n → Set Ω) (P : Set Ω → R) (hP : ∀ A, P A ≥ 0 ∧ P A ≤ 1) : P (⋃ i, E i) = 1 - ∏ i, (1 - P (E i)) := by sorry"
+  },
+  {
+    "informal_statement": "For a natural number \\( n \\), a matrix \\( A \\) of size \\( n \\times n \\) over the reals, and a natural number \\( r \\), if for every polynomial \\( p \\) of degree at most \\( r \\), there exists an \\( x \\) such that the determinant of \\( A + x \\cdot I \\) is not equal to the polynomial evaluated at \\( x \\), then the rank of \\( A \\) is not equal to \\( r \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (r : ℕ) (hA : ∀ (p : Polynomial ℝ), p.degree ≤ ↑r → ∃ x, (A + x • 1).det ≠ Polynomial.eval x p) : A.rank ≠ r := by sorry"
+  },
+  {
+    "informal_statement": "For a compact set \\( K \\) in \\( \\mathbb{R} \\) that is bounded above and below, and is closed, \\( K \\) is closed.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (K : Set ℝ) (hK' : IsCompact K) (hK : BddAbove K ∧ BddBelow K) (h₁ : IsClosed K) : IsClosed K := by sorry"
+  },
+  {
+    "informal_statement": "For a sequence of vectors \\(a_n\\) in a complete normed space \\(X\\) and non-negative functions \\(f_n\\), if \\(\\sum \\|a_n\\|\\) converges and \\(\\sum f_n(s)\\) converges for almost all \\(s\\), then \\(\\sum \\|a_n\\| f_n(s)\\) converges almost everywhere.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {S : Type*} [MeasurableSpace S] (μ : MeasureTheory.Measure S) (a : ℕ → X) (f : ℕ → S → ℝ) (hf : ∀ (n : ℕ), 0 ≤ f n) (h : Summable fun n => ‖a n‖) (h' : ∀ (s : S), Summable fun n => f n s) (hf' : ∀ (n : ℕ), 0 ≤ ‖a n‖) (h'' : ∀ (s : S), Summable fun n => ‖a n‖ * f n s) : ∀ᵐ (s : S) ∂μ, Summable fun n => ‖a n‖ * f n s := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f: \\mathbb{R} \\to \\mathbb{R} \\) be a function with \\( n+1 \\) continuous derivatives. If \\( T \\) is the linear map sending \\( f \\) to its \\( n \\)-th derivative \\( f^{(n)} \\), then the kernel of \\( T \\) consists of all functions \\( f \\) such that \\( f^{(n)}(x) = 0 \\) for all \\( x \\in \\mathbb{R} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : ℝ → ℝ) (hf : ContDiff ℝ (n + 1) f) : ∀ f : ℝ → ℝ, (∀ x, deriv^[n] f x = 0) ↔ f ∈ {g : ℝ → ℝ | ∀ x, deriv^[n] g x = 0} := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( T: V \\to W \\) be a linear map between finite-dimensional vector spaces \\( V \\) and \\( W \\). If \\( \\mu \\) is a positive measure on \\( W \\) such that \\( \\mu(T(V)) > 0 \\), then the rank of \\( T \\) is finite.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V W : Type*} [AddCommGroup V] [AddCommGroup W] [Module ℝ V] [Module ℝ W] [MeasurableSpace W] (T : V →ₗ[ℝ] W) (μ : MeasureTheory.Measure W) (hμ : 0 < μ) (hT : 0 < μ (⇑T '' Set.univ)) : FiniteDimensional ℝ ↥(LinearMap.range T) := by sorry"
+  },
+  {
+    "informal_statement": "For a finite-dimensional real vector space \\( V \\), if \\( f_n \\) converges pointwise to \\( f \\) and \\( f \\) annihilates a polynomial \\( p \\), but \\( f_n \\) does not for some \\( n \\geq N \\), then there exists an \\( n \\) such that \\( f_n \\) is not a linear map.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [Fintype V] [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup V] [NormedSpace ℝ V] (e : Fin (Fintype.card V) → V) (f : V → ℝ) (f_n : ℕ → V → ℝ) (h : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ (v : V), ‖f_n n v - f v‖ < ε) (p : Polynomial ℝ) (hp : ∀ (v : V), Polynomial.eval (f v) p = 0) (hf : ∀ (N : ℕ), ∃ n ≥ N, ∃ v, Polynomial.eval (f_n n v) p ≠ 0) : ∃ n, ¬IsLinearMap ℝ (f_n n) := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( R \\) be a ring of characteristic zero and \\( f: \\mathbb{R}^n \\to \\mathbb{R} \\) be a continuous function. If \\( T: \\mathbb{R}^n \\to \\mathbb{R}^n \\) is a bijective linear transformation, then the integral of \\( f \\) over \\( \\mathbb{R}^n \\) is invariant under the change of variables induced by \\( T \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {n : ℕ} {R : Type*} [Ring R] [CharZero R] [TopologicalSpace R] [MeasureTheory.MeasureSpace R] (f : (Fin n → ℝ) → ℝ) (T : (Fin n → ℝ) →ₗ[ℝ] Fin n → ℝ) (hT : Function.Bijective T) (hf : Continuous f) : ∫ x : (Fin n → ℝ), f x = ∫ x : (Fin n → ℝ), f (T x) := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( V \\) be a vector space of functions \\( \\mathbb{R} \\to \\mathbb{R} \\) where each function has continuous higher-order derivatives. If \\( f \\in V \\) and \\( f^{(n)}(x) = 0 \\) for all \\( x \\in \\mathbb{R} \\) and some \\( n \\geq 1 \\), then \\( f \\) is a polynomial of degree at most \\( n-1 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 1 ≤ n) (V : Set (ℝ → ℝ)) (hV : ∀ f ∈ V, Continuous (f^[n])) (f : ℝ → ℝ) (hf : f ∈ V) (h : ∀ x, f^[n] x = 0) : ∃ p : Polynomial ℝ, ∀ x, f x = p.eval x := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuous linear map from a normed space \\( X \\) to another normed space \\( Y \\), and \\( \\mu \\) is a measure on \\( X \\) such that the norm of \\( f \\) is not the supremum of the norms of its values, then \\( \\mu \\) is not a counting measure.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} {Y : Type*} [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedSpace ℝ X] [NormedSpace ℝ Y] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] [MeasureTheory.MeasureSpace X] (f : X →L[ℝ] Y) (μ : MeasureTheory.Measure X) (hμ : ‖f‖ ≠ ⨆ x, ‖f ↑x‖) : μ ≠ MeasureTheory.Measure.count := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a complex function with \\( f(z_0) = 0 \\) and \\( z \\) is a sequence converging to \\( z_0 \\), then there exists a point \\( z \\) such that \\( \\|z - z_0\\| < 1 \\) and \\( f(z) = 0 \\), provided there is an \\( \\epsilon > 0 \\) such that for all \\( N \\), there exists \\( n \\geq N \\) with \\( \\epsilon \\leq \\|f(z_n)\\| \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℂ → ℂ) (z0 : ℂ) (hz0 : f z0 = 0) (z : ℕ → ℂ) (hz : ∀ ε > 0, ∃ N, ∀ n ≥ N, ‖z n - z0‖ < ε) (h0 : ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ε ≤ ‖f (z n)‖) : ∃ z, ‖z - z0‖ < 1 ∧ f z = 0 := by sorry"
+  },
+  {
+    "informal_statement": "For any natural number n, metric space X, continuous real-valued function f on X, and real polynomial p of degree n+1, if f(x) = y·p(y) for some y depending on x, then f can be uniformly approximated by a continuous function within any ε > 0.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {X : Type*} [MetricSpace X] [NormedAddCommGroup X] [NormedSpace ℝ X] (f : X → ℝ) (hf : Continuous f) (p : Polynomial ℝ) (hp : p.degree = ↑n + 1) (h : ∀ (x : X), ∃ y, f x = y * Polynomial.eval y p) (ε : ℝ) (ε_pos : ε > 0) : ∃ g, Continuous g ∧ ∀ (x : X), |f x - g x| < ε := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a non-negative measurable function and \\( g_n \\) are non-negative continuous functions converging pointwise to \\( f \\), with an integral of some \\( g_n \\) less than that of \\( f \\), then there exists an \\( n \\) such that \\( g_n \\) is not measurable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : ∀ (x : ℝ), 0 ≤ f x) (hf_meas : Measurable f) (g : ℕ → ℝ → ℝ) (hg : ∀ (n : ℕ), Continuous (g n)) (hg_nonneg : ∀ (n : ℕ) (x : ℝ), 0 ≤ g n x) (hg_lim : ∀ (x ε : ℝ), ε > 0 → ∃ N, ∀ n ≥ N, |g n x - f x| < ε) (hg_meas : ∃ n, ∫ (x : ℝ), g n x < ∫ (x : ℝ), f x) : ∃ n, ¬Measurable (g n) := by sorry"
+  },
+  {
+    "informal_statement": "Given a function \\( f \\) and its Lagrange polynomial \\( L \\) at \\( n+1 \\) points, the characteristic polynomial of the matrix formed by these points evaluated at \\( f \\) annihilates \\( L \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : ℝ → ℝ) (L : Polynomial ℝ) (hL : L.degree = ↑n + 1) (p : Fin (n + 1) → ℝ) (hp : ∀ i, p i = f (p i)) : Polynomial.eval₂ (algebraMap ℝ (Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)) (Matrix.of fun i j => if i = j then f (p i) else 0) L = 0 := by sorry"
+  },
+  {
+    "informal_statement": "For a real topological vector space V and a continuous function f with f(0) = 0, the map v ↦ B(v, v) is continuous, where B is a bilinear form on V.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousSMul ℝ V] (B : V → V → ℝ) (f : ℝ → ℝ) (hf : Continuous f) (h0 : f 0 = 0) : Continuous fun v => B v v := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f_n \\) converges pointwise to \\( f \\) and \\( g_n(x) = \\exp(f_n(x)) \\), then \\( g_n \\) converges pointwise to \\( g \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℂ) (f_n : ℕ → ℝ → ℂ) (g : ℝ → ℂ) (g_n : ℕ → ℝ → ℂ) (hf : ∀ (x ε : ℝ), ε > 0 → ∃ N, ∀ n ≥ N, ‖f_n n x - f x‖ < ε) (hg : ∀ (n : ℕ) (x : ℝ), g_n n x = Complex.exp (f_n n x)) (x ε : ℝ) (εpos : ε > 0) : ∃ N, ∀ n ≥ N, ‖g_n n x - g x‖ < ε := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a holomorphic function on a bounded domain \\( D \\) and \\( \\{f_n\\} \\) is a sequence of holomorphic functions converging uniformly to \\( f \\) on compact subsets of \\( D \\), then \\( f_n \\) converges pointwise to \\( f \\) on \\( D \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (D : Set ℂ) (f : ℂ → ℂ) (hf : DifferentiableOn ℂ f D) (hD : IsCompact D) (f_n : ℕ → ℂ → ℂ) (hf_n : ∀ n, DifferentiableOn ℂ (f_n n) D) (hD' : IsCompact D) (h : ∀ K ⊆ D, IsCompact K → ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ z ∈ K, ‖f_n n z - f z‖ < ε) : ∀ z ∈ D, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ‖f_n n z - f z‖ < ε := by sorry"
+  },
+  {
+    "informal_statement": "The convex hull of any finite set of points in the complex plane is invariant under the action of the unitary group \\( U(n) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (S : Set (Fin n → ℂ)) (hS : S.Finite) : ∀ u : (Fin n → ℂ), ∀ x : (Fin n → ℂ), x ∈ convexHull ℝ S → u • x ∈ convexHull ℝ S := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuous function from \\( \\mathbb{R} \\) to \\( \\mathbb{R} \\) with a bounded derivative and \\( f \\) is not uniformly continuous, then for any real number \\( M \\), there exists an \\( x \\) such that \\( M < |f(x)| \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Continuous f) (h'f : ∃ M, ∀ (x : ℝ), |deriv f x| ≤ M) (hb : ¬UniformContinuous f) : ∀ (M : ℝ), ∃ x, M < |f x| := by sorry"
+  },
+  {
+    "informal_statement": "If \\( C \\) is a nonempty subset of a complete inner product space \\( H \\) and there is no unique point in \\( C \\) closest to \\( x \\), then \\( C \\) is not convex.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] (C : Set H) (hC : C.Nonempty) (x : H) (hC2 : ¬∃! y, y ∈ C ∧ ∀ z ∈ C, ‖x - z‖ ≥ ‖x - y‖) : ¬Convex ℝ C := by sorry"
+  },
+  {
+    "informal_statement": "If a set \\( U \\) in a normed space acted upon by a topological group \\( G \\) contains all its orbit points and the orbit of a point \\( x \\) in \\( U \\) is not open, then \\( U \\) is not open.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {G : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace (Fin n → ℝ)] [NormedAddCommGroup (Fin n → ℝ)] [NormedSpace ℝ (Fin n → ℝ)] [MulAction G (Fin n → ℝ)] (U : Set (Fin n → ℝ)) (hU' : ∀ (g : G), ∀ x ∈ U, g • x ∈ U) (x : Fin n → ℝ) (hx : x ∈ U) (g : G) (hU : ¬IsOpen (MulAction.orbit G x)) : ¬IsOpen U := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) and \\( g \\) are functions from a normed space \\( E \\) to \\( \\mathbb{R} \\), \\( g \\) is integrable with respect to a measure \\( \\mu \\), and there exists an \\( x \\) such that \\( (f \\cdot g)(x) \\) is not equal to the integral of \\( f(y) \\cdot g(T(y - x)) \\) with respect to \\( \\mu \\), then \\( f \\) is not integrable with respect to \\( \\mu \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] (T : E →ₗ[ℝ] E) (f g : E → ℝ) (μ : MeasureTheory.Measure E) (hg : MeasureTheory.Integrable g μ) (hf : ∃ x, (f * g) x ≠ ∫ (y : E), f y * g (T (y - x)) ∂μ) : ¬MeasureTheory.Integrable f μ := by sorry"
+  },
+  {
+    "informal_statement": "For any natural number \\( n \\) and real matrix \\( A \\) of size \\( n \\times n \\), if there exists a sequence of matrices \\( A_n \\) each with determinant 1, then the determinant of \\( A \\) is also 1.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (A_n : ℕ → Matrix (Fin n) (Fin n) ℝ) (hA : ∀ (n_1 : ℕ), (A_n n_1).det = 1) : A.det = 1 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( Q \\) is an irreducible polynomial over the integers, \\( Q \\) divides \\( P \\), and \\( P \\) has a real root, then for any integers \\( a \\) and \\( b \\), if \\( a \\) divides the constant term of \\( Q \\) and \\( b \\) divides the linear term of \\( Q \\), then \\( a \\cdot b \\) divides the quadratic term of \\( Q \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (P Q : Polynomial ℤ) (hQ : Irreducible Q) (hPQ : Q ∣ P) (hE : ∃ z, Polynomial.eval₂ (algebraMap ℤ ℂ) z P = 0 ∧ z.im = 0) : ∀ (a b : ℤ), a ∣ Q.coeff 0 → b ∣ Q.coeff 1 → a * b ∣ Q.coeff 2 := by sorry"
+  },
+  {
+    "informal_statement": "For a self-adjoint linear operator \\( T \\) on a finite-dimensional inner product space \\( V \\), if \\( x \\) is in the convex hull of a set \\( S \\), then \\( T(x) \\) is also in the convex hull of \\( S \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (T : V →ₗ[ℝ] V) (hT : IsSelfAdjoint T) (S : Set V) (x : V) (hx : x ∈ (convexHull ℝ) S) : T x ∈ (convexHull ℝ) S := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( D \\) be an integral domain with field of fractions \\( F \\). If \\( r \\in F \\) satisfies \\( |r| < 1 \\), then the geometric series \\( \\sum_{n=0}^{\\infty} r^n \\) converges in \\( F \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {D : Type*} [CommRing D] [IsDomain D] [Algebra D ℝ] {F : Type*} [Field F] [Algebra D F] [NormedField F] (r : F) (hr : ‖r‖ < 1) : Summable (fun n : ℕ => r ^ n) := by sorry"
+  },
+  {
+    "informal_statement": "If \\( B \\) is a function from \\( V \\times V \\) to \\( \\mathbb{R} \\) that is not measurable, then the intersection of two measurable spaces \\( \\sigma_1 \\) and \\( \\sigma_2 \\) on \\( V \\) is not the entire space.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [AddCommGroup V] [Module ℝ V] [MeasurableSpace V] [TopologicalSpace V] (B : V → V → ℝ) (σ1 σ2 : Set (Set V)) (hσ1 hσ2 : MeasurableSpace V) (hσ : ¬Measurable fun v₁ v₂ => B v₁ v₂) : σ1 ⊓ σ2 ≠ ⊤ := by sorry"
+  },
+  {
+    "informal_statement": "Let $(f_n)$ be a sequence of functions in $\\mathrm{L}^p(\\mu)$ that converges pointwise to $f$ and is dominated by some function $g \\in \\mathrm{L}^p(\\mu)$. Then $f \\in \\mathrm{L}^p(\\mu)$ and $\\lim_{n \\to \\infty} \\|f_n - f\\|_p = 0$.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {p : ℝ} (hp : 1 ≤ p) {f : ℝ → ℝ} {f_n : ℕ → ℝ → ℝ} {g : ℝ → ℝ} {μ : MeasureTheory.Measure ℝ} (hf : ∀ n, MeasureTheory.Memℒp (f_n n) (ENNReal.ofReal p) μ) (hg : MeasureTheory.Memℒp g (ENNReal.ofReal p) μ) (hfg : ∀ n, ∀ x, |f_n n x| ≤ g x) (h : ∀ x, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |f_n n x - f x| < ε) : MeasureTheory.Memℒp f (ENNReal.ofReal p) μ ∧ ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |(∫ (x : ℝ) in Set.univ, |f_n n x - f x| ^ p ∂μ) ^ (1 / p)| < ε := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( G \\) be a finite group acting on a commutative ring \\( R \\). If \\( r \\in R \\) is an element with trivial orbit under \\( G \\), then \\( r \\) is a unit in \\( R \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [IsDomain R] [Fintype R] {G : Type*} [Group G] [MulAction G R] (r : R) (h : {g : G | g • r = r} = {1}) : IsUnit r := by sorry"
+  },
+  {
+    "informal_statement": "For a polynomial \\( P(x) \\) with roots that are primitive \\( n \\)-th roots of unity, the derivative \\( P'(1) \\) is zero if and only if \\( n \\) is even.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (P : Polynomial ℂ) (hP : ∀ (z : ℂ), z ∈ P.roots → ∃ k < n, z = Complex.exp (2 * π * Complex.I * ↑k / ↑n)) : P.derivative.eval 1 = 0 ↔ Even n := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( V \\) be a finite-dimensional vector space over \\( \\mathbb{R} \\) with a basis \\( B \\) that forms a Hilbert basis. If \\( T: V \\to V \\) is a linear operator with minimal polynomial \\( m(x) \\), then \\( m(x) \\) has real coefficients.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [Fintype V] [AddCommGroup V] [Module ℝ V] (B : Basis (Fin (Fintype.card V)) ℝ V) (T : Module.End ℝ V) (m : Polynomial ℝ) (h : m.eval₂ (algebraMap ℝ (Module.End ℝ V)) T = 0) : ∀ i, m.coeff i ∈ Set.range (algebraMap ℝ ℝ) := by sorry"
+  },
+  {
+    "informal_statement": "For a matrix A over an integral domain D, the rank of A equals the rank of its image under the canonical map to the fraction field of D.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {D : Type*} [CommRing D] [IsDomain D] [Algebra D (FractionRing D)] (m n : ℕ) (A : Matrix (Fin m) (Fin n) D) : A.rank = (A.map ⇑(algebraMap D (FractionRing D))).rank := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( X \\) and \\( Y \\) be independent random variables with integer values. If \\( X \\) and \\( Y \\) satisfy the congruences \\( X \\equiv a_i \\pmod{m_i} \\) and \\( Y \\equiv b_i \\pmod{m_i} \\) for \\( i = 1, 2, \\ldots, n \\), then \\( X + Y \\) satisfies the congruences \\( X + Y \\equiv a_i + b_i \\pmod{m_i} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (m : Fin n → ℕ) (a b : Fin n → ℤ) (X Y : ℤ) (hX : ∀ i, X % (m i) = a i) (hY : ∀ i, Y % (m i) = b i) : ∀ i, (X + Y) % (m i) = (a i + b i) % (m i) := by sorry"
+  },
+  {
+    "informal_statement": "For a real symmetric matrix \\( A \\) and a segment \\( [a, b] \\subset \\mathbb{R} \\), if \\( \\lambda \\) is an eigenvalue of \\( A \\) and \\( \\lambda \\in [a, b] \\), then the image of the segment \\( [a, b] \\) under the linear transformation defined by \\( A \\) contains the segment \\( [\\lambda a, \\lambda b] \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : A.transpose = A) (a b : ℝ) (hab : a ≤ b) (eigenvalue : ℝ) (heigenvalue : ∃ x, A.mulVec x = eigenvalue • x) (h : eigenvalue ∈ Set.Icc a b) : Set.range (fun x => eigenvalue * x) ⊇ Set.Icc (eigenvalue * a) (eigenvalue * b) := by sorry"
+  },
+  {
+    "informal_statement": "For a twice differentiable function \\( f: \\mathbb{R} \\to \\mathbb{R} \\), if the angle between the vectors \\( \\langle 1, f'(x) \\rangle \\) and \\( \\langle f'(x), f''(x) \\rangle \\) is constant for all \\( x \\), then \\( f \\) is a linear function.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : ∀ x, DifferentiableAt ℝ f x) (hf' : ∀ x, DifferentiableAt ℝ (deriv f) x) (hf'' : ∀ x, DifferentiableAt ℝ (deriv (deriv f)) x) (h : ∀ x y, (Real.cos (Real.arctan (deriv f x / deriv (deriv f) x))) * (1 : ℝ) + (Real.sin (Real.arctan (deriv f x / deriv (deriv f) x))) * (deriv f x) = (Real.cos (Real.arctan (deriv f y / deriv (deriv f) y))) * (1 : ℝ) + (Real.sin (Real.arctan (deriv f y / deriv (deriv f) y))) * (deriv f y)) : ∃ a b, ∀ x, f x = a * x + b := by sorry"
+  },
+  {
+    "informal_statement": "For a commutative ring \\( R \\) with no non-trivial linear isomorphisms between \\( V \\) and its dual, there exists a non-zero vector \\( v \\) in \\( V \\) such that the bilinear form \\( b \\) applied to \\( v \\) and any vector \\( w \\) in \\( V \\) is zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [IsDomain R] {V : Type*} [AddCommGroup V] [Module R V] (b : V →ₗ[R] V →ₗ[R] R) (hb : ¬Nonempty (V ≃ₗ[R] Module.Dual R V)) : ∃ v, v ≠ 0 ∧ ∀ (w : V), (b v) w = 0 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuous, integrable function on the interval \\([a, b]\\), then the integral of \\( f \\) over \\([a, b]\\) is equal to the difference of the antiderivative of \\( f \\) evaluated at \\( b \\) and \\( a \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (a b : ℝ) (hf: ContinuousOn f (Set.Icc a b)) (hab : a ≤ b) : ∫ x in a..b, f x = (fun x => ∫ t in a..x, f t) b - (fun x => ∫ t in a..x, f t) a := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is approximated by a sequence of continuous functions \\( P_n \\) on \\( [0, 2\\pi] \\) such that \\( T(P_n) \\) approximates \\( T(f) \\) for a linear operator \\( T \\) with a nontrivial kernel or fails to approximate \\( T(f) \\) uniformly, then \\( f \\) is not continuous on \\( [0, 2\\pi] \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (π : ℝ) (f : ℝ → ℝ) (T : (ℝ → ℝ) →L[ℝ] ℝ → ℝ) (P : ℕ → ℝ → ℝ) (hP : ∀ (n : ℕ), ContinuousOn (P n) (Set.Icc 0 (2 * π))) (hP' : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc 0 (2 * π), |f x - P n x| < ε) (hf : (∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc 0 (2 * π), |T (P n) x - T f x| < ε) ∧ LinearMap.ker T ≠ ⊥ ∨ (∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ∃ x ∈ Set.Icc 0 (2 * π), ε ≤ |T (P n) x - T f x|) ∧ LinearMap.ker T = ⊥) : ¬ContinuousOn f (Set.Icc 0 (2 * π)) := by sorry"
+  },
+  {
+    "informal_statement": "For a finite group \\( G \\) with a representation \\( \\rho \\) mapping group elements to \\( 2 \\times 2 \\) complex matrices, if \\( \\rho(g) \\) has a non-zero real parameter \\( \\theta \\) such that \\( \\rho(g) \\) has an eigenvector with eigenvalue \\( e^{-\\theta i} \\) and the trace of \\( \\rho(g) \\) is not \\( 2 \\cosh(\\theta i) \\), then no vector \\( x \\) satisfies \\( \\rho(g)x = e^{\\theta i} x \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {G : Type*} [Group G] [Fintype G] (ρ : G → Matrix (Fin 2) (Fin 2) ℂ) (g : G) (θ : ℝ) (hθ : θ ≠ 0) (h' : ∃ x, (ρ g).mulVec x = Complex.exp (-↑θ * Complex.I) • x) (h : (ρ g).trace ≠ 2 * Complex.cosh (↑θ * Complex.I)) : ∀ (x : Fin 2 → ℂ), (ρ g).mulVec x ≠ Complex.exp (↑θ * Complex.I) • x := by sorry"
+  },
+  {
+    "informal_statement": "If a polynomial \\( P \\) over a normed field \\( F \\) has zero derivative and is arbitrarily small near a point \\( c \\), then \\( P \\) is identically zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {F : Type*} [Field F] [CharZero F] [TopologicalSpace F] [PseudoMetricSpace F] [NormedField F] (c : F) (P : Polynomial F) (hP' : Polynomial.derivative P = 0) (hP : ∀ ε > 0, ∃ δ > 0, ∀ x ∈ Metric.ball c δ, ‖Polynomial.eval x P‖ < ε) (hP'' : Polynomial.derivative (Polynomial.C 0) = 0) : P = Polynomial.C 0 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a function on an open set \\( U \\) in \\( \\mathbb{R}^n \\) where \\( f \\) is constant on \\( U \\) and has a non-zero partial derivative at some point in \\( U \\), then \\( f \\) is not differentiable on \\( U \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (U : Set (Fin n → ℝ)) (hU : IsOpen U) (f : (Fin n → ℝ) → ℝ) (h : ∀ x ∈ U, ∀ y ∈ U, f x = f y) (hf : ∃ x ∈ U, ∃ i, ((fderiv ℝ f x) fun j => if i = j then 1 else 0) ≠ 0) : ¬DifferentiableOn ℝ f U := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuous real function with continuous derivative, bijective, and its inverse is not differentiable at some point \\( y \\) where \\( y = f(x) \\), then there exists an \\( x \\) such that the derivative of \\( f \\) at \\( x \\) is zero.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Continuous f) (hf' : Continuous (deriv f)) (hf_inv : Function.Bijective f) (x y : ℝ) (hxy : y = f x) (hf_deriv : ¬DifferentiableAt ℝ (fun y => f⁻¹ y) y) : ∃ x, deriv f x = 0 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f(x, t) = e^{tx} \\) for \\( x \\in \\mathbb{R} \\) and \\( t \\in [a, b] \\). If \\( F(t) = \\int_0^1 f(x, t) \\, dx \\), then \\( F(t) \\) is continuous on \\( [a, b] \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (a b : ℝ) (hab : a ≤ b) : ContinuousOn (fun t : ℝ => ∫ x in (0 : ℝ)..1, Real.exp (t * x)) (Set.Icc a b) := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( Q \\) be a quadratic form on a vector space \\( V \\) over \\( \\mathbb{R} \\). If \\( Q \\) is represented in polar form \\( Q(v) = B(v, v) \\) for some symmetric bilinear form \\( B \\), then \\( B \\) is a multilinear map.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [Fintype V] [AddCommGroup V] [Module ℝ V] (B : V → V → ℝ) (hB : ∀ v w, B v w = B w v) (Q : V → ℝ) (hQ : ∀ v, Q v = B v v) : ∃ f : V →ₗ[ℝ] V →ₗ[ℝ] ℝ, ∀ v w, f v w = B v w := by sorry"
+  },
+  {
+    "informal_statement": "The Fourier series of a locally integrable periodic real-valued function converges pointwise to the function at every point within the affine span of the function's support.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : MeasureTheory.Integrable f MeasureTheory.volume) (h : ∀ x, f x = f (x + 1)) : ∀ x ∈ Function.support f, ∀ ε : ℝ, ε > 0 → ∃ N : ℕ, ∀ n : ℕ, n ≥ N → |f x - ∑' i : Fin n, f (x + i) * 2 * π * i| < ε := by sorry"
+  },
+  {
+    "informal_statement": "If a function \\( f \\) is zero at a point \\( c \\) in an open set \\( U \\), and for every \\( \\epsilon > 0 \\), there exists a \\( \\delta > 0 \\) such that \\( f \\) is non-zero in \\( U \\) within \\( \\delta \\) of \\( c \\), but \\( f \\) has a zero in every neighborhood of \\( c \\) within \\( U \\), then \\( f \\) is not \\( k \\)-times continuously differentiable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (k : ℕ) (U : Set ℝ) (f : ℝ → ℝ) (hU : IsOpen U) (c : ℝ) (hc : c ∈ U) (h : f c = 0) (h' : ∀ ε > 0, ∃ δ > 0, ∀ x ∈ U, ‖x - c‖ < δ → f x ≠ 0) (hf : ∀ V ⊆ U, V ∈ nhds c → ∃ x ∈ V, f x = 0) : ¬ContDiff ℝ (↑k) f := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( A \\) be an affine space and \\( f: A \\to [0, \\infty) \\) a measurable function. If \\( \\{f_n\\} \\) is a sequence of non-negative measurable functions converging pointwise to \\( f \\), then \\( \\int_A f \\, d\\mu \\leq \\liminf_{n \\to \\infty} \\int_A f_n \\, d\\mu \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {A : Type*} [MeasurableSpace A] (μ : MeasureTheory.Measure A) (f : A → ℝ) (f_n : ℕ → A → ℝ) (hf : ∀ n, Measurable (f_n n)) (h : ∀ x, 0 ≤ f x) (h' : ∀ n x, 0 ≤ f_n n x) (h'' : ∀ x, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |f_n n x - f x| < ε) : ∫ x, f x ∂μ ≤ ⨅ n, ∫ x, f_n n x ∂μ := by sorry"
+  },
+  {
+    "informal_statement": "For a path-connected topological space X with a measure, if a measurable function f : X → ℝ is positive and non-negative everywhere, then its integral over X is non-negative.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [TopologicalSpace X] [PathConnectedSpace X] [MeasureTheory.MeasureSpace X] (f : X → ℝ) (hf : 0 < f) (hf_meas : Measurable f) (hf_nonneg : ∀ (x : X), 0 ≤ f x) : 0 ≤ ∫ (x : X), f x := by sorry"
+  },
+  {
+    "informal_statement": "If a sequence of functions \\( f_n \\) converges pointwise to \\( f \\) in \\( L^p \\) space and there exists a function \\( g \\) such that \\( f_n \\) does not uniformly approximate \\( g \\), then there exists an \\( n \\) for which \\( f_n \\) is not in \\( L^p \\) space.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (p : ℝ) (hp : 1 ≤ p) (f : ℝ → ℝ) (f_n : ℕ → ℝ → ℝ) (h : MeasureTheory.Memℒp f (ENNReal.ofReal p) MeasureTheory.volume) (h' : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ (x : ℝ), |f_n n x - f x| < ε) (hf : ∃ g, MeasureTheory.Memℒp g (ENNReal.ofReal p) MeasureTheory.volume ∧ ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ∃ x, ε ≤ |f_n n x - g x|) : ∃ n, ¬MeasureTheory.Memℒp (f_n n) (ENNReal.ofReal p) MeasureTheory.volume := by sorry"
+  },
+  {
+    "informal_statement": "For a natural number n, a uniformly continuous and differentiable function f from Fin n → ℝ to ℝ, and a compact set K containing x, the norm of the derivative of f at x is bounded by its norm at 0.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : (Fin n → ℝ) → ℝ) (hf : UniformContinuous f) (hf' : Differentiable ℝ f) (K : Set (Fin n → ℝ)) (hK : IsCompact K) (x : Fin n → ℝ) (hx : x ∈ K) : ‖fderiv ℝ f x‖ ≤ ‖fderiv ℝ f 0‖ := by sorry"
+  },
+  {
+    "informal_statement": "For a random variable \\( X \\) on a measure space \\( \\Omega \\) with measure \\( \\mu \\), if the integral of the squared deviation of \\( X \\) from its mean is less than zero, then this integral cannot equal any square of a real number \\( \\sigma \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {Ω : Type*} [MeasureTheory.MeasureSpace Ω] (X : Ω → ℝ) (μ : MeasureTheory.Measure Ω) (hX : ∫ (ω : Ω), (X ω - ∫ (ω : Ω), X ω ∂μ) ^ 2 ∂μ < 0) : ∀ (σ : ℝ), ∫ (ω : Ω), (X ω - ∫ (ω : Ω), X ω ∂μ) ^ 2 ∂μ ≠ σ ^ 2 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f : \\mathbb{R} \\times \\mathbb{R} \\to \\mathbb{R} \\) is continuous and the partial derivative of \\( f \\) with respect to \\( x \\) at \\( (a, b) \\) is zero, while the partial derivative with respect to \\( y \\) at \\( (a, b) \\) is non-zero, then \\( (a, b) \\) is not a local extremum of \\( f \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ × ℝ → ℝ) (a b : ℝ) (hf : Continuous f) (h : deriv (fun x => f (x, b)) a = 0 → deriv (fun y => f (a, y)) b ≠ 0) : ¬IsLocalExtr f (a, b) := by sorry"
+  },
+  {
+    "informal_statement": "Let $(X, \\mu)$ be a measure space and $\\{f_n\\}$ a sequence of functions in $\\mathrm{L}^p(X)$. If $\\sum_{n=1}^\\infty \\mu(\\{x \\in X : |f_n(x)| > \\epsilon\\}) < \\infty$ for some $\\epsilon > 0$, then almost everywhere, $|f_n(x)| \\to 0$ as $n \\to \\infty$.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (p : ℝ) (hp : 1 ≤ p) {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X) (f : ℕ → X → ℝ) (hf : ∀ n, MeasureTheory.Memℒp (f n) (ENNReal.ofReal p) μ) (ε : ℝ) (hε : 0 < ε) (h : Summable fun n => μ { x | ε ≤ |f n x| }) : ∀ᵐ x ∂μ, ∀ᶠ n in atTop, |f n x| < ε := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f : \\mathbb{C} \\to \\mathbb{C} \\) maps every complex number to a value in the range of the algebra map from \\( R \\) to \\( \\mathbb{C} \\), and \\( f \\) is not constant, then \\( f \\) is not complex differentiable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [CharZero R] [Algebra R ℂ] [NormedRing R] [NormedSpace ℂ R] (f : ℂ → ℂ) (hR : ∀ (z : ℂ), f z ∈ Set.range ⇑(algebraMap R ℂ)) (hf : ∀ (c : ℂ), ∃ z, f z ≠ c) : ¬Differentiable ℂ f := by sorry"
+  },
+  {
+    "informal_statement": "If a sequence of uniformly continuous functions converges uniformly on a compact set, then the limit function is also uniformly continuous on that set.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℕ → ℝ → ℝ) (hf : ∀ n, UniformContinuous (f n)) (h : TendstoUniformlyOn f l atTop s) (hs : IsCompact s) : UniformContinuousOn l s := by sorry"
+  },
+  {
+    "informal_statement": "For a differentiable function \\( f \\) at point \\( c \\), if a sequence \\( X_n \\) converges to \\( c \\), then \\( f(X_n) \\) converges to \\( f(c) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (c : ℝ) (hf : DifferentiableAt ℝ f c) (X_n : ℕ → ℝ) (h : ∀ ε > 0, ∃ N, ∀ n ≥ N, |X_n n - c| < ε) (ε : ℝ) (εpos : ε > 0) : ∃ N, ∀ n ≥ N, |f (X_n n) - f c| < ε := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( T: V \\to W \\) be a linear map between vector spaces \\( V \\) and \\( W \\). If \\( \\mathcal{F} \\) is an independent \\(\\sigma\\)-algebra on \\( V \\), then the kernel of \\( T \\) is a subspace of \\( V \\) that is measurable with respect to \\( \\mathcal{F} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V W : Type*} [NormedAddCommGroup V] [NormedAddCommGroup W] [NormedSpace ℝ V] [NormedSpace ℝ W] [MeasurableSpace V] [MeasurableSpace W] (T : V →ₗ[ℝ] W) (F : Set (Set V)) (hF : MeasurableSpace V) (hF' : ∀ (s : Set V), s ∈ F ↔ MeasurableSet s) (hF'' : ∀ (s : Set V), s ∈ F → ∀ (t : Set V), t ∈ F → s ∩ t = ∅ → s ∪ t = Set.univ → s = t) : {v : V | T v = 0} ∈ F := by sorry"
+  },
+  {
+    "informal_statement": "For a field \\( F \\) with characteristic \\( p \\), a finite-dimensional vector space \\( V \\) over \\( F \\), and a bilinear form \\( B \\) on \\( V \\), there exist vectors \\( x \\) and \\( y \\) in \\( V \\) such that \\( B(x, y) \\neq -B(y, x) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {F : Type*} [Field F] (p : ℕ) [CharP F p] {V : Type*} [Fintype V] [AddCommGroup V] [Module F V] (B : V → V → F) (hB : ∀ (b : Basis (Fin (Fintype.card V)) F V), ∃ i j, B (b i) (b j) ≠ if i = j then 0 else -B (b j) (b i)) : ∃ x y, B x y ≠ -B y x := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a continuous function from \\( \\mathbb{R} \\) to \\( \\mathbb{R} \\) that is neither strictly monotonic nor strictly anti-monotonic, then \\( f \\) cannot be expressed as \\( a + bx \\) for any real numbers \\( a \\) and \\( b \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Continuous f) (h : ¬StrictMono f ∧ ¬StrictAnti f) : ∀ (a b : ℝ), f ≠ fun x => a + b * x := by sorry"
+  },
+  {
+    "informal_statement": "For a linear operator \\( T \\) on a finite-dimensional complex normed space \\( V \\), if \\( \\lambda \\) is an eigenvalue with eigenvector \\( v \\), then \\( \\|\\lambda\\| \\) is either bounded above by the operator norm of \\( T \\) or bounded below by the infimum of \\( \\|T w\\| / \\|w\\| \\) over all nonzero \\( w \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] (T : V →ₗ[ℂ] V) (eigenvalue : ℂ) (eigenvector : V) (h : T eigenvector = eigenvalue • eigenvector) : ‖eigenvalue‖ ≤ ⨆ v, ‖T v‖ / ‖v‖ ∨ ‖eigenvalue‖ ≤ ⨅ v, ‖T v‖ / ‖v‖ := by sorry"
+  },
+  {
+    "informal_statement": "For a symmetric bilinear form \\( B \\) on a Euclidean vector space \\( V \\), and a differentiable function \\( f: \\mathbb{R} \\to V \\), the integral \\( \\int_a^b B(f(t), f'(t)) \\, dt \\) can be evaluated using integration by parts.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (B : V → V → ℝ) (hB : ∀ x y, B x y = B y x) (f : ℝ → V) (hf : Differentiable ℝ f) (a b : ℝ) : ∃ g : ℝ → ℝ, ∫ x in a..b, B (f x) (deriv f x) = g b - g a := by sorry"
+  },
+  {
+    "informal_statement": "For any vector \\( \\mathbf{v} \\) in a vector space with a given norm, if \\( \\|\\mathbf{v}\\| = 1 \\), then \\( \\theta = \\cos^{-1}(\\mathbf{v} \\cdot \\mathbf{u}) \\) is defined for any unit vector \\( \\mathbf{u} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v u : E) (hv : ‖v‖ = 1) : ∃ θ, θ = Real.arccos (inner v u) := by sorry"
+  },
+  {
+    "informal_statement": "For a complete, T2 normed space \\(X\\), if \\(f : \\mathbb{N} \\to X \\to \\mathbb{R}\\) is a sequence of continuous functions converging to \\(f_{\\text{lim}}\\) and \\(f_{\\text{lim}}\\) is continuous, then there exists a positive \\(\\epsilon\\) such that for any \\(N \\in \\mathbb{N}\\), there is an \\(n \\geq N\\) and an \\(x \\in X\\) with \\(\\epsilon \\leq |f_n(x) - f_{\\text{lim}}(x)|\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [TopologicalSpace X] [T2Space X] [CompleteSpace X] (f : ℕ → X → ℝ) (f_lim : X → ℝ) (hf : ∀ (n : ℕ), Continuous (f n)) (h : Continuous f_lim → ∀ (M : ℝ), ∃ n x, M < |f n x|) : ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ∃ x, ε ≤ |f n x - f_lim x| := by sorry"
+  },
+  {
+    "informal_statement": "For any positive integer n and any invertible n×n complex matrix A with distinct diagonal entries equal to its eigenvalues, if the determinant of A does not equal the product of its eigenvalues raised to their multiplicities, then A has at least one off-diagonal zero entry.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℂ) (eigenvalues : Fin n → ℂ) (multiplicity : Fin n → ℕ) (hA : A.det ≠ 0) (hA'' : ∀ (i : Fin n), A i i = eigenvalues i) (hA' : A.det ≠ ∏ i, eigenvalues i ^ multiplicity i) : ∃ i j, i ≠ j ∧ A i j = 0 := by sorry"
+  },
+  {
+    "informal_statement": "For a sequence of random vectors \\( X_n \\) in a vector space with a bilinear form \\( B \\), if \\( \\sum_{n=1}^\\infty \\mathbb{P}(B(X_n, X_n) > \\epsilon) < \\infty \\) for some \\( \\epsilon > 0 \\), then \\( \\mathbb{P}(\\limsup_{n \\to \\infty} \\{B(X_n, X_n) > \\epsilon\\}) = 0 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {Ω : Type*} [MeasureTheory.MeasureSpace Ω] (B : ℝ × ℝ → ℝ) (X : ℕ → Ω → ℝ) (ε : ℝ) (hε : 0 < ε) (hB : ∀ x y : ℝ, B (x, y) = B (y, x)) (hX : Summable fun n => (MeasureTheory.volume {ω | B (X n ω, X n ω) > ε}).toReal) : MeasureTheory.volume {ω | ∃ᶠ n in atTop, B (X n ω, X n ω) > ε} = 0 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( R \\) be a commutative ring with unity, and let \\( f \\in R[x] \\) be a polynomial. If \\( f \\) has a repeated root in the quotient field of \\( R \\), then the affine subspace defined by the roots of \\( f \\) in the affine space \\( \\mathbb{A}^1_R \\) is not a singleton.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [IsDomain R] [Nontrivial R] (f : Polynomial R) (hf : ∃ x, Polynomial.eval x f = 0 ∧ Polynomial.eval x (Polynomial.derivative f) = 0) : ¬{x | Polynomial.eval x f = 0}.Subsingleton := by sorry"
+  },
+  {
+    "informal_statement": "There exists a function \\( f \\) from natural numbers to real-valued functions such that for some positive \\( \\epsilon \\), there is a sequence of functions \\( f_n \\) whose integrals are bounded below by \\( \\epsilon \\), and there exists an \\( n \\) for which \\( f_n \\) is not equal to \\( \\frac{\\sin(nx)}{n} \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℕ → ℝ → ℝ) (f_def : ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ε ≤ ∫ (x : ℝ) in Set.univ, f n x ^ 2) : ∃ n, f n ≠ fun x => Real.sin (↑n * x) / ↑n := by sorry"
+  },
+  {
+    "informal_statement": "For any real-valued random variable \\( X \\) with finite variance, the variance \\( \\text{Var}(X) \\) is a non-negative real number.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {Ω : Type*} [MeasureTheory.MeasureSpace Ω] (X : Ω → ℝ) (hX : ∃ σ, ∫ (ω : Ω), (X ω - ∫ (ω : Ω), X ω) ^ 2 = σ ^ 2) : 0 ≤ ∫ (ω : Ω), (X ω - ∫ (ω : Ω), X ω) ^ 2 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( (X, d) \\) be a complete metric space and \\( V \\) a vector space with an orthonormal basis. If \\( f: X \\to V \\) is a continuous function, then for any Cauchy sequence \\( \\{x_n\\} \\) in \\( X \\), the sequence \\( \\{f(x_n)\\} \\) in \\( V \\) converges.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {X : Type*} [MetricSpace X] [CompleteSpace X] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {f : X → V} (hf : Continuous f) {x : ℕ → X} (hx : CauchySeq x) : CauchySeq (f ∘ x) := by sorry"
+  },
+  {
+    "informal_statement": "For a natural number \\( n \\), a commutative ring \\( R \\) with a domain, topological, and pseudometric structure, given ideals \\( I \\) and a Lipschitz function \\( f \\) with constant 1, if \\( f \\) has no unique fixed point, then there exist distinct indices \\( i \\) and \\( j \\) such that the join of \\( I_i \\) and \\( I_j \\) is not the top ideal.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {R : Type*} [CommRing R] [IsDomain R] [TopologicalSpace R] [PseudoMetricSpace R] (I : Fin n → Ideal R) (f : R → R) (hf : LipschitzWith 1 f) (hI : ¬∃! x, f x = x) : ∃ i j, i ≠ j ∧ I i ⊔ I j ≠ ⊤ := by sorry"
+  },
+  {
+    "informal_statement": "For a natural number \\( n \\), a group \\( G \\) with specified structures, an open set \\( U \\subset \\mathbb{R}^n \\), a differentiable function \\( f \\) on \\( U \\), and an element \\( g \\in G \\) such that \\( g \\cdot x \\) is not differentiable on \\( U \\), there exist points \\( x, y \\in U \\) where the norm of the difference \\( g \\cdot x - g \\cdot y \\) is not equal to the norm of \\( x - y \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {G : Type*} [Group G] [TopologicalSpace G] [MetricSpace G] [NormedAddCommGroup G] [NormedSpace ℝ G] (U : Set (Fin n → ℝ)) (hU : IsOpen U) (f : (Fin n → ℝ) → ℝ) (hf : DifferentiableOn ℝ f U) (g : G) [SMul G (Fin n → ℝ)] (hg : ¬DifferentiableOn ℝ (fun x => f (g • x)) U) : ∃ x ∈ U, ∃ y ∈ U, ‖g • x - g • y‖ ≠ ‖x - y‖ := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( G \\) be a finite group and \\( S \\subseteq G \\) a subset. If \\( G \\) is generated by \\( S \\) and \\( |G| = p^n \\) for some prime \\( p \\) and integer \\( n \\), then the order of any element in \\( S \\) is a power of \\( p \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {G : Type*} [Group G] [Fintype G] {S : Set G} (hS : Set.range (fun x : S => x) = Set.univ) {p : ℕ} [Fact p.Prime] {n : ℕ} (hn : Fintype.card G = p^n) : ∀ x ∈ S, ∃ k : ℕ, x ^ k = 1 ∧ k ≠ 0 ∧ (∀ m : ℕ, x ^ m ≠ 1 → p ∣ m) := by sorry"
+  },
+  {
+    "informal_statement": "If a function \\( f \\) on the interval \\([a, b]\\) satisfies a certain condition involving sequences \\( s_n \\) and their convergence to \\( f \\), then \\( f \\) is not bounded above.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ∀ (s : ℕ → ℝ → ℝ), (∀ (n : ℕ), ∀ x ∈ Set.Icc a b, |s n x - f x| ≤ 1) → ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ∃ x ∈ Set.Icc a b, ε ≤ |s n x - f x|) : ¬BddAbove (Set.range f) := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f: \\mathbb{R} \\to \\mathbb{R} \\) be a continuous, bijective function with continuous inverse. If \\( V \\) and \\( W \\) are subspaces of \\( \\mathbb{R} \\) such that \\( \\mathbb{R} = V \\oplus W \\), then \\( f(V) \\) and \\( f(W) \\) are subspaces of \\( \\mathbb{R} \\) such that \\( \\mathbb{R} = f(V) \\oplus f(W) \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Continuous f) (hf_inv : Continuous f⁻¹) (hf_bijective : Function.Bijective f) (V W : Set ℝ) (hV : V ⊆ Set.univ) (hW : W ⊆ Set.univ) (hVW : V ⊔ W = Set.univ) : f '' V ⊔ f '' W = Set.univ := by sorry"
+  },
+  {
+    "informal_statement": "For a Hilbert space \\( H \\) with an orthonormal basis \\( \\{e_i\\} \\), the Parseval identity holds: \\( \\sum_{i=1}^\\infty |\\langle x, e_i \\rangle|^2 = \\|x\\|^2 \\) for any \\( x \\in H \\), where \\( \\langle \\cdot, \\cdot \\rangle \\) denotes the inner product.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Countable H] (e : ℕ → H) (he : Orthonormal ℝ e) (x : H) : ∑' i : ℕ, (inner x (e i)) ^ 2 = ‖x‖ ^ 2 := by sorry"
+  },
+  {
+    "informal_statement": "For a vector space \\( V \\) over \\( \\mathbb{R} \\) with a quadratic form \\( q \\), if \\( q(v) = 1 \\) and \\( \\arccos(q(v)) \\neq 0 \\), then there exists a non-zero vector \\( v \\) such that \\( q(v) = 0 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [AddCommGroup V] [Module ℝ V] (q : V → ℝ) (v : V) (hqv : q v = 1) (hq : Real.arccos (q v) ≠ 0) : ∃ v, q v = 0 ∧ v ≠ 0 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f: \\mathbb{R}^n \\to \\mathbb{R} \\) be a convex function. If \\( \\|\\cdot\\|_1 \\) and \\( \\|\\cdot\\|_2 \\) are equivalent norms on \\( \\mathbb{R}^n \\), then \\( f \\) is continuous with respect to both norms.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : (Fin n → ℝ) → ℝ) (hf : ConvexOn ℝ (Set.univ : Set (Fin n → ℝ)) f) (norm1 norm2 : (Fin n → ℝ) → ℝ) (h : ∃ c : ℝ, 0 < c ∧ ∀ x : (Fin n → ℝ), norm1 x ≤ c * norm2 x) : Continuous f := by sorry"
+  },
+  {
+    "informal_statement": "If a continuous function \\( f: [a, b] \\to \\mathbb{R} \\) is differentiable on \\((a, b)\\) and \\( f(a) = f(b) \\), then there exists a connected subset \\( C \\subseteq (a, b) \\) such that \\( f'(x) = 0 \\) for all \\( x \\in C \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (a b : ℝ) (hab : a < b) (hf : ContinuousOn f (Set.Icc a b)) (hfd : DifferentiableOn ℝ f (Set.Ioo a b)) (hfa : f a = f b) : ∃ C ⊆ Set.Ioo a b, IsConnected C ∧ ∀ x ∈ C, deriv f x = 0 := by sorry"
+  },
+  {
+    "informal_statement": "If a sequence of monotone functions \\( f_n \\) converges uniformly to \\( f \\) on \\( \\mathbb{R} \\), and the convergence is eventually bounded by 1, then \\( f \\) is monotone.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (f_n : ℕ → ℝ → ℝ) (hf : ∀ (n : ℕ), Monotone (f_n n)) (h : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ (x : ℝ), |f_n n x - f x| < ε) (x y : ℝ) (hxy : x ≤ y) (h' : ∃ N, ∀ n ≥ N, ∀ (x : ℝ), |f_n n x - f x| < 1) : f x ≤ f y := by sorry"
+  },
+  {
+    "informal_statement": "For any alternating bilinear form \\( B \\) on a vector space \\( V \\) over \\( \\mathbb{R} \\), and any vectors \\( u, v \\in V \\), the expression \\( \\log(|B(u, v)|) \\) is defined if and only if \\( B(u, v) \\neq 0 \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [AddCommGroup V] [Module ℝ V] (B : V → V → ℝ) (hB : ∀ u v, B u v = -B v u) (u v : V) : (∃ k : ℝ, Real.log (|B u v|) = k) ↔ B u v ≠ 0 := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a monotone and continuous function on \\([a, b]\\), and \\( g \\) is an integrable function on \\([a, b]\\), then the composition \\( f \\circ g \\) is integrable on \\([a, b]\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Monotone f) (hg : ContinuousOn g (Set.Icc a b)) (h : IntervalIntegrable g volume a b) : IntervalIntegrable (f ∘ g) volume a b := by sorry"
+  },
+  {
+    "informal_statement": "If a series of continuous functions \\( f_n \\) converges continuously to a sum function on a compact set \\( K \\), then \\( f_n \\) does not uniformly converge to the sum function on \\( K \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (atTop : Filter ℕ) (K : Set ℝ) (hK : IsCompact K) (f : ℕ → ℝ → ℝ) (hf : ∀ (n : ℕ), Continuous (f n)) (h : (Continuous fun x => ∑' (n : ℕ), f n x) → ∃ ε > 0, ∀ (N : ℕ), ∃ n ≥ N, ∃ x ∈ K, ε ≤ |f n x - ∑' (m : ℕ), f m x|) : ¬TendstoUniformlyOn f (fun x => ∑' (n : ℕ), f n x) atTop K := by sorry"
+  },
+  {
+    "informal_statement": "For a sequence of functions \\( f_n \\) and a limit function \\( f_0 \\), if \\( f_n \\) converges pointwise to \\( f_0 \\) and \\( f_n \\) is dominated by an integrable function \\( g \\), then the integrals of \\( f_n \\cdot g \\) converge to the integral of \\( f_0 \\cdot g \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : ℕ → ℝ → ℝ) (f0 : ℝ → ℝ) (hf : ∀ (n : ℕ), MeasureTheory.Integrable (f n) MeasureTheory.volume) (h : ∀ (x ε : ℝ), ε > 0 → ∃ N, ∀ n ≥ N, |f n x - f0 x| < ε) (h' : ∃ g, MeasureTheory.Integrable g MeasureTheory.volume ∧ ∀ (n : ℕ) (x : ℝ), |f n x| ≤ g x) (g : ℝ → ℝ) (hg : MeasureTheory.Integrable g MeasureTheory.volume) (ε : ℝ) (hε : ε > 0) : ∃ N, ∀ n ≥ N, |(∫ (x : ℝ), f n x * g x) - ∫ (x : ℝ), f0 x * g x| < ε := by sorry"
+  },
+  {
+    "informal_statement": "For a real-valued function \\( f \\) and a natural number \\( n \\), if \\( f \\) is integrable but \\( |f|^2 \\) is not, then for any real number \\( M \\), there exists an \\( x \\) such that \\( M < |f(x)|^n \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (n : ℕ) (hf : MeasureTheory.Integrable f MeasureTheory.volume → ¬MeasureTheory.Integrable (fun x => |f x| ^ 2) MeasureTheory.volume) : ∀ (M : ℝ), ∃ x, M < |f x| ^ n := by sorry"
+  },
+  {
+    "informal_statement": "If a function \\( f \\) on \\(\\mathbb{R}\\) is continuous and its Fourier transform \\( \\hat{f} \\) is nonzero on a connected set, then \\( f \\) cannot be compactly supported.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (hf : Continuous f) (h : ¬∀ᵐ x : ℝ, (fun x => ∫ y, f y * Complex.exp (-(2 * π * y * x)) ∂y) x = 0) : ¬HasCompactSupport f := by sorry"
+  },
+  {
+    "informal_statement": "For any natural number \\( n \\), given a type \\( E \\) with additive commutative group structure, real vector space structure, measurable space, and measure space, if \\( T \\) is a function from \\( E \\) to \\( E \\) such that \\( T(0) = 0 \\), \\( A \\) is a subset of \\( E \\) with positive measure, and the measure of \\( T(A) \\) is non-positive, then for any element \\( A \\) in \\( E \\), \\( T(A) \\) is not equal to \\( A \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {E : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E] [MeasureTheory.MeasureSpace E] (T : E → E) (hT' : T 0 = 0) (A : Set E) (hA : 0 < MeasureTheory.volume A) (hT : MeasureTheory.volume (T '' A) ≤ 0) : ∀ (A : E), T A ≠ A := by sorry"
+  },
+  {
+    "informal_statement": "For a vector space \\( V \\) with a metric \\( d \\), the orthogonal complement of a subspace \\( W \\subset V \\) is the set of vectors \\( v \\in V \\) such that \\( d(v, w) = 0 \\) for all \\( w \\in W \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (W : Subspace ℝ V) : Wᗮ = {v : V | ∀ w : V, w ∈ W → ‖v - w‖ = 0} := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( G \\) be a finite group and \\( f: G \\to \\mathbb{R} \\) be a Lipschitz function. If \\( \\chi \\) is an irreducible character of \\( G \\), then \\( \\sum_{g \\in G} f(g) \\chi(g) = 0 \\) unless \\( \\chi \\) is the trivial character.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {G : Type*} [Fintype G] [Group G] [PseudoEMetricSpace G] (f : G → ℝ) (hf : LipschitzWith 1 f) (χ : G → ℂ) (hχ : Irreducible χ) : (∑ g : G, f g * χ g) = 0 ∨ χ = 1 := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( f: [a, b] \\to \\mathbb{R} \\) be a continuous function with a continuous inverse \\( f^{-1} \\). If \\( f' \\) is bounded on \\( [a, b] \\), then the family of functions \\( \\{ f^{-1} \\circ g : g \\in \\mathcal{G} \\} \\) is equicontinuous on \\( [f(a), f(b)] \\) for any equicontinuous family \\( \\mathcal{G} \\) of functions on \\( [a, b] \\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.Icc a b)) (hf_inv : ContinuousOn f⁻¹ (Set.Icc (f a) (f b))) (hab : a ≤ b) (h'f : ∃ M, ∀ x ∈ Set.Icc a b, |deriv f x| ≤ M) (g : ℕ → ℝ → ℝ) (hg : ∀ n, ContinuousOn (g n) (Set.Icc a b)) (hge : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc a b, |g n x - g N x| < ε) : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x ∈ Set.Icc (f a) (f b), |f⁻¹ (g n x) - f⁻¹ (g N x)| < ε := by sorry"
+  },
+  {
+    "informal_statement": "For any natural number \\( n \\), a commutative ring \\( R \\) with domain, Euclidean domain, characteristic zero, and normed space structure, and an open set \\( U \\) in \\( \\mathbb{R}^n \\), the derivative of a differentiable function \\( f \\) at \\( x \\in U \\) applied to \\( v \\) is equal to itself.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) {R : Type*} [CommRing R] [IsDomain R] [EuclideanDomain R] [CharZero R] [TopologicalSpace R] [NormedAddCommGroup R] [NormedSpace ℝ R] (U : Set (Fin n → ℝ)) (hU : IsOpen U) (f : (Fin n → ℝ) → R) (hf : Differentiable ℝ f) (x : Fin n → ℝ) (hx : x ∈ U) (v : Fin n → ℝ) : (fderiv ℝ f x) v = (fderiv ℝ f x) v := by sorry"
+  },
+  {
+    "informal_statement": "For a square-integrable function \\( f \\) on \\([0, 1]\\), the sum of the squares of its Fourier coefficients \\( c_n \\) satisfies \\(\\sum_{n=-\\infty}^{\\infty} |c_n|^2 \\leq \\frac{1}{\\epsilon^2} \\mathbb{P}(|f(x)| \\geq \\epsilon)\\) for any \\(\\epsilon > 0\\).",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℝ → ℝ) (ε : ℝ) (hf : MeasureTheory.Integrable f MeasureTheory.volume) (hε : 0 < ε) : ∑' n : ℤ, (c_n : ℝ) ^ 2 ≤ 1 / ε ^ 2 * (MeasureTheory.volume {x | |f x| ≥ ε}).toReal := by sorry"
+  },
+  {
+    "informal_statement": "If \\( p \\) is a prime number and there exists an integer \\( x \\) such that \\( x^p - x + 1 = 0 \\), then the assumption leads to a contradiction.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (p : ℕ) (hp : Nat.Prime p) (h : ∃ x, x ^ p - x + 1 = 0) : False := by sorry"
+  },
+  {
+    "informal_statement": "Let \\( R \\) be a commutative ring with unity, and \\( P(x) \\) a polynomial over \\( R \\). If \\( P'(x) = 0 \\) for all \\( x \\in R \\), then \\( P(x) \\) is constant. Furthermore, if \\( R \\) is finite, then \\( R \\) is isomorphic to a direct product of finite fields.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {R : Type*} [CommRing R] [IsDomain R] [Nontrivial R] [Fintype R] (P : Polynomial R) (hP : ∀ x : R, Polynomial.derivative P = 0) : ∃ c : R, ∀ x : R, P.eval x = c := by sorry"
+  },
+  {
+    "informal_statement": "If \\( f \\) is a complex function such that \\( f(z) = f(0) \\) for all \\( z \\), and \\( A \\) is a Hermitian matrix for which \\( A.map(f) \\) is not Hermitian, then \\( f \\) is not complex differentiable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (n : ℕ) (f : ℂ → ℂ) (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.transpose = A) (h : ∀ (z : ℂ), f z = f 0) (hf : (A.map f).transpose ≠ A.map f) : ¬Differentiable ℂ f := by sorry"
+  },
+  {
+    "informal_statement": "If a bounded sequence in \\(\\mathbb{R}\\) has a countable set of accumulation points, then the sequence itself is countable.",
+    "formal_statement": "import Mathlib\ntheorem tm_name (f : ℕ → ℝ) (hf : BddAbove (Set.range f)) (acc : Set.Countable { x | ∃ ε > 0, ∃ N, ∀ n ≥ N, |f n - x| < ε }) : Set.Countable (Set.range f) := by sorry"
+  },
+  {
+    "informal_statement": "In an affine space over a field of characteristic zero, the centroid of any non-collinear set of points is uniquely determined by the affine combination of these points.",
+    "formal_statement": "import Mathlib\ntheorem tm_name {F : Type*} [Field F] [CharZero F] {P : Type*} [AddCommGroup P] [Module F P] [Module.Free F P] {s : Set P} (hs : ¬ Collinear F s) [Fintype s] : ∃! c : P, ∑ i ∈ s, (c -ᵥ i) = (0 : P) := by sorry"
+  }
+]

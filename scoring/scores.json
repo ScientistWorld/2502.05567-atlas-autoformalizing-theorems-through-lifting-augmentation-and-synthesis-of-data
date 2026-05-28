@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "proofnet_autoformalization": {
+      "results": {
+        "base_qwen": {
+          "pass_at_1": 31.25,
+          "pass_at_8": 31.25,
+          "pass_at_32": 31.25,
+          "format_success_rate": 100.0,
+          "mean_reference_token_f1": 38.95,
+          "training_parallel_statements_k": 0.0
+        },
+        "atlas_scaled_qwen": {
+          "pass_at_1": 34.38,
+          "pass_at_8": 34.38,
+          "pass_at_32": 34.38,
+          "format_success_rate": 96.88,
+          "mean_reference_token_f1": 39.51,
+          "training_parallel_statements_k": 2.048
+        }
+      }
+    }
+  }
+}

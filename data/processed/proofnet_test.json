@@ -1,0 +1,258 @@
+[
+  {
+    "name": "exercise_1_13b",
+    "split": "test",
+    "informal_statement": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Im}(f)$ is constant, then $f$ is constant.",
+    "formal_statement": "theorem exercise_1_13b {f : ℂ → ℂ} (Ω : Set ℂ) (a b : Ω) (h : IsOpen Ω)\n  (hf : DifferentiableOn ℂ f Ω) (hc : ∃ (c : ℝ), ∀ z ∈ Ω, (f z).im = c) :\n  f a = f b := by sorry",
+    "goal": "f : ℂ → ℂ\nΩ : Set ℂ\na b : ↑Ω\nh : IsOpen Ω\nhf : DifferentiableOn ℂ f Ω\nhc : ∃ c, ∀ z ∈ Ω, (f z).im = c\n⊢ f ↑a = f ↑b",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_1_19a",
+    "split": "test",
+    "informal_statement": "Prove that the power series $\\sum nz^n$ does not converge on any point of the unit circle.",
+    "formal_statement": "theorem exercise_1_19a (z : ℂ) (hz : abs z = 1) (s : ℕ → ℂ)\n    (h : s = (λ n => ∑ i in (range n), i * z ^ i)) :\n    ¬ ∃ y, Tendsto s atTop (𝓝 y) := by sorry",
+    "goal": "z : ℂ\nhz : Complex.abs z = 1\ns : ℕ → ℂ\nh : s = fun n => ∑ i ∈ range n, ↑i * z ^ i\n⊢ ¬∃ y, Tendsto s atTop (𝓝 y)",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_1_19c",
+    "split": "test",
+    "informal_statement": "Prove that the power series $\\sum zn/n$ converges at every point of the unit circle except $z = 1$.",
+    "formal_statement": "theorem exercise_1_19c (z : ℂ) (hz : abs z = 1) (hz2 : z ≠ 1) (s : ℕ → ℂ)\n    (h : s = (λ n => ∑ i in (range n), i * z / i)) :\n    ∃ z, Tendsto s atTop (𝓝 z) := by sorry",
+    "goal": "z : ℂ\nhz : Complex.abs z = 1\nhz2 : z ≠ 1\ns : ℕ → ℂ\nh : s = fun n => ∑ i ∈ range n, ↑i * z / ↑i\n⊢ ∃ z, Tendsto s atTop (𝓝 z)",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_2_2",
+    "split": "test",
+    "informal_statement": "Show that $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$.",
+    "formal_statement": "theorem exercise_2_2 :\n  Tendsto (λ y => ∫ x in (0 : ℝ)..y, Real.sin x / x) atTop (𝓝 (Real.pi / 2)) := by sorry",
+    "goal": "⊢ Tendsto (fun y => ∫ (x : ℝ) in 0 ..y, x.sin / x) atTop (𝓝 (Real.pi / 2))",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_2_13",
+    "split": "test",
+    "informal_statement": "Suppose $f$ is an analytic function defined everywhere in $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient in the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial.",
+    "formal_statement": "theorem exercise_2_13 {f : ℂ → ℂ}\n    (hf : ∀ z₀ : ℂ, ∃ (s : Set ℂ) (c : ℕ → ℂ), IsOpen s ∧ z₀ ∈ s ∧\n      ∀ z ∈ s, Tendsto (λ n => ∑ i in range n, (c i) * (z - z₀)^i) atTop (𝓝 (f z₀))\n      ∧ ∃ i, c i = 0) :\n    ∃ (c : ℕ → ℂ) (n : ℕ), f = λ z => ∑ i in range n, (c i) * z ^ n := by sorry",
+    "goal": "f : ℂ → ℂ\nhf :\n  ∀ (z₀ : ℂ),\n    ∃ s c,\n      IsOpen s ∧ z₀ ∈ s ∧ ∀ z ∈ s, Tendsto (fun n => ∑ i ∈ range n, c i * (z - z₀) ^ i) atTop (𝓝 (f z₀)) ∧ ∃ i, c i = 0\n⊢ ∃ c n, f = fun z => ∑ i ∈ range n, c i * z ^ n",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_3_4",
+    "split": "test",
+    "informal_statement": "Show that $ \\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ for $a > 0$.",
+    "formal_statement": "theorem exercise_3_4 (a : ℝ) (ha : 0 < a) :\n    Tendsto (λ y => ∫ x in -y..y, x * Real.sin x / (x ^ 2 + a ^ 2))\n    atTop (𝓝 (Real.pi * (Real.exp (-a)))) := by sorry",
+    "goal": "a : ℝ\nha : 0 < a\n⊢ Tendsto (fun y => ∫ (x : ℝ) in -y..y, x * x.sin / (x ^ 2 + a ^ 2)) atTop (𝓝 (Real.pi * (-a).exp))",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_3_14",
+    "split": "test",
+    "informal_statement": "Prove that all entire functions that are also injective take the form $f(z) = az + b$, $a, b \\in \\mathbb{C}$ and $a \\neq 0$.",
+    "formal_statement": "theorem exercise_3_14 {f : ℂ → ℂ} (hf : Differentiable ℂ f)\n    (hf_inj : Function.Injective f) :\n    ∃ (a b : ℂ), f = (λ z => a * z + b) ∧ a ≠ 0 := by sorry",
+    "goal": "f : ℂ → ℂ\nhf : Differentiable ℂ f\nhf_inj : Injective f\n⊢ ∃ a b, (f = fun z => a * z + b) ∧ a ≠ 0",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_5_1",
+    "split": "test",
+    "informal_statement": "Prove that if $f$ is holomorphic in the unit disc, bounded and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+    "formal_statement": "theorem exercise_5_1 (f : ℂ → ℂ) (hf : DifferentiableOn ℂ f (ball 0 1))\n  (hb : Bornology.IsBounded (Set.range f)) (h0 : f ≠ 0) (zeros : ℕ → ℂ) (hz : ∀ n, f (zeros n) = 0)\n  (hzz : Set.range zeros = {z | f z = 0 ∧ z ∈ (ball (0 : ℂ) 1)}) :\n  ∃ (z : ℂ), Tendsto (λ n => (∑ i in range n, (1 - zeros i))) atTop (𝓝 z) := by sorry",
+    "goal": "f : ℂ → ℂ\nhf : DifferentiableOn ℂ f (ball 0 1)\nhb : Bornology.IsBounded (Set.range f)\nh0 : f ≠ 0\nzeros : ℕ → ℂ\nhz : ∀ (n : ℕ), f (zeros n) = 0\nhzz : Set.range zeros = {z | f z = 0 ∧ z ∈ ball 0 1}\n⊢ ∃ z, Tendsto (fun n => ∑ i ∈ range n, (1 - zeros i)) atTop (𝓝 z)",
+    "header": "import Mathlib\n\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology\n\n"
+  },
+  {
+    "name": "exercise_1_1b",
+    "split": "test",
+    "informal_statement": "If $r$ is rational $(r \\neq 0)$ and $x$ is irrational, prove that $rx$ is irrational.",
+    "formal_statement": "theorem exercise_1_1b\n(x : ℝ)\n(y : ℚ)\n(h : y ≠ 0)\n: ( Irrational x ) -> Irrational ( x * y ) := by sorry",
+    "goal": "x : ℝ\ny : ℚ\nh : y ≠ 0\n⊢ Irrational x → Irrational (x * ↑y)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_4",
+    "split": "test",
+    "informal_statement": "Let $E$ be a nonempty subset of an ordered set; suppose $\\alpha$ is a lower bound of $E$ and $\\beta$ is an upper bound of $E$. Prove that $\\alpha \\leq \\beta$.",
+    "formal_statement": "theorem exercise_1_4\n(α : Type*) [PartialOrder α]\n(s : Set α)\n(x y : α)\n(h₀ : Set.Nonempty s)\n(h₁ : x ∈ lowerBounds s)\n(h₂ : y ∈ upperBounds s)\n: x ≤ y := by sorry",
+    "goal": "α : Type u_1\ninst✝ : PartialOrder α\ns : Set α\nx y : α\nh₀ : s.Nonempty\nh₁ : x ∈ lowerBounds s\nh₂ : y ∈ upperBounds s\n⊢ x ≤ y",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_8",
+    "split": "test",
+    "informal_statement": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "formal_statement": "theorem exercise_1_8 : ¬ ∃ (r : ℂ → ℂ → Prop), IsLinearOrder ℂ r := by sorry",
+    "goal": "⊢ ¬∃ r, IsLinearOrder ℂ r",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_12",
+    "split": "test",
+    "informal_statement": "If $z_1, \\ldots, z_n$ are complex, prove that $|z_1 + z_2 + \\ldots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$.",
+    "formal_statement": "theorem exercise_1_12 (n : ℕ) (f : ℕ → ℂ) :\n  abs (∑ i in range n, f i) ≤ ∑ i in range n, abs (f i) := by sorry",
+    "goal": "n : ℕ\nf : ℕ → ℂ\n⊢ Complex.abs (∑ i ∈ range n, f i) ≤ ∑ i ∈ range n, Complex.abs (f i)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_14",
+    "split": "test",
+    "informal_statement": "If $z$ is a complex number such that $|z|=1$, that is, such that $z \\bar{z}=1$, compute $|1+z|^{2}+|1-z|^{2}$.",
+    "formal_statement": "theorem exercise_1_14\n  (z : ℂ) (h : abs z = 1)\n  : (abs (1 + z)) ^ 2 + (abs (1 - z)) ^ 2 = 4 := by sorry",
+    "goal": "z : ℂ\nh : Complex.abs z = 1\n⊢ Complex.abs (1 + z) ^ 2 + Complex.abs (1 - z) ^ 2 = 4",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_17",
+    "split": "test",
+    "informal_statement": "Prove that $|\\mathbf{x}+\\mathbf{y}|^{2}+|\\mathbf{x}-\\mathbf{y}|^{2}=2|\\mathbf{x}|^{2}+2|\\mathbf{y}|^{2}$ if $\\mathbf{x} \\in R^{k}$ and $\\mathbf{y} \\in R^{k}$.",
+    "formal_statement": "theorem exercise_1_17\n  (n : ℕ)\n  (x y : EuclideanSpace ℝ (Fin n)) -- R^n\n  : ‖x + y‖^2 + ‖x - y‖^2 = 2*‖x‖^2 + 2*‖y‖^2 := by sorry",
+    "goal": "n : ℕ\nx y : EuclideanSpace ℝ (Fin n)\n⊢ ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_1_18b",
+    "split": "test",
+    "informal_statement": "If $k = 1$ and $\\mathbf{x} \\in R^{k}$, prove that there does not exist $\\mathbf{y} \\in R^{k}$ such that $\\mathbf{y} \\neq 0$ but $\\mathbf{x} \\cdot \\mathbf{y}=0$",
+    "formal_statement": "theorem exercise_1_18b\n  : ¬ ∀ (x : ℝ), ∃ (y : ℝ), y ≠ 0 ∧ x * y = 0 := by sorry",
+    "goal": "⊢ ¬∀ (x : ℝ), ∃ y, y ≠ 0 ∧ x * y = 0",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_19a",
+    "split": "test",
+    "informal_statement": "If $A$ and $B$ are disjoint closed sets in some metric space $X$, prove that they are separated.",
+    "formal_statement": "theorem exercise_2_19a {X : Type*} [MetricSpace X]\n  (A B : Set X) (hA : IsClosed A) (hB : IsClosed B) (hAB : Disjoint A B) :\n  SeparatedNhds A B := by sorry",
+    "goal": "X : Type u_1\ninst✝ : MetricSpace X\nA B : Set X\nhA : IsClosed A\nhB : IsClosed B\nhAB : Disjoint A B\n⊢ SeparatedNhds A B",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_25",
+    "split": "test",
+    "informal_statement": "Prove that every compact metric space $K$ has a countable base.",
+    "formal_statement": "theorem exercise_2_25 {K : Type*} [MetricSpace K] [CompactSpace K] :\n  ∃ (B : Set (Set K)), Set.Countable B ∧ IsTopologicalBasis B := by sorry",
+    "goal": "K : Type u_1\ninst✝¹ : MetricSpace K\ninst✝ : CompactSpace K\n⊢ ∃ B, B.Countable ∧ IsTopologicalBasis B",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_27b",
+    "split": "test",
+    "informal_statement": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that at most countably many points of $E$ are not in $P$.",
+    "formal_statement": "theorem exercise_2_27b (k : ℕ) (E P : Set (EuclideanSpace ℝ (Fin k)))\n  (hE : E.Nonempty ∧ ¬ Set.Countable E)\n  (hP : P = {x | ∀ U ∈ 𝓝 x, (P ∩ E).Nonempty ∧ ¬ Set.Countable (P ∩ E)}) :\n  Set.Countable (E \\ P) := by sorry",
+    "goal": "k : ℕ\nE P : Set (EuclideanSpace ℝ (Fin k))\nhE : E.Nonempty ∧ ¬E.Countable\nhP : P = {x | ∀ U ∈ 𝓝 x, (P ∩ E).Nonempty ∧ ¬(P ∩ E).Countable}\n⊢ (E \\ P).Countable",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_29",
+    "split": "test",
+    "informal_statement": "Prove that every open set in $\\mathbb{R}$ is the union of an at most countable collection of disjoint segments.",
+    "formal_statement": "theorem exercise_2_29 (U : Set ℝ) (hU : IsOpen U) :\n  ∃ (f : ℕ → Set ℝ), (∀ n, ∃ a b : ℝ, f n = {x | a < x ∧ x < b}) ∧ (∀ n, f n ⊆ U) ∧\n  (∀ n m, n ≠ m → f n ∩ f m = ∅) ∧\n  U = ⋃ n, f n := by sorry",
+    "goal": "U : Set ℝ\nhU : IsOpen U\n⊢ ∃ f,\n    (∀ (n : ℕ), ∃ a b, f n = {x | a < x ∧ x < b}) ∧\n      (∀ (n : ℕ), f n ⊆ U) ∧ (∀ (n m : ℕ), n ≠ m → f n ∩ f m = ∅) ∧ U = ⋃ n, f n",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_2a",
+    "split": "test",
+    "informal_statement": "Prove that $\\lim_{n \\rightarrow \\infty}\\sqrt{n^2 + n} -n = 1/2$.",
+    "formal_statement": "theorem exercise_3_2a\n  : Tendsto (λ (n : ℝ) => (sqrt (n^2 + n) - n)) atTop (𝓝 (1/2)) := by sorry",
+    "goal": "⊢ Tendsto (fun n => √(n ^ 2 + n) - n) atTop (𝓝 (1 / 2))",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_5",
+    "split": "test",
+    "informal_statement": "For any two real sequences $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, prove that $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\rightarrow \\infty} a_{n}+\\limsup _{n \\rightarrow \\infty} b_{n},$ provided the sum on the right is not of the form $\\infty-\\infty$.",
+    "formal_statement": "theorem exercise_3_5\n  (a b : ℕ → ℝ)\n  (h : limsup a + limsup b ≠ 0) :\n  limsup (λ n => a n + b n) ≤ limsup a + limsup b := by sorry",
+    "goal": "a b : ℕ → ℝ\nh : limsup a + limsup b ≠ 0\n⊢ (limsup fun n => a n + b n) ≤ limsup a + limsup b",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_7",
+    "split": "test",
+    "informal_statement": "Prove that the convergence of $\\Sigma a_{n}$ implies the convergence of $\\sum \\frac{\\sqrt{a_{n}}}{n}$ if $a_n\\geq 0$.",
+    "formal_statement": "theorem exercise_3_7\n  (a : ℕ → ℝ)\n  (h : ∃ y, (Tendsto (λ n => (∑ i in (range n), a i)) atTop (𝓝 y))) :\n  ∃ y, Tendsto (λ n => (∑ i in (range n), sqrt (a i) / n)) atTop (𝓝 y) := by sorry",
+    "goal": "a : ℕ → ℝ\nh : ∃ y, Tendsto (fun n => ∑ i ∈ range n, a i) atTop (𝓝 y)\n⊢ ∃ y, Tendsto (fun n => ∑ i ∈ range n, √(a i) / ↑n) atTop (𝓝 y)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_13",
+    "split": "test",
+    "informal_statement": "Prove that the Cauchy product of two absolutely convergent series converges absolutely.",
+    "formal_statement": "theorem exercise_3_13\n  (a b : ℕ → ℝ)\n  (ha : ∃ y, (Tendsto (λ n => (∑ i in (range n), |a i|)) atTop (𝓝 y)))\n  (hb : ∃ y, (Tendsto (λ n => (∑ i in (range n), |b i|)) atTop (𝓝 y))) :\n  ∃ y, (Tendsto (λ n => (∑ i in (range n),\n  λ i => (∑ j in range (i + 1), a j * b (i - j)))) atTop (𝓝 y)) := by sorry",
+    "goal": "a b : ℕ → ℝ\nha : ∃ y, Tendsto (fun n => ∑ i ∈ range n, |a i|) atTop (𝓝 y)\nhb : ∃ y, Tendsto (fun n => ∑ i ∈ range n, |b i|) atTop (𝓝 y)\n⊢ ∃ y, Tendsto (fun n => ∑ i ∈ range n, fun i => ∑ j ∈ range (i + 1), a j * b (i - j)) atTop (𝓝 y)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_21",
+    "split": "test",
+    "informal_statement": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
+    "formal_statement": "theorem exercise_3_21\n  {X : Type*} [MetricSpace X] [CompleteSpace X]\n  (E : ℕ → Set X)\n  (hE : ∀ n, E n ⊃ E (n + 1))\n  (hE' : Tendsto (λ n => Metric.diam (E n)) atTop (𝓝 0)) :\n  ∃ a, Set.iInter E = {a} := by sorry",
+    "goal": "X : Type u_1\ninst✝¹ : MetricSpace X\ninst✝ : CompleteSpace X\nE : ℕ → Set X\nhE : ∀ (n : ℕ), E n ⊃ E (n + 1)\nhE' : Tendsto (fun n => Metric.diam (E n)) atTop (𝓝 0)\n⊢ ∃ a, Set.iInter E = {a}",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_1a",
+    "split": "test",
+    "informal_statement": "Suppose $f$ is a real function defined on $\\mathbb{R}$ which satisfies $\\lim_{h \\rightarrow 0} f(x + h) - f(x - h) = 0$ for every $x \\in \\mathbb{R}$. Show that $f$ does not need to be continuous.",
+    "formal_statement": "theorem exercise_4_1a\n  : ∃ (f : ℝ → ℝ), (∀ (x : ℝ), Tendsto (λ y => f (x + y) - f (x - y)) (𝓝 0) (𝓝 0)) ∧ ¬ Continuous f := by sorry",
+    "goal": "⊢ ∃ f, (∀ (x : ℝ), Tendsto (fun y => f (x + y) - f (x - y)) (𝓝 0) (𝓝 0)) ∧ ¬Continuous f",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_3",
+    "split": "test",
+    "informal_statement": "Let $f$ be a continuous real function on a metric space $X$. Let $Z(f)$ (the zero set of $f$ ) be the set of all $p \\in X$ at which $f(p)=0$. Prove that $Z(f)$ is closed.",
+    "formal_statement": "theorem exercise_4_3\n  {α : Type} [MetricSpace α]\n  (f : α → ℝ) (h : Continuous f) (z : Set α) (g : z = f⁻¹' {0})\n  : IsClosed z := by sorry",
+    "goal": "α : Type\ninst✝ : MetricSpace α\nf : α → ℝ\nh : Continuous f\nz : Set α\ng : z = f ⁻¹' {0}\n⊢ IsClosed z",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_4b",
+    "split": "test",
+    "informal_statement": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that if $g(p) = f(p)$ for all $p \\in P$ then $g(p) = f(p)$ for all $p \\in X$.",
+    "formal_statement": "theorem exercise_4_4b\n  {α : Type} [MetricSpace α]\n  {β : Type} [MetricSpace β]\n  (f g : α → β)\n  (s : Set α)\n  (h₁ : Continuous f)\n  (h₂ : Continuous g)\n  (h₃ : Dense s)\n  (h₄ : ∀ x ∈ s, f x = g x)\n  : f = g := by sorry",
+    "goal": "α : Type\ninst✝¹ : MetricSpace α\nβ : Type\ninst✝ : MetricSpace β\nf g : α → β\ns : Set α\nh₁ : Continuous f\nh₂ : Continuous g\nh₃ : Dense s\nh₄ : ∀ x ∈ s, f x = g x\n⊢ f = g",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_5b",
+    "split": "test",
+    "informal_statement": "Show that there exist a set $E \\subset \\mathbb{R}$ and a real continuous function $f$ defined on $E$, such that there does not exist a continuous real function $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$.",
+    "formal_statement": "theorem exercise_4_5b\n  : ∃ (E : Set ℝ) (f : ℝ → ℝ), (ContinuousOn f E) ∧\n  (¬ ∃ (g : ℝ → ℝ), Continuous g ∧ ∀ x ∈ E, f x = g x) := by sorry",
+    "goal": "⊢ ∃ E f, ContinuousOn f E ∧ ¬∃ g, Continuous g ∧ ∀ x ∈ E, f x = g x",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_8a",
+    "split": "test",
+    "informal_statement": "Let $f$ be a real uniformly continuous function on the bounded set $E$ in $R^{1}$. Prove that $f$ is bounded on $E$.",
+    "formal_statement": "theorem exercise_4_8a\n  (E : Set ℝ) (f : ℝ → ℝ) (hf : UniformContinuousOn f E)\n  (hE : Bornology.IsBounded E) : Bornology.IsBounded (Set.image f E) := by sorry",
+    "goal": "E : Set ℝ\nf : ℝ → ℝ\nhf : UniformContinuousOn f E\nhE : Bornology.IsBounded E\n⊢ Bornology.IsBounded (f '' E)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_11a",
+    "split": "test",
+    "informal_statement": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
+    "formal_statement": "theorem exercise_4_11a\n  {X : Type*} [MetricSpace X]\n  {Y : Type*} [MetricSpace Y]\n  (f : X → Y) (hf : UniformContinuous f)\n  (x : ℕ → X) (hx : CauchySeq x) :\n  CauchySeq (λ n => f (x n)) := by sorry",
+    "goal": "X : Type u_1\ninst✝¹ : MetricSpace X\nY : Type u_2\ninst✝ : MetricSpace Y\nf : X → Y\nhf : UniformContinuous f\nx : ℕ → X\nhx : CauchySeq x\n⊢ CauchySeq fun n => f (x n)",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_15",
+    "split": "test",
+    "informal_statement": "Prove that every continuous open mapping of $R^{1}$ into $R^{1}$ is monotonic.",
+    "formal_statement": "theorem exercise_4_15 {f : ℝ → ℝ}\n  (hf : Continuous f) (hof : IsOpenMap f) :\n  Monotone f := by sorry",
+    "goal": "f : ℝ → ℝ\nhf : Continuous f\nhof : IsOpenMap f\n⊢ Monotone f",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_21a",
+    "split": "test",
+    "informal_statement": "Suppose $K$ and $F$ are disjoint sets in a metric space $X, K$ is compact, $F$ is closed. Prove that there exists $\\delta>0$ such that $d(p, q)>\\delta$ if $p \\in K, q \\in F$.",
+    "formal_statement": "theorem exercise_4_21a {X : Type*} [MetricSpace X]\n  (K F : Set X) (hK : IsCompact K) (hF : IsClosed F) (hKF : Disjoint K F) :\n  ∃ (δ : ℝ), δ > 0 ∧ ∀ (p q : X), p ∈ K → q ∈ F → dist p q ≥ δ := by sorry",
+    "goal": "X : Type u_1\ninst✝ : MetricSpace X\nK F : Set X\nhK : IsCompact K\nhF : IsClosed F\nhKF : Disjoint K F\n⊢ ∃ δ > 0, ∀ (p q : X), p ∈ K → q ∈ F → dist p q ≥ δ",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  }
+]
