@@ -22,9 +22,26 @@ export HF_DATASETS_OFFLINE=1
 export ATLAS_TRAIN_SIZE="${ATLAS_TRAIN_SIZE:-8192}"
 export ATLAS_VALID_SIZE="${ATLAS_VALID_SIZE:-256}"
 export ATLAS_EVAL_SIZE="${ATLAS_EVAL_SIZE:-64}"
-export ATLAS_EPOCHS="${ATLAS_EPOCHS:-1}"
-export ATLAS_BATCH_SIZE="${ATLAS_BATCH_SIZE:-1}"
-export ATLAS_GRAD_ACCUM="${ATLAS_GRAD_ACCUM:-16}"
-export ATLAS_MAX_LENGTH="${ATLAS_MAX_LENGTH:-768}"
+export ATLAS_GENERATE_TEMPERATURE="${ATLAS_GENERATE_TEMPERATURE:-0.6}"
+export ATLAS_GENERATE_TOP_P="${ATLAS_GENERATE_TOP_P:-0.9}"
+export ATLAS_NUM_RETURN_SEQUENCES="${ATLAS_NUM_RETURN_SEQUENCES:-8}"
 
-bash scripts/reproduce.sh
+python method/atlas_pipeline.py prepare \
+  --train-size "$ATLAS_TRAIN_SIZE" \
+  --valid-size "$ATLAS_VALID_SIZE" \
+  --eval-size "$ATLAS_EVAL_SIZE"
+
+python method/atlas_pipeline.py generate \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
+  --output predictions/base_qwen/proofnet_test.json
+
+python method/atlas_pipeline.py generate \
+  --adapter-path checkpoints/atlas_qwen_lora \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
+  --output predictions/atlas_qwen_lora/proofnet_test.json
+
+bash scripts/evaluate.sh

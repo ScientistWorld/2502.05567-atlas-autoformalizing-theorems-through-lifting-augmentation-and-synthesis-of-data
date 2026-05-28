@@ -23,6 +23,9 @@ python method/atlas_pipeline.py prepare \
   --eval-size "${ATLAS_EVAL_SIZE:-32}"
 
 python method/atlas_pipeline.py generate \
+  --temperature "${ATLAS_GENERATE_TEMPERATURE:-0}" \
+  --top-p "${ATLAS_GENERATE_TOP_P:-0.9}" \
+  --num-return-sequences "${ATLAS_NUM_RETURN_SEQUENCES:-1}" \
   --output predictions/base_qwen/proofnet_test.json
 
 bash scripts/evaluate.sh

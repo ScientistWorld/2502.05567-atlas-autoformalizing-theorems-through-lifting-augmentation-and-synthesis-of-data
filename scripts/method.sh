@@ -23,6 +23,9 @@ python method/atlas_pipeline.py train \
 
 python method/atlas_pipeline.py generate \
   --adapter-path checkpoints/atlas_qwen_lora \
+  --temperature "${ATLAS_GENERATE_TEMPERATURE:-0}" \
+  --top-p "${ATLAS_GENERATE_TOP_P:-0.9}" \
+  --num-return-sequences "${ATLAS_NUM_RETURN_SEQUENCES:-1}" \
   --output predictions/atlas_qwen_lora/proofnet_test.json
 
 bash scripts/evaluate.sh

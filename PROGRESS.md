@@ -15,11 +15,13 @@
 - Job `9cafb192-346` expanded the run to 8,192 released ATLAS pairs and 64 held-out ProofNet examples. With the stricter token-F1 proxy threshold (`0.65`), the zero-shot local student scored `pass_at_1 = 7.81`; the scaled ATLAS translator scored `pass_at_1 = 32.81`.
 - The deterministic run emits one candidate per theorem, so `pass_at_1`, `pass_at_8`, and `pass_at_32` are identical in the current scores. The trained model used `training_parallel_statements_k = 8.192`.
 - `python validate.py --compare` passes with the proposed ATLAS translator in `scoring/scores.json`. The local Qwen zero-shot baseline is kept in `scoring/diagnostics.json` rather than `scores.json` because it is not the same model as the paper's Llama3.1 initialization baseline.
+- The local Qwen zero-shot baseline remains in `scoring/diagnostics.json`; `scoring/scores.json` contains only methods that can be compared against `scoring/reference.json`.
 
 ## Remaining
 
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
 - Broader reproduction would add sampled multi-candidate decoding for pass@8/pass@32 and additional benchmarks from Table 2.
+- A follow-up job is configured to generate eight sampled candidates per ProofNet item for both the zero-shot local student and the ATLAS-trained student, so `pass_at_8` is no longer a copy of deterministic `pass_at_1`.
 
 ## Issues
 
