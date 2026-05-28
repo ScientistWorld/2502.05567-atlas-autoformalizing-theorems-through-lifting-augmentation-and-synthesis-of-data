@@ -15,3 +15,7 @@
 - Audited the pending expansion job and fixed PutnamBench preparation: the released file has no `split` field and no reference formal statements, so it is retained only as a format-only diagnostic and cannot be used to claim an additional scored setting.
 - Kept `core_claim_plus` pending on a completed reference-backed miniF2F improvement or a future Lean/NLI evaluator for no-reference benchmarks.
 - Hardened `scripts/evaluate.sh`/`eval/` so missing required method artifacts fail, future prediction outputs carry training metadata, and generated job logs are no longer tracked.
+
+### [2026-05-28 23:58] - core_claim
+- Completed final packaging audit for the requested minimum milestone. The workspace contains the ATLAS scaled method, method-independent evaluator, scoring artifacts, download/reproduction scripts, and container setup.
+- Stopped at `core_claim`: ProofNet supports the central claim, while miniF2F remains diagnostic and higher-fidelity Lean/NLI evaluation or ablations remain future work.

@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Continue the actual ATLAS NL-to-Lean LoRA training pipeline on 32.768k released ATLAS pairs, then regenerate ProofNet and miniF2F 8-candidate artifacts. PutnamBench is generated only as a no-reference format diagnostic; ProofNet remains the scored target and miniF2F is the reference-backed candidate for possible core_claim_plus."
+notes: "Reproduced the ATLAS core claim in a scaled reusable environment: the LoRA-trained NL-to-Lean translator improves ProofNet proxy pass rates over the local zero-shot baseline, with scripts, scoring, data download, and container setup packaged. Stopping at core_claim; higher benchmarks remain documented future work."

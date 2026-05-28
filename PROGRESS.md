@@ -28,6 +28,7 @@
 
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
 - Higher milestones would require the expanded training job to improve the reference-backed miniF2F benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI for no-reference benchmarks such as the released PutnamBench file, or training ablation variants for the paper's component studies.
+- Final status for this reproduction is `core_claim`. The requested minimum reusable environment is packaged and validated; the prepared 32.768k expansion job did not produce new artifacts before wrap-up, so no higher milestone is claimed.
 
 ## Issues
 
