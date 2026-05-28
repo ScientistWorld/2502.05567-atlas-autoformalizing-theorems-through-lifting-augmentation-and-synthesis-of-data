@@ -16,4 +16,15 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "torch==2.4.0" \
+  "transformers==4.45.2" \
+  "datasets==3.0.1" \
+  "accelerate==0.34.2" \
+  "peft==0.13.2" \
+  "sentencepiece==0.2.0" \
+  "protobuf==5.28.2" \
+  "huggingface_hub[cli]==0.25.2" \
+  "python-Levenshtein==0.26.0" \
+  "easydict==1.13" \
+  "tqdm==4.66.5"

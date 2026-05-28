@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Evaluate autoformalization artifacts without importing method code."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+
+TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z_0-9'.]*|[∀∃→↔≤≥≠=:+*/^(){}\[\],.]|\d+")
+
+
+def read_json(path: Path):
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        json.dump(data, handle, indent=2, ensure_ascii=False)
+
+
+def normalize_formal(text: str) -> str:
+    text = text.replace("```lean", "").replace("```", "")
+    text = re.sub(r"^\s*import\s+Mathlib\s*", "", text, flags=re.MULTILINE)
+    text = re.sub(r"\b(theorem|lemma)\s+\S+", "theorem tm_name", text, count=1)
+    text = re.sub(r":=\s*by\s*sorry", "", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def tokens(text: str) -> Counter:
+    return Counter(TOKEN_RE.findall(normalize_formal(text)))
+
+
+def token_f1(candidate: str, reference: str) -> float:
+    cand, ref = tokens(candidate), tokens(reference)
+    if not cand or not ref:
+        return 0.0
+    overlap = sum((cand & ref).values())
+    if overlap == 0:
+        return 0.0
+    precision = overlap / sum(cand.values())
+    recall = overlap / sum(ref.values())
+    return 2 * precision * recall / (precision + recall)
+
+
+def format_success(candidate: str) -> bool:
+    normalized = normalize_formal(candidate)
+    return (
+        normalized.startswith("theorem ")
+        and ":" in normalized
+        and ("by sorry" in candidate or ":=" in candidate)
+        and len(tokens(normalized)) >= 5
+    )
+
+
+def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dict[str, float]:
+    rows = read_json(path)
+    solved = {k: 0 for k in ks}
+    format_ok = 0
+    best_scores = []
+
+    for row in rows:
+        reference = row.get("reference_formal_statement", "")
+        candidates = row.get("candidates", [])
+        candidate_scores = []
+        for candidate in candidates:
+            ok = format_success(candidate)
+            if ok:
+                format_ok += 1
+            candidate_scores.append(token_f1(candidate, reference) if ok else 0.0)
+        best_scores.append(max(candidate_scores, default=0.0))
+        for k in ks:
+            if max(candidate_scores[:k], default=0.0) >= similarity_threshold:
+                solved[k] += 1
+
+    total = max(len(rows), 1)
+    return {
+        "pass_at_1": round(100.0 * solved.get(1, 0) / total, 2),
+        "pass_at_8": round(100.0 * solved.get(8, solved.get(1, 0)) / total, 2),
+        "pass_at_32": round(100.0 * solved.get(32, solved.get(8, solved.get(1, 0))) / total, 2),
+        "format_success_rate": round(100.0 * format_ok / max(sum(len(r.get("candidates", [])) for r in rows), 1), 2),
+        "mean_reference_token_f1": round(100.0 * sum(best_scores) / total, 2),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--baseline", default="predictions/base_qwen/proofnet_test.json")
+    parser.add_argument("--method", default="predictions/atlas_qwen_lora/proofnet_test.json")
+    parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--threshold", type=float, default=0.45)
+    args = parser.parse_args()
+
+    results = {}
+    if Path(args.baseline).exists():
+        metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
+        metrics["training_parallel_statements_k"] = 0.0
+        results["base_qwen"] = metrics
+    if Path(args.method).exists():
+        metrics = evaluate_file(Path(args.method), args.threshold, [1, 8, 32])
+        metrics["training_parallel_statements_k"] = 2.048
+        results["atlas_scaled_qwen"] = metrics
+
+    scores = {"experiments": {"proofnet_autoformalization": {"results": results}}}
+    write_json(Path(args.output), scores)
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()

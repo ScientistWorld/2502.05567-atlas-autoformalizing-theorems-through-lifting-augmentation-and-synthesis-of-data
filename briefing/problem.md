@@ -1,17 +1,22 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The benchmark problem is theorem-statement autoformalization for Lean 4. Given a natural-language mathematical theorem statement, a system must output a Lean 4 formal theorem statement that compiles and preserves the mathematical meaning of the original statement.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a system reliably translate undergraduate- and graduate-level natural-language theorem statements into Lean 4 formal statements that are both syntactically valid and semantically faithful?
+
+The gap is that formal mathematical libraries and high-quality parallel corpora are limited, while raw mathematical text is difficult to filter into statements that can be formalized. A good solution should generalize across mathematical domains and difficulty levels, not only memorize existing formal-library statements.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Accurate autoformalization reduces the manual effort required to move ordinary mathematical writing into machine-checkable theorem prover languages. This supports formal verification, theorem-proving datasets, and more reliable computer-assisted mathematics.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should:
+
+- Produce Lean 4 statements that compile under a fixed Mathlib environment.
+- Preserve the semantic content of the source natural-language theorem.
+- Achieve high pass@k on held-out theorem-statement benchmarks such as ProofNet, PutnamBench, and MathQual.
+- Maintain fair comparison conditions across methods, including the same prompts, sampling settings where applicable, validation pipeline, seeds, and benchmark exclusions for methods trained on a test set.

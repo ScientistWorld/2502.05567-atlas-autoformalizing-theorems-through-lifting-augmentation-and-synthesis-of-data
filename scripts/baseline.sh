@@ -17,4 +17,12 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python method/atlas_pipeline.py prepare \
+  --train-size "${ATLAS_TRAIN_SIZE:-2048}" \
+  --valid-size "${ATLAS_VALID_SIZE:-128}" \
+  --eval-size "${ATLAS_EVAL_SIZE:-32}"
+
+python method/atlas_pipeline.py generate \
+  --output predictions/base_qwen/proofnet_test.json
+
+bash scripts/evaluate.sh
