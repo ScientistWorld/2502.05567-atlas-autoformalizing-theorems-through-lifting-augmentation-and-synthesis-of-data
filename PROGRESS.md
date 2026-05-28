@@ -19,11 +19,12 @@
 - The local Qwen zero-shot baseline remains in `scoring/diagnostics.json`; `scoring/scores.json` contains only methods that can be compared against `scoring/reference.json`.
 - Job `9548fc87-0c4` completed successfully and generated eight sampled candidates per theorem. ProofNet now scores `pass_at_1 = 32.81`, `pass_at_8 = 56.25`; the local zero-shot diagnostic baseline scores `pass_at_1 = 9.38`, `pass_at_8 = 23.44`.
 - The same ATLAS-trained checkpoint produced optional miniF2F diagnostics (`pass_at_1 = 25.00`, `pass_at_8 = 64.06`), but this is not claimed as a reproduced target because the primary metric is 2.66x below the paper's Table 4 value.
+- Prepared a follow-up GPU job that continues the same ATLAS LoRA training pipeline on `32,768` released ATLAS pairs, starting from the existing `checkpoint-512` adapter state when present. The job will regenerate ProofNet and miniF2F artifacts with eight sampled candidates.
 
 ## Remaining
 
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
-- Higher milestones would require improving the scaled model enough to reproduce an additional benchmark within validator tolerance, wiring Lean/Mathlib compilation plus back-translation/NLI, or training ablation variants for the paper's component studies.
+- Higher milestones would require the expanded training job to improve an additional benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI, or training ablation variants for the paper's component studies.
 
 ## Issues
 

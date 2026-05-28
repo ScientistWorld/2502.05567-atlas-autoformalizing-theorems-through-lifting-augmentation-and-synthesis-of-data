@@ -19,9 +19,16 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 
-export ATLAS_TRAIN_SIZE="${ATLAS_TRAIN_SIZE:-8192}"
-export ATLAS_VALID_SIZE="${ATLAS_VALID_SIZE:-256}"
-export ATLAS_EVAL_SIZE="${ATLAS_EVAL_SIZE:-64}"
+export ATLAS_TRAIN_SIZE="${ATLAS_TRAIN_SIZE:-32768}"
+export ATLAS_VALID_SIZE="${ATLAS_VALID_SIZE:-512}"
+export ATLAS_EVAL_SIZE="${ATLAS_EVAL_SIZE:-96}"
+export ATLAS_EPOCHS="${ATLAS_EPOCHS:-1}"
+export ATLAS_BATCH_SIZE="${ATLAS_BATCH_SIZE:-1}"
+export ATLAS_GRAD_ACCUM="${ATLAS_GRAD_ACCUM:-16}"
+export ATLAS_MAX_LENGTH="${ATLAS_MAX_LENGTH:-768}"
+export ATLAS_LEARNING_RATE="${ATLAS_LEARNING_RATE:-1e-5}"
+export ATLAS_EVAL_STEPS="${ATLAS_EVAL_STEPS:-100}"
+export ATLAS_SAVE_STEPS="${ATLAS_SAVE_STEPS:-256}"
 export ATLAS_GENERATE_TEMPERATURE="${ATLAS_GENERATE_TEMPERATURE:-0.6}"
 export ATLAS_GENERATE_TOP_P="${ATLAS_GENERATE_TOP_P:-0.9}"
 export ATLAS_NUM_RETURN_SEQUENCES="${ATLAS_NUM_RETURN_SEQUENCES:-8}"
@@ -36,6 +43,21 @@ python method/atlas_pipeline.py prepare-benchmark \
   --output data/processed/minif2f_test.json \
   --split test \
   --eval-size "$ATLAS_EVAL_SIZE"
+
+RESUME_ARGS=()
+if [ -d checkpoints/atlas_qwen_lora/checkpoint-512 ]; then
+  RESUME_ARGS=(--resume-from-checkpoint checkpoints/atlas_qwen_lora/checkpoint-512)
+fi
+
+python method/atlas_pipeline.py train \
+  --epochs "$ATLAS_EPOCHS" \
+  --batch-size "$ATLAS_BATCH_SIZE" \
+  --grad-accum "$ATLAS_GRAD_ACCUM" \
+  --max-length "$ATLAS_MAX_LENGTH" \
+  --learning-rate "$ATLAS_LEARNING_RATE" \
+  --eval-steps "$ATLAS_EVAL_STEPS" \
+  --save-steps "$ATLAS_SAVE_STEPS" \
+  "${RESUME_ARGS[@]}"
 
 python method/atlas_pipeline.py generate \
   --temperature "$ATLAS_GENERATE_TEMPERATURE" \
