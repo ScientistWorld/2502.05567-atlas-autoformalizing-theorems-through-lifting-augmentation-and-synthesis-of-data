@@ -9,10 +9,10 @@
           "training_parallel_statements_k": 0.0
         },
         "atlas_translator": {
-          "pass_at_1": 34.38,
-          "pass_at_8": 34.38,
-          "pass_at_32": 34.38,
-          "training_parallel_statements_k": 2.048
+          "pass_at_1": 79.69,
+          "pass_at_8": 79.69,
+          "pass_at_32": 79.69,
+          "training_parallel_statements_k": 8.192
         }
       }
     }

@@ -254,5 +254,261 @@
     "formal_statement": "theorem exercise_4_21a {X : Type*} [MetricSpace X]\n  (K F : Set X) (hK : IsCompact K) (hF : IsClosed F) (hKF : Disjoint K F) :\n  ∃ (δ : ℝ), δ > 0 ∧ ∀ (p q : X), p ∈ K → q ∈ F → dist p q ≥ δ := by sorry",
     "goal": "X : Type u_1\ninst✝ : MetricSpace X\nK F : Set X\nhK : IsCompact K\nhF : IsClosed F\nhKF : Disjoint K F\n⊢ ∃ δ > 0, ∀ (p q : X), p ∈ K → q ∈ F → dist p q ≥ δ",
     "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_1",
+    "split": "test",
+    "informal_statement": "Let $f$ be defined for all real $x$, and suppose that $|f(x)-f(y)| \\leq (x-y)^{2}$ for all real $x$ and $y$. Prove that $f$ is constant.",
+    "formal_statement": "theorem exercise_5_1\n  {f : ℝ → ℝ} (hf : ∀ x y : ℝ, |(f x - f y)| ≤ (x - y) ^ 2) :\n  ∃ c, f = λ x => c := by sorry",
+    "goal": "f : ℝ → ℝ\nhf : ∀ (x y : ℝ), |f x - f y| ≤ (x - y) ^ 2\n⊢ ∃ c, f = fun x => c",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_3",
+    "split": "test",
+    "informal_statement": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Fix $\\varepsilon>0$, and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is one-to-one if $\\varepsilon$ is small enough.",
+    "formal_statement": "theorem exercise_5_3 {g : ℝ → ℝ} (hg : Continuous g)\n  (hg' : ∃ M : ℝ, ∀ x : ℝ, |deriv g x| ≤ M) :\n  ∃ N, ∀ ε > 0, ε < N → Function.Injective (λ x : ℝ => x + ε * g x) := by sorry",
+    "goal": "g : ℝ → ℝ\nhg : Continuous g\nhg' : ∃ M, ∀ (x : ℝ), |deriv g x| ≤ M\n⊢ ∃ N, ∀ ε > 0, ε < N → Function.Injective fun x => x + ε * g x",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_5",
+    "split": "test",
+    "informal_statement": "Suppose $f$ is defined and differentiable for every $x>0$, and $f^{\\prime}(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$. Put $g(x)=f(x+1)-f(x)$. Prove that $g(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$.",
+    "formal_statement": "theorem exercise_5_5\n  {f : ℝ → ℝ}\n  (hfd : Differentiable ℝ f)\n  (hf : Tendsto (deriv f) atTop (𝓝 0)) :\n  Tendsto (λ x => f (x + 1) - f x) atTop atTop := by sorry",
+    "goal": "f : ℝ → ℝ\nhfd : Differentiable ℝ f\nhf : Tendsto (deriv f) atTop (𝓝 0)\n⊢ Tendsto (fun x => f (x + 1) - f x) atTop atTop",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_7",
+    "split": "test",
+    "informal_statement": "Suppose $f^{\\prime}(x), g^{\\prime}(x)$ exist, $g^{\\prime}(x) \\neq 0$, and $f(x)=g(x)=0$. Prove that $\\lim _{t \\rightarrow x} \\frac{f(t)}{g(t)}=\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}.$",
+    "formal_statement": "theorem exercise_5_7\n  {f g : ℝ → ℝ} {x : ℝ}\n  (hf' : DifferentiableAt ℝ f 0)\n  (hg' : DifferentiableAt ℝ g 0)\n  (hg'_ne_0 : deriv g 0 ≠ 0)\n  (f0 : f 0 = 0) (g0 : g 0 = 0) :\n  Tendsto (λ x => f x / g x) (𝓝 x) (𝓝 (deriv f x / deriv g x)) := by sorry",
+    "goal": "f g : ℝ → ℝ\nx : ℝ\nhf' : DifferentiableAt ℝ f 0\nhg' : DifferentiableAt ℝ g 0\nhg'_ne_0 : deriv g 0 ≠ 0\nf0 : f 0 = 0\ng0 : g 0 = 0\n⊢ Tendsto (fun x => f x / g x) (𝓝 x) (𝓝 (deriv f x / deriv g x))",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_17",
+    "split": "test",
+    "informal_statement": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+    "formal_statement": "theorem exercise_5_17\n  {f : ℝ → ℝ}\n  (hf' : DifferentiableOn ℝ f (Set.Icc (-1) 1))\n  (hf'' : DifferentiableOn ℝ (deriv f) (Set.Icc 1 1))\n  (hf''' : DifferentiableOn ℝ (deriv (deriv f)) (Set.Icc 1 1))\n  (hf0 : f (-1) = 0)\n  (hf1 : f 0 = 0)\n  (hf2 : f 1 = 1)\n  (hf3 : deriv f 0 = 0) :\n  ∃ x, x ∈ Set.Ioo (-1 : ℝ) 1 ∧ deriv (deriv (deriv f)) x ≥ 3 := by sorry",
+    "goal": "f : ℝ → ℝ\nhf' : DifferentiableOn ℝ f (Set.Icc (-1) 1)\nhf'' : DifferentiableOn ℝ (deriv f) (Set.Icc 1 1)\nhf''' : DifferentiableOn ℝ (deriv (deriv f)) (Set.Icc 1 1)\nhf0 : f (-1) = 0\nhf1 : f 0 = 0\nhf2 : f 1 = 1\nhf3 : deriv f 0 = 0\n⊢ ∃ x ∈ Set.Ioo (-1) 1, deriv (deriv (deriv f)) x ≥ 3",
+    "header": "import Mathlib\n\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_1_18",
+    "split": "test",
+    "informal_statement": "If $G$ is a finite group of even order, show that there must be an element $a \\neq e$ such that $a=a^{-1}$.",
+    "formal_statement": "theorem exercise_2_1_18 {G : Type*} [Group G]\n  [Fintype G] (hG2 : Even (card G)) :\n  ∃ (a : G), a ≠ 1 ∧ a = a⁻¹ := by sorry",
+    "goal": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG2 : Even (card G)\n⊢ ∃ a, a ≠ 1 ∧ a = a⁻¹",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_1_26",
+    "split": "test",
+    "informal_statement": "If $G$ is a finite group, prove that, given $a \\in G$, there is a positive integer $n$, depending on $a$, such that $a^n = e$.",
+    "formal_statement": "theorem exercise_2_1_26 {G : Type*} [Group G]\n  [Fintype G] (a : G) : ∃ (n : ℕ), a ^ n = 1 := by sorry",
+    "goal": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\na : G\n⊢ ∃ n, a ^ n = 1",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_2_3",
+    "split": "test",
+    "informal_statement": "If $G$ is a group in which $(a b)^{i}=a^{i} b^{i}$ for three consecutive integers $i$, prove that $G$ is abelian.",
+    "formal_statement": "def exercise_2_2_3 {G : Type*} [Group G]\n  {P : ℕ → Prop} {hP : P = λ i => ∀ a b : G, (a*b)^i = a^i * b^i}\n  (hP1 : ∃ n : ℕ, P n ∧ P (n+1) ∧ P (n+2)) : CommGroup G := by sorry",
+    "goal": "G : Type u_1\ninst✝ : Group G\nP : ℕ → Prop\nhP : P = fun i => ∀ (a b : G), (a * b) ^ i = a ^ i * b ^ i\nhP1 : ∃ n, P n ∧ P (n + 1) ∧ P (n + 2)\n⊢ CommGroup G",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_2_6c",
+    "split": "test",
+    "informal_statement": "Let $G$ be a group in which $(a b)^{n}=a^{n} b^{n}$ for some fixed integer $n>1$ for all $a, b \\in G$. For all $a, b \\in G$, prove that $\\left(a b a^{-1} b^{-1}\\right)^{n(n-1)}=e$.",
+    "formal_statement": "theorem exercise_2_2_6c {G : Type*} [Group G] {n : ℕ} (hn : n > 1)\n  (h : ∀ (a b : G), (a * b) ^ n = a ^ n * b ^ n) :\n  ∀ (a b : G), (a * b * a⁻¹ * b⁻¹) ^ (n * (n - 1)) = 1 := by sorry",
+    "goal": "G : Type u_1\ninst✝ : Group G\nn : ℕ\nhn : n > 1\nh : ∀ (a b : G), (a * b) ^ n = a ^ n * b ^ n\n⊢ ∀ (a b : G), (a * b * a⁻¹ * b⁻¹) ^ (n * (n - 1)) = 1",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_3_16",
+    "split": "test",
+    "informal_statement": "If a group $G$ has no proper subgroups, prove that $G$ is cyclic of order $p$, where $p$ is a prime number.",
+    "formal_statement": "theorem exercise_2_3_16 {G : Type*} [Group G]\n  (hG : ∀ H : Subgroup G, H = ⊤ ∨ H = ⊥) :\n  IsCyclic G ∧ ∃ (p : ℕ) (Fin : Fintype G), Nat.Prime p ∧ @card G Fin = p := by sorry",
+    "goal": "G : Type u_1\ninst✝ : Group G\nhG : ∀ (H : Subgroup G), H = ⊤ ∨ H = ⊥\n⊢ IsCyclic G ∧ ∃ p Fin, p.Prime ∧ card G = p",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_5_23",
+    "split": "test",
+    "informal_statement": "Let $G$ be a group such that all subgroups of $G$ are normal in $G$. If $a, b \\in G$, prove that $ba = a^jb$ for some $j$.",
+    "formal_statement": "theorem exercise_2_5_23 {G : Type*} [Group G]\n  (hG : ∀ (H : Subgroup G), H.Normal) (a b : G) :\n  ∃ (j : ℤ) , b*a = a^j * b := by sorry",
+    "goal": "G : Type u_1\ninst✝ : Group G\nhG : ∀ (H : Subgroup G), H.Normal\na b : G\n⊢ ∃ j, b * a = a ^ j * b",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_5_31",
+    "split": "test",
+    "informal_statement": "Suppose that $G$ is an abelian group of order $p^nm$ where $p \\nmid m$ is a prime.  If $H$ is a subgroup of $G$ of order $p^n$, prove that $H$ is a characteristic subgroup of $G$.",
+    "formal_statement": "theorem exercise_2_5_31 {G : Type*} [CommGroup G] [Fintype G]\n  {p m n : ℕ} (hp : Nat.Prime p) (hp1 : ¬ p ∣ m) (hG : card G = p^n*m)\n  {H : Subgroup G} [Fintype H] (hH : card H = p^n) :\n  Subgroup.Characteristic H := by sorry",
+    "goal": "G : Type u_1\ninst✝² : CommGroup G\ninst✝¹ : Fintype G\np m n : ℕ\nhp : p.Prime\nhp1 : ¬p ∣ m\nhG : card G = p ^ n * m\nH : Subgroup G\ninst✝ : Fintype ↥H\nhH : card ↥H = p ^ n\n⊢ H.Characteristic",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_5_43",
+    "split": "test",
+    "informal_statement": "Prove that a group of order 9 must be abelian.",
+    "formal_statement": "def exercise_2_5_43 (G : Type*) [Group G] [Fintype G]\n  (hG : card G = 9) :\n  CommGroup G := by sorry",
+    "goal": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nhG : card G = 9\n⊢ CommGroup G",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_5_52",
+    "split": "test",
+    "informal_statement": "Let $G$ be a finite group and $\\varphi$ an automorphism of $G$ such that $\\varphi(x) = x^{-1}$ for more than three-fourths of the elements of $G$. Prove that $\\varphi(y) = y^{-1}$ for all $y \\in G$, and so $G$ is abelian.",
+    "formal_statement": "theorem exercise_2_5_52 {G : Type*} [Group G] [Fintype G]\n  (φ : G ≃* G) {I : Finset G} (hI : ∀ x ∈ I, φ x = x⁻¹)\n  (hI1 : (0.75 : ℚ) * card G ≤ card I) :\n  ∀ x : G, φ x = x⁻¹ ∧ ∀ x y : G, x*y = y*x := by sorry",
+    "goal": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Fintype G\nφ : G ≃* G\nI : Finset G\nhI : ∀ x ∈ I, φ x = x⁻¹\nhI1 : 0.75 * ↑(card G) ≤ ↑(card { x // x ∈ I })\n⊢ ∀ (x : G), φ x = x⁻¹ ∧ ∀ (x y : G), x * y = y * x",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_7_7",
+    "split": "test",
+    "informal_statement": "If $\\varphi$ is a homomorphism of $G$ onto $G'$ and $N \\triangleleft G$, show that $\\varphi(N) \\triangleleft G'$.",
+    "formal_statement": "theorem exercise_2_7_7 {G : Type*} [Group G] {G' : Type*} [Group G']\n  (φ : G →* G') (N : Subgroup G) [N.Normal] :\n  (Subgroup.map φ N).Normal := by sorry",
+    "goal": "G : Type u_1\ninst✝² : Group G\nG' : Type u_2\ninst✝¹ : Group G'\nφ : G →* G'\nN : Subgroup G\ninst✝ : N.Normal\n⊢ (Subgroup.map φ N).Normal",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_8_15",
+    "split": "test",
+    "informal_statement": "Prove that if $p > q$ are two primes such that $q \\mid p - 1$, then any two nonabelian groups of order $pq$ are isomorphic.",
+    "formal_statement": "def exercise_2_8_15 {G H: Type*} [Fintype G] [Group G] [Fintype H]\n  [Group H] {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q)\n  (h : p > q) (h1 : q ∣ p - 1) (hG : card G = p*q) (hH : card G = p*q) :\n  G ≃* H := by sorry",
+    "goal": "G : Type u_1\nH : Type u_2\ninst✝³ : Fintype G\ninst✝² : Group G\ninst✝¹ : Fintype H\ninst✝ : Group H\np q : ℕ\nhp : p.Prime\nhq : q.Prime\nh : p > q\nh1 : q ∣ p - 1\nhG hH : card G = p * q\n⊢ G ≃* H",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_10_1",
+    "split": "test",
+    "informal_statement": "Let $A$ be a normal subgroup of a group $G$, and suppose that $b \\in G$ is an element of prime order $p$, and that $b \\not\\in A$. Show that $A \\cap (b) = (e)$.",
+    "formal_statement": "theorem exercise_2_10_1 {G : Type*} [Group G] (A : Subgroup G)\n  [A.Normal] {b : G} (hp : Nat.Prime (orderOf b)) :\n  A ⊓ (Subgroup.closure {b}) = ⊥ := by sorry",
+    "goal": "G : Type u_1\ninst✝¹ : Group G\nA : Subgroup G\ninst✝ : A.Normal\nb : G\nhp : (orderOf b).Prime\n⊢ A ⊓ Subgroup.closure {b} = ⊥",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_11_7",
+    "split": "test",
+    "informal_statement": "If $P \\triangleleft G$, $P$ a $p$-Sylow subgroup of $G$, prove that $\\varphi(P) = P$ for every automorphism $\\varphi$ of $G$.",
+    "formal_statement": "theorem exercise_2_11_7 {G : Type*} [Group G] {p : ℕ} (hp : Nat.Prime p)\n  {P : Sylow p G} (hP : P.Normal) :\n  Subgroup.Characteristic (P : Subgroup G) := by sorry",
+    "goal": "G : Type u_1\ninst✝ : Group G\np : ℕ\nhp : p.Prime\nP : Sylow p G\nhP : (↑P).Normal\n⊢ (↑P).Characteristic",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_3_2_21",
+    "split": "test",
+    "informal_statement": "If $\\sigma, \\tau$ are two permutations that disturb no common element and $\\sigma \\tau = e$, prove that $\\sigma = \\tau = e$.",
+    "formal_statement": "theorem exercise_3_2_21 {α : Type*} [Fintype α] {σ τ: Equiv.Perm α}\n  (h1 : ∀ a : α, σ a = a ↔ τ a ≠ a) (h2 : τ ∘ σ = id) :\n  σ = 1 ∧ τ = 1 := by sorry",
+    "goal": "α : Type u_1\ninst✝ : Fintype α\nσ τ : Equiv.Perm α\nh1 : ∀ (a : α), σ a = a ↔ τ a ≠ a\nh2 : ⇑τ ∘ ⇑σ = id\n⊢ σ = 1 ∧ τ = 1",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_1_34",
+    "split": "test",
+    "informal_statement": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3.",
+    "formal_statement": "def exercise_4_1_34 : Equiv.Perm (Fin 3) ≃* Matrix.GeneralLinearGroup (Fin 2) (ZMod 2) := by sorry",
+    "goal": "⊢ Equiv.Perm (Fin 3) ≃* GL (Fin 2) (ZMod 2)",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_2_6",
+    "split": "test",
+    "informal_statement": "If $a^2 = 0$ in $R$, show that $ax + xa$ commutes with $a$.",
+    "formal_statement": "theorem exercise_4_2_6 {R : Type*} [Ring R] (a x : R)\n  (h : a ^ 2 = 0) : a * (a * x + x * a) = (x + x * a) * a := by sorry",
+    "goal": "R : Type u_1\ninst✝ : Ring R\na x : R\nh : a ^ 2 = 0\n⊢ a * (a * x + x * a) = (x + x * a) * a",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_3_1",
+    "split": "test",
+    "informal_statement": "If $R$ is a commutative ring and $a \\in R$, let $L(a) = \\{x \\in R \\mid xa = 0\\}$. Prove that $L(a)$ is an ideal of $R$.",
+    "formal_statement": "theorem exercise_4_3_1 {R : Type*} [CommRing R] (a : R) :\n  ∃ I : Ideal R, {x : R | x*a=0} = I := by sorry",
+    "goal": "R : Type u_1\ninst✝ : CommRing R\na : R\n⊢ ∃ I, {x | x * a = 0} = ↑I",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_4_9",
+    "split": "test",
+    "informal_statement": "Show that $(p - 1)/2$ of the numbers $1, 2, \\ldots, p - 1$ are quadratic residues and $(p - 1)/2$ are quadratic nonresidues $\\mod p$.",
+    "formal_statement": "theorem exercise_4_4_9 (p : ℕ) (hp : Nat.Prime p) :\n  (∃ S : Finset (ZMod p), S.card = (p-1)/2 ∧ ∃ x : ZMod p, x^2 = p) ∧\n  (∃ S : Finset (ZMod p), S.card = (p-1)/2 ∧ ¬ ∃ x : ZMod p, x^2 = p) := by sorry",
+    "goal": "p : ℕ\nhp : p.Prime\n⊢ (∃ S, S.card = (p - 1) / 2 ∧ ∃ x, x ^ 2 = ↑p) ∧ ∃ S, S.card = (p - 1) / 2 ∧ ¬∃ x, x ^ 2 = ↑p",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_5_23",
+    "split": "test",
+    "informal_statement": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ be in $F[x]$. Show that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic.",
+    "formal_statement": "theorem exercise_4_5_23 {p q: Polynomial (ZMod 7)}\n  (hp : p = X^3 - 2) (hq : q = X^3 + 2) :\n  Irreducible p ∧ Irreducible q ∧\n  (Nonempty $ Polynomial (ZMod 7) ⧸ span ({p} : Set $ Polynomial $ ZMod 7) ≃+*\n  Polynomial (ZMod 7) ⧸ span ({q} : Set $ Polynomial $ ZMod 7)) := by sorry",
+    "goal": "p q : (ZMod 7)[X]\nhp : p = X ^ 3 - 2\nhq : q = X ^ 3 + 2\n⊢ Irreducible p ∧ Irreducible q ∧ Nonempty ((ZMod 7)[X] ⧸ span {p} ≃+* (ZMod 7)[X] ⧸ span {q})",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_4_6_2",
+    "split": "test",
+    "informal_statement": "Prove that $f(x) = x^3 + 3x + 2$ is irreducible in $Q[x]$.",
+    "formal_statement": "theorem exercise_4_6_2 : Irreducible (X^3 + 3*X + 2 : Polynomial ℚ) := by sorry",
+    "goal": "⊢ Irreducible (X ^ 3 + 3 * X + 2)",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_1_8",
+    "split": "test",
+    "informal_statement": "If $F$ is a field of characteristic $p \\neq 0$, show that $(a + b)^m = a^m + b^m$, where $m = p^n$, for all $a, b \\in F$ and any positive integer $n$.",
+    "formal_statement": "theorem exercise_5_1_8 {p m n: ℕ} {F : Type*} [Field F]\n  (hp : Nat.Prime p) (hF : CharP F p) (a b : F) (hm : m = p ^ n) :\n  (a + b) ^ m = a^m + b^m := by sorry",
+    "goal": "p m n : ℕ\nF : Type u_1\ninst✝ : Field F\nhp : p.Prime\nhF : CharP F p\na b : F\nhm : m = p ^ n\n⊢ (a + b) ^ m = a ^ m + b ^ m",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_3_7",
+    "split": "test",
+    "informal_statement": "If $a \\in K$ is such that $a^2$ is algebraic over the subfield $F$ of $K$, show that a is algebraic over $F$.",
+    "formal_statement": "theorem exercise_5_3_7 {K : Type*} [Field K] {F : Subfield K}\n  {a : K} (ha : IsAlgebraic F (a ^ 2)) : IsAlgebraic F a := by sorry",
+    "goal": "K : Type u_1\ninst✝ : Field K\nF : Subfield K\na : K\nha : IsAlgebraic (↥F) (a ^ 2)\n⊢ IsAlgebraic (↥F) a",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_4_3",
+    "split": "test",
+    "informal_statement": "If $a \\in C$ is such that $p(a) = 0$, where $p(x) = x^5 + \\sqrt{2}x^3 + \\sqrt{5}x^2 + \\sqrt{7}x + \\sqrt{11}$, show that $a$ is algebraic over $\\mathbb{Q}$ of degree at most 80.",
+    "formal_statement": "theorem exercise_5_4_3 {a : ℂ} {p : ℂ → ℂ}\n  (hp : p = λ (x : ℂ) => x^5 + sqrt 2 * x^3 + sqrt 5 * x^2 + sqrt 7 * x + 11)\n  (ha : p a = 0) :\n  ∃ p : Polynomial ℂ , p.degree < 80 ∧ a ∈ p.roots ∧\n  ∀ n : p.support, ∃ a b : ℤ, p.coeff n = a / b := by sorry",
+    "goal": "a : ℂ\np : ℂ → ℂ\nhp : p = fun x => x ^ 5 + ↑√2 * x ^ 3 + ↑√5 * x ^ 2 + ↑√7 * x + 11\nha : p a = 0\n⊢ ∃ p, p.degree < 80 ∧ a ∈ p.roots ∧ ∀ (n : { x // x ∈ p.support }), ∃ a b, p.coeff ↑n = ↑a / ↑b",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_5_6_14",
+    "split": "test",
+    "informal_statement": "If $F$ is of characteristic $p \\neq 0$, show that all the roots of $x^m - x$, where $m = p^n$, are distinct.",
+    "formal_statement": "theorem exercise_5_6_14 {p m n: ℕ} (hp : Nat.Prime p) {F : Type*}\n  [Field F] [CharP F p] (hm : m = p ^ n) :\n  card (rootSet (X ^ m - X : Polynomial F) F) = m := by sorry",
+    "goal": "p m n : ℕ\nhp : p.Prime\nF : Type u_1\ninst✝¹ : Field F\ninst✝ : CharP F p\nhm : m = p ^ n\n⊢ card ↑((X ^ m - X).rootSet F) = m",
+    "header": "import Mathlib\n\nopen Fintype Set Real Ideal Polynomial\nopen scoped BigOperators\n\n"
+  },
+  {
+    "name": "exercise_2_26",
+    "split": "test",
+    "informal_statement": "Prove that a set $U \\subset M$ is open if and only if none of its points are limits of its complement.",
+    "formal_statement": "theorem exercise_2_26 {M : Type*} [TopologicalSpace M]\n  (U : Set M) : IsOpen U ↔ ∀ x ∈ U, ¬ ClusterPt x (𝓟 Uᶜ) := by sorry",
+    "goal": "M : Type u_1\ninst✝ : TopologicalSpace M\nU : Set M\n⊢ IsOpen U ↔ ∀ x ∈ U, ¬ClusterPt x (𝓟 Uᶜ)",
+    "header": "import Mathlib\n\nopen Filter Real Function\nopen scoped Topology\n\n"
+  },
+  {
+    "name": "exercise_2_32a",
+    "split": "test",
+    "informal_statement": "Show that every subset of $\\mathbb{N}$ is clopen.",
+    "formal_statement": "theorem exercise_2_32a (A : Set ℕ) : IsClopen A := by sorry",
+    "goal": "A : Set ℕ\n⊢ IsClopen A",
+    "header": "import Mathlib\n\nopen Filter Real Function\nopen scoped Topology\n\n"
+  },
+  {
+    "name": "exercise_2_46",
+    "split": "test",
+    "informal_statement": "Assume that $A, B$ are compact, disjoint, nonempty subsets of $M$. Prove that there are $a_0 \\in A$ and $b_0 \\in B$ such that for all $a \\in A$ and $b \\in B$ we have $d(a_0, b_0) \\leq d(a, b)$.",
+    "formal_statement": "theorem exercise_2_46 {M : Type*} [MetricSpace M]\n  {A B : Set M} (hA : IsCompact A) (hB : IsCompact B)\n  (hAB : Disjoint A B) (hA₀ : A ≠ ∅) (hB₀ : B ≠ ∅) :\n  ∃ a₀ b₀, a₀ ∈ A ∧ b₀ ∈ B ∧ ∀ (a : M) (b : M),\n  a ∈ A → b ∈ B → dist a₀ b₀ ≤ dist a b := by sorry",
+    "goal": "M : Type u_1\ninst✝ : MetricSpace M\nA B : Set M\nhA : IsCompact A\nhB : IsCompact B\nhAB : Disjoint A B\nhA₀ : A ≠ ∅\nhB₀ : B ≠ ∅\n⊢ ∃ a₀ b₀, a₀ ∈ A ∧ b₀ ∈ B ∧ ∀ (a b : M), a ∈ A → b ∈ B → dist a₀ b₀ ≤ dist a b",
+    "header": "import Mathlib\n\nopen Filter Real Function\nopen scoped Topology\n\n"
   }
 ]
