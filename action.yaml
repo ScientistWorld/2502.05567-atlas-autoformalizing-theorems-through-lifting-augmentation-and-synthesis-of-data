@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: ""
+notes: "Generate 8 sampled candidates for ProofNet and miniF2F with the ATLAS-trained LoRA checkpoint, plus the local ProofNet baseline diagnostics, then run the standard evaluator. This should verify a second benchmark setting for core_claim_plus."

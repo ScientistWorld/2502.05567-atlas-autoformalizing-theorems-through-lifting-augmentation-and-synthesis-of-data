@@ -3,23 +3,31 @@
     "proofnet_autoformalization": {
       "results": {
         "base_qwen": {
-          "pass_at_1": 7.81,
-          "pass_at_8": 7.81,
-          "pass_at_32": 7.81,
-          "format_success_rate": 96.88,
-          "mean_reference_token_f1": 36.91
+          "pass_at_1": 9.38,
+          "pass_at_8": 23.44,
+          "pass_at_32": 23.44,
+          "format_success_rate": 92.58,
+          "mean_reference_token_f1": 58.22
         },
         "atlas_scaled_qwen": {
           "pass_at_1": 32.81,
-          "pass_at_8": 32.81,
-          "pass_at_32": 32.81,
-          "format_success_rate": 100.0,
-          "mean_reference_token_f1": 57.3
+          "pass_at_8": 56.25,
+          "pass_at_32": 56.25,
+          "format_success_rate": 99.8,
+          "mean_reference_token_f1": 67.6
         }
       }
     },
     "minif2f_autoformalization": {
-      "results": {}
+      "results": {
+        "atlas_scaled_qwen": {
+          "pass_at_1": 25.0,
+          "pass_at_8": 64.06,
+          "pass_at_32": 64.06,
+          "format_success_rate": 92.97,
+          "mean_reference_token_f1": 69.25
+        }
+      }
     }
   }
 }
