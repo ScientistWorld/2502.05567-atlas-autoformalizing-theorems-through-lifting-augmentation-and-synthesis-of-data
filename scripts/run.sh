@@ -13,6 +13,12 @@ set -e
 
 cd /home/user
 
+# Compute nodes have no internet. Force local-only Hugging Face behavior so a
+# missing model/tokenizer fails immediately instead of hanging on a network call.
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+
 export ATLAS_TRAIN_SIZE="${ATLAS_TRAIN_SIZE:-2048}"
 export ATLAS_VALID_SIZE="${ATLAS_VALID_SIZE:-128}"
 export ATLAS_EVAL_SIZE="${ATLAS_EVAL_SIZE:-32}"

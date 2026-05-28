@@ -11,7 +11,8 @@
 
 ## Results
 
-- No reproduced benchmark numbers yet. A GPU test job is being submitted to run the baseline, scaled ATLAS fine-tuning, generation, and evaluation.
+- No reproduced benchmark numbers yet. I audited the inherited workspace and found no `predictions/`, `checkpoints/`, `scoring/scores.json`, or job logs from a completed run.
+- `python validate.py` passes, and a lightweight local prepare/evaluator smoke path completed. A normal GPU job is being submitted to run the baseline, scaled ATLAS fine-tuning, generation, and evaluation.
 
 ## Remaining
 

@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "Run the first scaled ATLAS reproduction: zero-shot Qwen baseline, LoRA fine-tuning on 2,048 released ATLAS pairs, ProofNet generation, and artifact-based evaluation."
+notes: "Run the first scaled ATLAS reproduction with offline HF mode: zero-shot Qwen baseline, LoRA fine-tuning on 2,048 released ATLAS pairs, ProofNet generation, and artifact-based evaluation."
