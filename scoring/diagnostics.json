@@ -17,6 +17,9 @@
           "mean_reference_token_f1": 57.3
         }
       }
+    },
+    "minif2f_autoformalization": {
+      "results": {}
     }
   }
 }

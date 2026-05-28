@@ -2,7 +2,7 @@
   "experiments": {
     "proofnet_autoformalization": {
       "description": "ProofNet theorem-statement autoformalization results from Table 2.",
-      "weight": 0.2,
+      "weight": 0.1666666667,
       "primary_metric": "pass_at_1",
       "metrics": {
         "pass_at_1": {"higher_is_better": true, "coefficient": 1.0},
@@ -17,9 +17,24 @@
         "atlas_translator": {"type": "proposed", "pass_at_1": 39.46, "pass_at_8": 67.28, "pass_at_32": 78.71, "training_parallel_statements_k": 117.0}
       }
     },
+    "minif2f_autoformalization": {
+      "description": "miniF2F theorem-statement autoformalization results from Table 4.",
+      "weight": 0.1,
+      "primary_metric": "pass_at_1",
+      "metrics": {
+        "pass_at_1": {"higher_is_better": true, "coefficient": 1.0},
+        "pass_at_8": {"higher_is_better": true, "coefficient": 0.5},
+        "pass_at_32": {"higher_is_better": true, "coefficient": 0.25},
+        "training_parallel_statements_k": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "herald_translator": {"type": "baseline", "pass_at_1": 76.02, "pass_at_8": 93.44, "pass_at_32": 95.29, "training_parallel_statements_k": 1160.0},
+        "atlas_translator": {"type": "proposed", "pass_at_1": 66.60, "pass_at_8": 88.52, "pass_at_32": 93.24, "training_parallel_statements_k": 117.0}
+      }
+    },
     "putnambench_autoformalization": {
       "description": "PutnamBench theorem-statement autoformalization results from Table 2.",
-      "weight": 0.2,
+      "weight": 0.1666666667,
       "primary_metric": "pass_at_1",
       "metrics": {
         "pass_at_1": {"higher_is_better": true, "coefficient": 1.0},
@@ -36,7 +51,7 @@
     },
     "mathqual_autoformalization": {
       "description": "MathQual theorem-statement autoformalization results from Table 2.",
-      "weight": 0.2,
+      "weight": 0.1666666666,
       "primary_metric": "pass_at_1",
       "metrics": {
         "pass_at_1": {"higher_is_better": true, "coefficient": 1.0},

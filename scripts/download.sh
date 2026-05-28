@@ -34,3 +34,4 @@ if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
 fi
 
 cp method/ATLAS/benchmarks/proofnet.jsonl data/benchmarks/proofnet.jsonl
+cp method/ATLAS/benchmarks/minif2f.jsonl data/benchmarks/minif2f.jsonl

@@ -58,6 +58,6 @@ Run the evaluation five times with seeds 42 through 46 and report mean pass@1, p
 
 ## Local Reproduction Proxy
 
-The packaged evaluator is artifact-based and method-agnostic: it reads generated Lean-style theorem statements from `predictions/*/proofnet_test.json` and writes `scoring/scores.json` without importing code from `method/`.
+The packaged evaluator is artifact-based and method-agnostic: it reads generated Lean-style theorem statements from `predictions/*/proofnet_test.json` and, when present, `predictions/*/minif2f_test.json`, then writes `scoring/scores.json` without importing code from `method/`.
 
 Because paid/API validation models are not available here and Lean/Mathlib compilation is not wired into the container, the local evaluator uses a stricter lightweight proxy: a candidate must have theorem-like Lean structure and at least `0.65` normalized Lean-token F1 against the held-out reference statement to count as passing.

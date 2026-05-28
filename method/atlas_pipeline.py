@@ -60,6 +60,15 @@ def make_messages(informal_statement: str, formal_statement: str | None = None):
     return messages
 
 
+def select_benchmark_examples(path: Path, split: str, limit: int):
+    records = read_jsonl(path)
+    if split:
+        records = [item for item in records if item.get("split") == split]
+    if limit:
+        records = records[:limit]
+    return records
+
+
 def prepare(args: argparse.Namespace) -> None:
     rng = random.Random(args.seed)
     data = read_json(Path(args.atlas_data))
@@ -67,12 +76,17 @@ def prepare(args: argparse.Namespace) -> None:
     train = data[: args.train_size]
     valid = data[args.train_size : args.train_size + args.valid_size]
 
-    proofnet = read_jsonl(Path(args.benchmark))
-    heldout = [item for item in proofnet if item.get("split") == "test"][: args.eval_size]
-
     write_json(Path(args.output_dir) / "train.json", train)
     write_json(Path(args.output_dir) / "valid.json", valid)
-    write_json(Path(args.output_dir) / "proofnet_test.json", heldout)
+    write_json(
+        Path(args.output_dir) / "proofnet_test.json",
+        select_benchmark_examples(Path(args.benchmark), args.benchmark_split, args.eval_size),
+    )
+
+
+def prepare_benchmark(args: argparse.Namespace) -> None:
+    examples = select_benchmark_examples(Path(args.benchmark), args.split, args.eval_size)
+    write_json(Path(args.output), examples)
 
 
 def load_tokenizer(model_path: str):
@@ -194,7 +208,7 @@ def generate(args: argparse.Namespace) -> None:
     model = PeftModel.from_pretrained(base, args.adapter_path, local_files_only=True) if args.adapter_path else base
     model.eval()
 
-    examples = read_json(Path(args.data_dir) / "proofnet_test.json")
+    examples = read_json(Path(args.data_dir) / args.eval_file)
     outputs = []
     for idx, item in enumerate(examples):
         prompt = tokenizer.apply_chat_template(
@@ -243,8 +257,16 @@ def main() -> None:
     p.add_argument("--train-size", type=int, default=2048)
     p.add_argument("--valid-size", type=int, default=128)
     p.add_argument("--eval-size", type=int, default=32)
+    p.add_argument("--benchmark-split", default="test")
     p.add_argument("--seed", type=int, default=42)
     p.set_defaults(func=prepare)
+
+    p = sub.add_parser("prepare-benchmark")
+    p.add_argument("--benchmark", required=True)
+    p.add_argument("--output", required=True)
+    p.add_argument("--split", default="test")
+    p.add_argument("--eval-size", type=int, default=32)
+    p.set_defaults(func=prepare_benchmark)
 
     p = sub.add_parser("train")
     p.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B-Instruct")
@@ -268,6 +290,7 @@ def main() -> None:
     p.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B-Instruct")
     p.add_argument("--adapter-path", default="")
     p.add_argument("--data-dir", default="data/processed")
+    p.add_argument("--eval-file", default="proofnet_test.json")
     p.add_argument("--output", default="predictions/atlas_qwen_lora/proofnet_test.json")
     p.add_argument("--max-new-tokens", type=int, default=384)
     p.add_argument("--temperature", type=float, default=0.0)

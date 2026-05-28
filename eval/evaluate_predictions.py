@@ -110,6 +110,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", default="predictions/base_qwen/proofnet_test.json")
     parser.add_argument("--method", default="predictions/atlas_qwen_lora/proofnet_test.json")
+    parser.add_argument("--method-minif2f", default="predictions/atlas_qwen_lora/minif2f_test.json")
     parser.add_argument("--data-dir", default="data/processed")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--diagnostics-output", default="scoring/diagnostics.json")
@@ -121,18 +122,30 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    results = {}
-    diagnostics = {"experiments": {"proofnet_autoformalization": {"results": {}}}}
+    proofnet_results = {}
+    diagnostics = {
+        "experiments": {
+            "proofnet_autoformalization": {"results": {}},
+            "minif2f_autoformalization": {"results": {}},
+        }
+    }
     if Path(args.baseline).exists():
         metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["base_qwen"] = metrics
     if Path(args.method).exists():
         metrics = evaluate_file(Path(args.method), args.threshold, [1, 8, 32])
         training_k = infer_training_k(Path(args.data_dir))
-        results["atlas_translator"] = reference_metrics(metrics, training_k)
+        proofnet_results["atlas_translator"] = reference_metrics(metrics, training_k)
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
-    scores = {"experiments": {"proofnet_autoformalization": {"results": results}}}
+    scores = {"experiments": {"proofnet_autoformalization": {"results": proofnet_results}}}
+    if Path(args.method_minif2f).exists():
+        metrics = evaluate_file(Path(args.method_minif2f), args.threshold, [1, 8, 32])
+        training_k = infer_training_k(Path(args.data_dir))
+        scores["experiments"]["minif2f_autoformalization"] = {
+            "results": {"atlas_translator": reference_metrics(metrics, training_k)}
+        }
+        diagnostics["experiments"]["minif2f_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
     write_json(Path(args.output), scores)
     write_json(Path(args.diagnostics_output), diagnostics)
     print(json.dumps(scores, indent=2))

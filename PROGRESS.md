@@ -8,6 +8,7 @@
 - Added a scaled final-training reproduction using `Qwen/Qwen2.5-1.5B-Instruct` as a smaller student model: prepare ATLAS pairs, LoRA fine-tune, generate ProofNet formal statements, and evaluate generated artifacts.
 - Added a zero-shot baseline path using the same student before ATLAS fine-tuning.
 - Added a method-independent evaluator in `eval/` that reads prediction artifacts and writes `scoring/scores.json`.
+- Extended the reusable scoring path to miniF2F, the additional benchmark from the paper's Table 4 that includes reference formal statements suitable for the local proxy evaluator.
 
 ## Results
 
@@ -22,6 +23,7 @@
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
 - Broader reproduction would add sampled multi-candidate decoding for pass@8/pass@32 and additional benchmarks from Table 2.
 - A follow-up job is configured to generate eight sampled candidates per ProofNet item for both the zero-shot local student and the ATLAS-trained student, so `pass_at_8` is no longer a copy of deterministic `pass_at_1`.
+- The next submitted job also generates ATLAS-trained miniF2F predictions; if successful, this will support restoring `core_claim_plus`.
 
 ## Issues
 

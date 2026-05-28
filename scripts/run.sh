@@ -31,6 +31,12 @@ python method/atlas_pipeline.py prepare \
   --valid-size "$ATLAS_VALID_SIZE" \
   --eval-size "$ATLAS_EVAL_SIZE"
 
+python method/atlas_pipeline.py prepare-benchmark \
+  --benchmark data/benchmarks/minif2f.jsonl \
+  --output data/processed/minif2f_test.json \
+  --split test \
+  --eval-size "$ATLAS_EVAL_SIZE"
+
 python method/atlas_pipeline.py generate \
   --temperature "$ATLAS_GENERATE_TEMPERATURE" \
   --top-p "$ATLAS_GENERATE_TOP_P" \
@@ -43,5 +49,13 @@ python method/atlas_pipeline.py generate \
   --top-p "$ATLAS_GENERATE_TOP_P" \
   --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
   --output predictions/atlas_qwen_lora/proofnet_test.json
+
+python method/atlas_pipeline.py generate \
+  --adapter-path checkpoints/atlas_qwen_lora \
+  --eval-file minif2f_test.json \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
+  --output predictions/atlas_qwen_lora/minif2f_test.json
 
 bash scripts/evaluate.sh
