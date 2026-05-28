@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Continue the actual ATLAS NL-to-Lean LoRA training pipeline on 32.768k released ATLAS pairs, then regenerate ProofNet and miniF2F 8-candidate artifacts and evaluate ProofNet scores."
+notes: "Continue the actual ATLAS NL-to-Lean LoRA training pipeline on 32.768k released ATLAS pairs, then regenerate ProofNet and miniF2F 8-candidate artifacts and evaluate ProofNet scores. Standalone entrypoints now force offline HF behavior."

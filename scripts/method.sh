@@ -10,6 +10,10 @@ set -e
 
 cd /home/user
 
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+
 python method/atlas_pipeline.py prepare \
   --train-size "${ATLAS_TRAIN_SIZE:-2048}" \
   --valid-size "${ATLAS_VALID_SIZE:-128}" \
