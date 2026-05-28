@@ -21,6 +21,7 @@
 - The same ATLAS-trained checkpoint produced optional miniF2F diagnostics (`pass_at_1 = 25.00`, `pass_at_8 = 64.06`), but this is not claimed as a reproduced target because the primary metric is 2.66x below the paper's Table 4 value.
 - Prepared a follow-up GPU job that continues the same ATLAS LoRA training pipeline on `32,768` released ATLAS pairs, starting from the existing `checkpoint-512` adapter state when present. The job will regenerate ProofNet and miniF2F artifacts with eight sampled candidates.
 - Added PutnamBench as an additional generated diagnostic for the next expansion job. The evaluator reports miniF2F and PutnamBench diagnostics without promoting them into `scoring/scores.json` unless `--score-optional-benchmarks` is explicitly used after the numbers are known to support an additional setting.
+- Hardened `scripts/download.sh` so a fresh host can fetch the Hugging Face model through `uv tool run` even when `huggingface-cli` is not preinstalled; verified the fallback CLI starts successfully on the login node.
 
 ## Remaining
 

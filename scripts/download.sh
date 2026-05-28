@@ -22,6 +22,14 @@ cd /home/user
 
 mkdir -p data/downloads data/benchmarks
 
+hf_download() {
+  if command -v huggingface-cli >/dev/null 2>&1; then
+    huggingface-cli download "$@"
+  else
+    uv tool run --from "huggingface_hub[cli]==0.25.2" huggingface-cli download "$@"
+  fi
+}
+
 if [ ! -e data/downloads/atlas_dataset.json ]; then
   curl -L --fail \
     https://huggingface.co/datasets/XiaoyangLiu-sjtu/ATLAS_dataset/resolve/main/atlas_dataset.json \
@@ -29,7 +37,7 @@ if [ ! -e data/downloads/atlas_dataset.json ]; then
 fi
 
 if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+  hf_download Qwen/Qwen2.5-1.5B-Instruct \
     --local-dir data/downloads/Qwen2.5-1.5B-Instruct
 fi
 

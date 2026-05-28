@@ -35,6 +35,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] Dataset acquired (shared dir or `data/`)
 - [x] Pretrained models downloaded if needed
 - [x] Additional miniF2F benchmark copied into `data/benchmarks/`
+- [x] Additional PutnamBench benchmark copied into `data/benchmarks/`
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
