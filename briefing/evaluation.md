@@ -56,8 +56,8 @@ For each benchmark statement:
 
 Run the evaluation five times with seeds 42 through 46 and report mean pass@1, pass@8, and pass@32. Exclude or clearly mark benchmark/model combinations where the model was trained on that benchmark. For fair reproduction, keep decoding settings, prompt format, theorem naming conventions, Lean imports, and validation models consistent across compared systems.
 
-## Local Reproduction Proxy
+## Local Gym Proxy
 
-The packaged evaluator is artifact-based and method-agnostic: it reads generated Lean-style theorem statements from `predictions/*/proofnet_test.json` and writes `scoring/scores.json` without importing code from `method/`. miniF2F artifacts can be evaluated explicitly as diagnostics, but they are not part of the default scored target because the scaled checkpoint did not reproduce the paper's miniF2F magnitude closely enough.
+The packaged evaluator is artifact-based and method-agnostic: it reads generated Lean-style theorem statements from `predictions/<method>/<benchmark>.json` and writes `scoring/scores.json` without importing solution code. The scored local benchmarks are ProofNet and miniF2F, because both packaged benchmark slices include trusted reference formal statements.
 
-Because paid/API validation models are not available here and Lean/Mathlib compilation is not wired into the container, the local evaluator uses a stricter lightweight proxy: a candidate must have theorem-like Lean structure and at least `0.65` normalized Lean-token F1 against the held-out reference statement to count as passing.
+Because the paper's full validation stack depends on external back-translation and NLI models, the local gym uses a lightweight proxy: a candidate must have theorem-like Lean structure and at least `0.65` normalized Lean-token F1 against the held-out reference statement to count as passing. This proxy is not a replacement for Lean/NLI validation in a full reproduction; it is the fixed, reusable scoring rule for this benchmark environment.

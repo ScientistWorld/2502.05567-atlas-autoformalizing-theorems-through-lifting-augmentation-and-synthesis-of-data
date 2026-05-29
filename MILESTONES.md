@@ -43,3 +43,7 @@
 ### [2026-05-29 02:37] - core_claim_plus
 - Final verification audit passed with `python validate.py --compare`.
 - Confirmed the delivered environment remains at `core_claim_plus`: ProofNet and miniF2F both have 32-candidate scored artifacts from the repaired ATLAS pipeline, and evaluator separation checks pass.
+
+### [2026-05-29 02:40] - core_claim_plus
+- Final verifier fixed method-agnostic evaluation wording, completed scored metric coverage in `scores.json`, and removed tracked generated job/trajectory artifacts.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; both pass with the workspace still at `core_claim_plus`.

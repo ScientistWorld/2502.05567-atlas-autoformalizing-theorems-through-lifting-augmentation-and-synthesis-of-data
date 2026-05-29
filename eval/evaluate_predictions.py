@@ -132,6 +132,8 @@ def reference_metrics(metrics: dict[str, float], training_parallel_statements_k:
         "pass_at_1": metrics["pass_at_1"],
         "pass_at_8": metrics["pass_at_8"],
         "pass_at_32": metrics["pass_at_32"],
+        "mean_reference_token_f1": metrics["mean_reference_token_f1"],
+        "format_success_rate": metrics["format_success_rate"],
         "training_parallel_statements_k": round(training_parallel_statements_k, 3),
     }
 
@@ -148,6 +150,13 @@ def require_prediction(path_text: str, label: str) -> Path:
     if not path.exists():
         raise SystemExit(f"Required {label} prediction artifact is missing: {path}")
     return path
+
+
+def sibling_artifact(path_text: str, filename: str) -> str:
+    if not path_text:
+        return ""
+    candidate = Path(path_text).with_name(filename)
+    return str(candidate) if candidate.exists() else ""
 
 
 def main() -> None:
@@ -189,6 +198,12 @@ def main() -> None:
         help="Minimum normalized Lean token F1 for a candidate to count as passing.",
     )
     args = parser.parse_args()
+    if not args.method_minif2f:
+        args.method_minif2f = sibling_artifact(args.method, "minif2f_test.json")
+    if not args.baseline_minif2f:
+        args.baseline_minif2f = sibling_artifact(args.baseline, "minif2f_test.json")
+    if args.method_minif2f:
+        args.score_optional_benchmarks = True
 
     proofnet_results = {}
     diagnostics = {
