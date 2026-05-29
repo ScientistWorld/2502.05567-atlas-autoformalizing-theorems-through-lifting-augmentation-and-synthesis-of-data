@@ -4,9 +4,9 @@
       "results": {
         "atlas_translator": {
           "pass_at_1": 32.81,
-          "pass_at_8": 56.25,
-          "pass_at_32": 56.25,
-          "training_parallel_statements_k": 8.192
+          "pass_at_8": 57.81,
+          "pass_at_32": 75.0,
+          "training_parallel_statements_k": 8.209
         }
       }
     }
