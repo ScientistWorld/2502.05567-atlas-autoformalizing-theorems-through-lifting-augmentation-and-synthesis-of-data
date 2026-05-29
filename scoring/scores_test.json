@@ -2,7 +2,7 @@
   "experiments": {
     "minif2f_autoformalization": {
       "results": {
-        "atlas_translator": {
+        "atlas_qwen_lora": {
           "pass_at_1": 43.75,
           "pass_at_8": 59.38,
           "pass_at_32": 65.62,
@@ -22,7 +22,7 @@
     },
     "proofnet_autoformalization": {
       "results": {
-        "atlas_translator": {
+        "atlas_qwen_lora": {
           "pass_at_1": 21.88,
           "pass_at_8": 56.25,
           "pass_at_32": 71.88,

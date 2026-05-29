@@ -2,7 +2,7 @@
   "slice": "train",
   "split_salt": "atlas-autoformalization-eval-split-v1",
   "methods": {
-    "atlas_translator": {
+    "atlas_qwen_lora": {
       "minif2f": "predictions/atlas_qwen_lora/minif2f_test.json",
       "proofnet": "predictions/atlas_qwen_lora/proofnet_test.json"
     },
@@ -14,7 +14,7 @@
   "experiments": {
     "minif2f_autoformalization": {
       "results": {
-        "atlas_translator": {
+        "atlas_qwen_lora": {
           "slice": "train",
           "examples_total": 64,
           "examples": 32,
@@ -49,7 +49,7 @@
     },
     "proofnet_autoformalization": {
       "results": {
-        "atlas_translator": {
+        "atlas_qwen_lora": {
           "slice": "train",
           "examples_total": 64,
           "examples": 32,

@@ -48,9 +48,7 @@ BENCHMARKS = {
     },
 }
 EXPERIMENT_TO_BENCHMARK = {str(config["experiment"]): benchmark for benchmark, config in BENCHMARKS.items()}
-METHOD_ALIASES = {
-    "atlas_qwen_lora": "atlas_translator",
-}
+METHOD_ALIASES: dict[str, str] = {}
 
 
 def read_json(path: Path) -> Any:

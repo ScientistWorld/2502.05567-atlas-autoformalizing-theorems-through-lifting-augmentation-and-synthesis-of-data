@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash split over ProofNet/miniF2F prediction artifacts; 24 train metrics and 24 test metrics across atlas_translator/base_qwen; validation passes; PutnamBench/MathQual/ablations remain unscored because matching prediction artifacts and trusted references are absent."
+notes: "Hash split over ProofNet/miniF2F prediction artifacts; 24 train metrics and 24 test metrics across local atlas_qwen_lora/base_qwen split ids; validation passes; PutnamBench/MathQual/ablations remain unscored because matching prediction artifacts and trusted references are absent."

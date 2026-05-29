@@ -47,9 +47,7 @@ BENCHMARKS = {
         "reference_file": "mathqual_test.json",
     },
 }
-METHOD_ALIASES = {
-    "atlas_qwen_lora": "atlas_translator",
-}
+METHOD_ALIASES: dict[str, str] = {}
 
 
 def read_json(path: Path) -> Any:

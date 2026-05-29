@@ -53,6 +53,10 @@
           "type": "baseline",
           "training_parallel_statements_k": 0.0
         },
+        "atlas_qwen_lora": {
+          "type": "baseline",
+          "training_parallel_statements_k": 8.209
+        },
         "herald_translator": {
           "type": "baseline",
           "pass_at_1": 31.43,
@@ -116,6 +120,10 @@
         "base_qwen": {
           "type": "baseline",
           "training_parallel_statements_k": 0.0
+        },
+        "atlas_qwen_lora": {
+          "type": "baseline",
+          "training_parallel_statements_k": 8.209
         },
         "atlas_translator": {
           "type": "proposed",
