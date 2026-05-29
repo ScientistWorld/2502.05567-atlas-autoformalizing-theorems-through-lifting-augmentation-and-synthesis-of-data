@@ -1,26 +1,33 @@
 #!/bin/bash
-# CPU-only finalizer for the surviving GPU run. This does not train or generate;
-# it waits for the method prediction artifact and then runs the reusable evaluator.
+# Resume the scaled ATLAS reproduction from the completed LoRA checkpoint.
+# The previous GPU job finished training and base generation, then timed out
+# before writing a 32-candidate method artifact.
 set -e
 
 cd /home/user
-mkdir -p tmp scoring
 
-max_attempts="${FINALIZER_MAX_ATTEMPTS:-54}"
-sleep_seconds="${FINALIZER_SLEEP_SECONDS:-60}"
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export PATH="/home/user/.elan/bin:$PATH"
+export ATLAS_NUM_RETURN_SEQUENCES="${ATLAS_NUM_RETURN_SEQUENCES:-32}"
+export ATLAS_GENERATE_TEMPERATURE="${ATLAS_GENERATE_TEMPERATURE:-0.6}"
+export ATLAS_GENERATE_TOP_P="${ATLAS_GENERATE_TOP_P:-0.9}"
+export ATLAS_OUTPUT_DIR="${ATLAS_OUTPUT_DIR:-checkpoints/atlas_lifted_qwen_lora}"
 
-for attempt in $(seq 1 "$max_attempts"); do
-  echo "[finalizer] attempt ${attempt}/${max_attempts}: checking evaluation artifacts"
-  if bash scripts/evaluate.sh; then
-    echo "[finalizer] evaluation succeeded"
-    python validate.py --compare
-    exit 0
-  fi
+if [ ! -f "$ATLAS_OUTPUT_DIR/adapter_model.safetensors" ]; then
+  echo "Missing trained LoRA checkpoint: $ATLAS_OUTPUT_DIR" >&2
+  exit 1
+fi
 
-  if [ "$attempt" -lt "$max_attempts" ]; then
-    sleep "$sleep_seconds"
-  fi
-done
+mkdir -p predictions/atlas_qwen_lora scoring
 
-echo "[finalizer] timed out waiting for a complete method prediction artifact" >&2
-exit 1
+python method/atlas_pipeline.py generate \
+  --adapter-path "$ATLAS_OUTPUT_DIR" \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
+  --output predictions/atlas_qwen_lora/proofnet_test.json
+
+bash scripts/evaluate.sh
+python validate.py --compare

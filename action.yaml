@@ -1,5 +1,5 @@
 action: submit
-gpus: 0
+gpus: 1
 test: true
 milestone: method_runs
-notes: "CPU-only finalizer: waits for the surviving GPU job's 32-candidate method predictions, then runs scripts/evaluate.sh and validate.py --compare. Does not train or generate."
+notes: "Resume from checkpoints/atlas_lifted_qwen_lora and run only the missing 32-candidate ProofNet method generation, then scripts/evaluate.sh and validate.py --compare."

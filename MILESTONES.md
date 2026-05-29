@@ -25,3 +25,7 @@
 - Installed Lean/Mathlib locally, built the bundled ATLAS REPL, and added a scaled local ATLAS generation path that lifts concept pairs, creates candidate theorem statements, revises them through Lean compiler checks, and emits proof/contraposition augmentations.
 - Hardened scoring so `pass_at_32` is only accepted from artifacts with at least 32 generated candidates per example; the old eight-candidate score is now treated as stale pending regeneration.
 - Submitted a repaired GPU job to mix the Lean-checked local ATLAS data with released ATLAS pairs, train the Qwen LoRA translator, regenerate 32-candidate ProofNet artifacts, and re-run evaluation.
+
+### [2026-05-29 01:15] - method_runs
+- Repaired GPU job completed the local ATLAS generation stage and LoRA training successfully, but hit the one-hour scheduler timeout during prediction generation before the 32-candidate method artifact was written.
+- Prepared a resume job that skips completed training and generates only the missing ProofNet method predictions from `checkpoints/atlas_lifted_qwen_lora`, then runs the standalone evaluator and score comparison.
