@@ -32,4 +32,8 @@ python method/atlas_pipeline.py generate \
   --num-return-sequences "${ATLAS_NUM_RETURN_SEQUENCES:-1}" \
   --output predictions/base_qwen/proofnet_test.json
 
-bash scripts/evaluate.sh
+mkdir -p tmp scoring
+bash scripts/evaluate.sh \
+  --baseline-only \
+  --output tmp/baseline_scores.json \
+  --diagnostics-output scoring/baseline_diagnostics.json

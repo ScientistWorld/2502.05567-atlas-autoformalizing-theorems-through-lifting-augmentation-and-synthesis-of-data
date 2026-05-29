@@ -79,13 +79,46 @@ def prepare(args: argparse.Namespace) -> None:
     rng.shuffle(data)
     train = data[: args.train_size]
     valid = data[args.train_size : args.train_size + args.valid_size]
+    generated_records = []
+    if args.extra_data:
+        generated_records = load_parallel_records(Path(args.extra_data))
+        if args.extra_data_limit:
+            generated_records = generated_records[: args.extra_data_limit]
+        train = generated_records + train
 
     write_json(Path(args.output_dir) / "train.json", train)
     write_json(Path(args.output_dir) / "valid.json", valid)
     write_json(
+        Path(args.output_dir) / "data_mix_metadata.json",
+        {
+            "released_atlas_examples": len(train) - len(generated_records),
+            "local_generated_examples": len(generated_records),
+            "train_examples": len(train),
+            "valid_examples": len(valid),
+            "seed": args.seed,
+        },
+    )
+    write_json(
         Path(args.output_dir) / "proofnet_test.json",
         select_benchmark_examples(Path(args.benchmark), args.benchmark_split, args.eval_size),
     )
+
+
+def load_parallel_records(path: Path) -> list[dict]:
+    records = read_json(path)
+    normalized = []
+    for item in records:
+        informal = item.get("informal_statement", item.get("input", ""))
+        formal = item.get("formal_statement", item.get("output", ""))
+        if informal and formal:
+            normalized.append(
+                {
+                    "informal_statement": informal,
+                    "formal_statement": formal,
+                    "source": item.get("source", item.get("stage", "local_atlas_generation")),
+                }
+            )
+    return normalized
 
 
 def prepare_benchmark(args: argparse.Namespace) -> None:
@@ -151,6 +184,10 @@ def train(args: argparse.Namespace) -> None:
 
     train_records = read_json(Path(args.data_dir) / "train.json")
     valid_records = read_json(Path(args.data_dir) / "valid.json")
+    data_mix_metadata = {}
+    data_mix_path = Path(args.data_dir) / "data_mix_metadata.json"
+    if data_mix_path.exists():
+        data_mix_metadata = read_json(data_mix_path)
     train_ds = tokenize_records(train_records, tokenizer, args.max_length)
     valid_ds = tokenize_records(valid_records, tokenizer, args.max_length)
 
@@ -200,6 +237,7 @@ def train(args: argparse.Namespace) -> None:
             "lora_dropout": args.lora_dropout,
             "seed": args.seed,
             "resume_from_checkpoint": args.resume_from_checkpoint,
+            "data_mix": data_mix_metadata,
         },
     )
 
@@ -305,6 +343,8 @@ def main() -> None:
     p.add_argument("--valid-size", type=int, default=128)
     p.add_argument("--eval-size", type=int, default=32)
     p.add_argument("--benchmark-split", default="test")
+    p.add_argument("--extra-data", default="")
+    p.add_argument("--extra-data-limit", type=int, default=0)
     p.add_argument("--seed", type=int, default=42)
     p.set_defaults(func=prepare)
 

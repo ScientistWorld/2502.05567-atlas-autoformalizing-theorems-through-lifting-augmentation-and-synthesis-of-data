@@ -85,12 +85,14 @@ def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dic
     best_scores = []
     reference_rows = 0
     candidate_count = 0
+    min_candidates = None
 
     for row in rows:
         reference = row.get("reference_formal_statement", "")
         if reference.strip():
             reference_rows += 1
         candidates = row.get("candidates", [])
+        min_candidates = len(candidates) if min_candidates is None else min(min_candidates, len(candidates))
         candidate_count += len(candidates)
         candidate_scores = []
         for candidate in candidates:
@@ -107,6 +109,7 @@ def evaluate_file(path: Path, similarity_threshold: float, ks: list[int]) -> dic
     metrics = {
         "examples": len(rows),
         "candidates": candidate_count,
+        "min_candidates_per_example": min_candidates or 0,
         "reference_available": reference_rows == len(rows) and len(rows) > 0,
         "pass_at_1": round(100.0 * solved.get(1, 0) / total, 2),
         "pass_at_8": round(100.0 * solved.get(8, solved.get(1, 0)) / total, 2),
@@ -152,6 +155,11 @@ def main() -> None:
     parser.add_argument("--baseline", default="predictions/base_qwen/proofnet_test.json")
     parser.add_argument("--method", default="predictions/atlas_qwen_lora/proofnet_test.json")
     parser.add_argument(
+        "--baseline-only",
+        action="store_true",
+        help="Evaluate only the baseline artifact. Used by scripts/baseline.sh before a method run exists.",
+    )
+    parser.add_argument(
         "--method-minif2f",
         default="",
         help="Optional miniF2F prediction artifact. Disabled by default because the scaled checkpoint is not close enough to the paper's miniF2F result for scored comparison.",
@@ -188,13 +196,20 @@ def main() -> None:
     if args.baseline and Path(args.baseline).exists():
         metrics = evaluate_file(Path(args.baseline), args.threshold, [1, 8, 32])
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["base_qwen"] = metrics
-    method_path = require_prediction(args.method, "method")
-    metrics = evaluate_file(method_path, args.threshold, [1, 8, 32])
-    training_k = metrics.get("artifact_training_parallel_statements_k", infer_training_k(Path(args.data_dir)))
-    if not metrics["reference_available"]:
-        raise SystemExit(f"Required method prediction artifact has no reference formal statements: {method_path}")
-    proofnet_results["atlas_translator"] = reference_metrics(metrics, training_k)
-    diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
+
+    if not args.baseline_only:
+        method_path = require_prediction(args.method, "method")
+        metrics = evaluate_file(method_path, args.threshold, [1, 8, 32])
+        training_k = metrics.get("artifact_training_parallel_statements_k", infer_training_k(Path(args.data_dir)))
+        if not metrics["reference_available"]:
+            raise SystemExit(f"Required method prediction artifact has no reference formal statements: {method_path}")
+        if metrics["min_candidates_per_example"] < 32:
+            raise SystemExit(
+                f"Required method prediction artifact has only {metrics['min_candidates_per_example']} "
+                f"candidate(s) per example; pass_at_32 requires at least 32: {method_path}"
+            )
+        proofnet_results["atlas_translator"] = reference_metrics(metrics, training_k)
+        diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
     scores = {"experiments": {"proofnet_autoformalization": {"results": proofnet_results}}}
     if args.method_minif2f:

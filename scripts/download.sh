@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: ~3.2 GB
-# Estimated disk usage after extraction: ~3.4 GB
+# Estimated total download size: ~4.0 GB
+# Estimated disk usage after extraction: ~5.0 GB
 #
 # This portability script should download to workspace-local paths
 # (data/downloads/, checkpoints/) so a future user with just the
@@ -40,6 +40,20 @@ if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
   hf_download Qwen/Qwen2.5-1.5B-Instruct \
     --local-dir data/downloads/Qwen2.5-1.5B-Instruct
 fi
+
+if [ ! -x /home/user/.elan/bin/lake ]; then
+  mkdir -p tmp/lean_install
+  curl -L --fail \
+    https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+    -o tmp/lean_install/elan-init.sh
+  sh tmp/lean_install/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0-rc2
+fi
+
+export PATH="/home/user/.elan/bin:$PATH"
+cd /home/user/method/ATLAS/src/repl
+lake exe cache get
+lake build repl
+cd /home/user
 
 cp method/ATLAS/benchmarks/proofnet.jsonl data/benchmarks/proofnet.jsonl
 cp method/ATLAS/benchmarks/minif2f.jsonl data/benchmarks/minif2f.jsonl

@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Reproduced the ATLAS core claim in a scaled reusable environment: the LoRA-trained NL-to-Lean translator improves ProofNet proxy pass rates over the local zero-shot baseline, with scripts, scoring, data download, and container setup packaged. Stopping at core_claim; higher benchmarks remain documented future work."
+action: submit
+gpus: 1
+test: false
+milestone: method_runs
+notes: "Audit found the prior released-data-only path insufficient for ATLAS method integrity. Run the repaired pipeline: scaled concept lifting/synthesis/revision with Lean checks and augmentation, mix generated pairs into Qwen LoRA training, regenerate 32-candidate ProofNet baseline and method artifacts, and evaluate with the stricter pass@32 contract."

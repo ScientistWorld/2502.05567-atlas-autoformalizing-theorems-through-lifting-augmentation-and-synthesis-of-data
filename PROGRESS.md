@@ -6,8 +6,11 @@
 - Cloned the official ATLAS implementation into `method/ATLAS` and reused its released concept repository and ProofNet benchmark file.
 - Downloaded the released ATLAS parallel dataset into `data/downloads/atlas_dataset.json`.
 - Added a scaled final-training reproduction using `Qwen/Qwen2.5-1.5B-Instruct` as a smaller student model: prepare ATLAS pairs, LoRA fine-tune, generate ProofNet formal statements, and evaluate generated artifacts.
+- Added a scaled ATLAS data-generation stage after continuation audit: concept-pair lifting from the released repository, local theorem synthesis, deliberately failed student drafts followed by Lean compiler revision/filtering through the bundled ATLAS REPL, and proof/contraposition augmentation.
+- Installed Lean 4.19.0-rc2 with Mathlib cache locally and built `method/ATLAS/src/repl`; `scripts/download.sh` now recreates this setup on a fresh machine before compute jobs.
 - Added a zero-shot baseline path using the same student before ATLAS fine-tuning.
 - Added a method-independent evaluator in `eval/` that reads prediction artifacts and writes `scoring/scores.json`.
+- Hardened the evaluator so the scored method artifact must contain reference formal statements and at least 32 candidates per example before `pass_at_32` can be reported.
 - Added an optional miniF2F diagnostic path, but left it out of default scoring because the scaled checkpoint did not reproduce the paper's miniF2F magnitude closely enough.
 
 ## Results
@@ -23,22 +26,26 @@
 - Added PutnamBench as an additional format-only generated diagnostic for the next expansion job. The released ATLAS PutnamBench file has informal statements but no reference formal statements, so it is not eligible for scored pass@k under this lightweight evaluator.
 - Hardened `scripts/download.sh` so a fresh host can fetch the Hugging Face model through `uv tool run` even when `huggingface-cli` is not preinstalled; verified the fallback CLI starts successfully on the login node.
 - Hardened evaluation after audit: missing required method prediction artifacts now fail instead of writing empty scores, future generation writes metadata sidecars for the training-data constraint, optional benchmarks without references cannot be promoted to scored pass@k, and old generated job logs were removed from git tracking.
+- Continuation audit found the previous claimed `core_claim` was too weak for method integrity: the working path used released ATLAS pairs but did not itself execute ATLAS data synthesis and compiler-based filtering. The workspace is temporarily downgraded to `method_runs` while a repaired job runs.
+- A local smoke test of `method/atlas_local_generation.py --require-lean` produced Lean-checked synthetic and augmented ATLAS pairs. The submitted repair job will train with those generated pairs mixed into the released dataset and regenerate ProofNet with 32 candidates per theorem.
 
 ## Remaining
 
+- The pending GPU job must complete before `core_claim` can be restored under the stricter method-integrity standard and 32-candidate scoring contract.
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
 - Higher milestones would require the expanded training job to improve the reference-backed miniF2F benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI for no-reference benchmarks such as the released PutnamBench file, or training ablation variants for the paper's component studies.
-- Final status for this reproduction is `core_claim`. The requested minimum reusable environment is packaged and validated; the prepared 32.768k expansion job did not produce new artifacts before wrap-up, so no higher milestone is claimed.
+- The previous `scoring/scores.json` remains a stale comparison artifact from the released-data-only run. The repaired job is expected to overwrite it through `scripts/evaluate.sh`; until then, `MILESTONES.md` records only `method_runs`.
 
 ## Issues
 
 - The paper uses paid/API teacher and NLI models. This reproduction avoids paid API calls and uses the released ATLAS-generated data plus a local open model for the core training/evaluation loop.
-- Lean/Mathlib compilation is included in the official cloned code but is not yet wired into the scaled evaluator because the current container focuses on GPU fine-tuning. The evaluator uses held-out reference formal statements as a lightweight semantic proxy for the first run.
+- Lean/Mathlib compilation is now wired into the scaled data-generation stage, but not into the scored evaluator. The evaluator still uses held-out reference formal statements as a lightweight semantic proxy.
 - Current committed scores come from existing prediction artifacts generated before metadata sidecars were added; the pending expansion job will regenerate artifacts with sidecar provenance for `training_parallel_statements_k`.
 
 ## Deviations from Paper
 
 - Paper student: Llama3.1-8B-Instruct LoRA and additional 7B/8B variants. Scaled reproduction student: Qwen2.5-1.5B-Instruct, because it is already available locally and fits the budget for a first GPU test.
 - Paper data scale: 117k ATLAS pairs for final translator training. Reproduction scale: 8,192 training pairs and 256 validation pairs from the released ATLAS dataset, preserving the same NL-to-Lean supervised training objective.
-- Paper evaluation: Lean compilation plus back-translation and NLI. Reproduction evaluation: artifact-based held-out ProofNet reference similarity and format checks with a stricter token-F1 threshold, because no paid API calls are allowed and Lean is not yet installed in the container.
-- Optional miniF2F diagnostics are generated by `scripts/run.sh`, but default scoring excludes them because the scaled 1.5B checkpoint is not close enough to the paper's 8B miniF2F result.
+- Paper teacher/revision stack: DeepSeek-V3, Llama3.1-8B, Lean compiler revision, proof/contraposition augmentation, and API/NLI filtering at larger scale. Repaired scaled reproduction: deterministic local theorem synthesis over lifted concept pairs, local failed-draft/revision records, Lean compiler filtering through the ATLAS REPL, and small proof/contraposition augmentation. This preserves the ATLAS computation family without paid APIs, but it is not a full teacher-model-scale rerun.
+- Paper evaluation: Lean compilation plus back-translation and NLI. Reproduction evaluation: artifact-based held-out ProofNet reference similarity and format checks with a stricter token-F1 threshold, because no paid API calls are allowed.
+- Optional miniF2F diagnostics remain available through `scripts/method.sh`, but default scoring excludes them because the scaled 1.5B checkpoint is not close enough to the paper's 8B miniF2F result.

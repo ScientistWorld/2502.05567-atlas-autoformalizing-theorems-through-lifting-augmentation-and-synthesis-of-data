@@ -81,6 +81,7 @@ shared/
 # Credentials — never commit
 .git-credentials
 .git-shims/
+.profile
 .env
 .envrc
 .claude/
@@ -95,6 +96,8 @@ CLAUDE.md
 # Python package / build directories (agents install under many names)
 .python_packages/
 .cache/
+.elan/
+**/.lake/
 # Pip cache variants (beyond .cache/)
 .pip_cache/
 .pip-cache/

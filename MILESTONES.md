@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -19,3 +19,9 @@
 ### [2026-05-28 23:58] - core_claim
 - Completed final packaging audit for the requested minimum milestone. The workspace contains the ATLAS scaled method, method-independent evaluator, scoring artifacts, download/reproduction scripts, and container setup.
 - Stopped at `core_claim`: ProofNet supports the central claim, while miniF2F remains diagnostic and higher-fidelity Lean/NLI evaluation or ablations remain future work.
+
+### [2026-05-29 00:06] - method_runs
+- Continuation audit found the prior active reproduction was not method-integrity complete: it trained on released ATLAS pairs but did not run a local ATLAS-style concept lifting, synthesis, compiler-revision/filtering, and augmentation pass.
+- Installed Lean/Mathlib locally, built the bundled ATLAS REPL, and added a scaled local ATLAS generation path that lifts concept pairs, creates candidate theorem statements, revises them through Lean compiler checks, and emits proof/contraposition augmentations.
+- Hardened scoring so `pass_at_32` is only accepted from artifacts with at least 32 generated candidates per example; the old eight-candidate score is now treated as stale pending regeneration.
+- Submitted a repaired GPU job to mix the Lean-checked local ATLAS data with released ATLAS pairs, train the Qwen LoRA translator, regenerate 32-candidate ProofNet artifacts, and re-run evaluation.
