@@ -16,7 +16,7 @@
           "pass_at_32": 65.62,
           "mean_reference_token_f1": 72.0,
           "format_success_rate": 86.13,
-          "training_parallel_statements_k": 8.209
+          "training_parallel_statements_k": 0.0
         }
       }
     },
@@ -36,7 +36,7 @@
           "pass_at_32": 40.62,
           "mean_reference_token_f1": 64.73,
           "format_success_rate": 92.87,
-          "training_parallel_statements_k": 8.209
+          "training_parallel_statements_k": 0.0
         }
       }
     }
