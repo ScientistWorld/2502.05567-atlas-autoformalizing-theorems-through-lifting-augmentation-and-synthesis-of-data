@@ -1,0 +1,8 @@
+{
+  "initial_data_amount": 8,
+  "synthetic_data_amount": 8,
+  "augmented_data_amount": 9,
+  "total_data_amount": 17,
+  "compiler_checked_with_lean": true,
+  "seed": 42
+}

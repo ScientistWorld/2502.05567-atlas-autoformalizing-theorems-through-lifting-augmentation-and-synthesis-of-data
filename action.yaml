@@ -1,8 +1,5 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
-test: false
+gpus: 0
+test: true
 milestone: method_runs
-notes: "Audit found the prior released-data-only path insufficient for ATLAS method integrity. Run the repaired pipeline: scaled concept lifting/synthesis/revision with Lean checks and augmentation, mix generated pairs into Qwen LoRA training, regenerate 32-candidate ProofNet baseline and method artifacts, and evaluate with the stricter pass@32 contract."
+notes: "CPU-only finalizer: waits for the surviving GPU job's 32-candidate method predictions, then runs scripts/evaluate.sh and validate.py --compare. Does not train or generate."

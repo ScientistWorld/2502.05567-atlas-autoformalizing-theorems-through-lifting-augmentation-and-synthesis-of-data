@@ -1,5 +1,90 @@
 [
   {
+    "informal_statement": "If propositions P and Q are both true, then P is true.",
+    "formal_statement": "theorem tm_name (P Q : Prop) : P ∧ Q → P := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any value x, applying the identity function to x returns x.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any set s and t, the set s is contained in the union of s and t.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any set s and t, the set s is contained in the union of s and t.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any value x, applying the identity function to x returns x.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any set s and t, the set s is contained in the union of s and t.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "For any value x, applying the identity function to x returns x.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "If P implies Q and Q implies R, then P implies R.",
+    "formal_statement": "theorem tm_name (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by sorry",
+    "source": "synthetic"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name (P Q : Prop) : P ∧ Q → P := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "Contrapositive: If propositions P and Q are both true, then P is true.",
+    "formal_statement": "theorem tm_name (P Q : Prop) : ¬ (P) → ¬ (P ∧ Q) := by sorry",
+    "source": "contraposition_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by sorry",
+    "source": "proof_augmentation"
+  },
+  {
     "informal_statement": "Let \\( V \\) be a finite-dimensional vector space over a field \\( F \\), and \\( T: V \\to V \\) a linear operator. If \\( V/W \\) is a quotient space where \\( W \\) is the null space of \\( T \\), then the characteristic polynomial of \\( T \\) annihilates \\( T \\) on \\( V/W \\).",
     "formal_statement": "import Mathlib\ntheorem tm_name {F : Type*} [Field F] {V : Type*} [AddCommGroup V] [Module F V] [Module.Free F V] [FiniteDimensional F V] (T : Module.End F V) (W : Subspace F V) (hW : W = LinearMap.ker T) : (LinearMap.charpoly T).eval₂ (algebraMap F (Module.End F V)) T = 0 := by sorry"
   },

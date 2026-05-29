@@ -1,0 +1,7 @@
+{
+  "released_atlas_examples": 8192,
+  "local_generated_examples": 17,
+  "train_examples": 8209,
+  "valid_examples": 256,
+  "seed": 42
+}

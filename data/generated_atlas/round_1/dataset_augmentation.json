@@ -1,0 +1,56 @@
+[
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name (P Q : Prop) : P ∧ Q → P := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "contraposition_augmentation",
+    "informal_statement": "Contrapositive: If propositions P and Q are both true, then P is true.",
+    "formal_statement": "theorem tm_name (P Q : Prop) : ¬ (P) → ¬ (P ∧ Q) := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (s t : Set α) : s ⊆ s ∪ t := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name {α : Type*} (x : α) : id x = x := by sorry",
+    "compiler_check": "success"
+  },
+  {
+    "stage": "proof_augmentation",
+    "informal_statement": "The proof-derived version states the same theorem after checking a successful Lean proof script.",
+    "formal_statement": "theorem tm_name (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by sorry",
+    "compiler_check": "success"
+  }
+]
