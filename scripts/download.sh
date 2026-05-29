@@ -18,7 +18,8 @@
 
 set -euo pipefail
 
-cd /home/user
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
 mkdir -p data/downloads data/benchmarks
 
@@ -41,7 +42,7 @@ if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
     --local-dir data/downloads/Qwen2.5-1.5B-Instruct
 fi
 
-if [ ! -x /home/user/.elan/bin/lake ]; then
+if [ ! -x "$HOME/.elan/bin/lake" ]; then
   mkdir -p tmp/lean_install
   curl -L --fail \
     https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
@@ -49,11 +50,11 @@ if [ ! -x /home/user/.elan/bin/lake ]; then
   sh tmp/lean_install/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0-rc2
 fi
 
-export PATH="/home/user/.elan/bin:$PATH"
-cd /home/user/method/ATLAS/src/repl
+export PATH="$HOME/.elan/bin:$PATH"
+cd "$ROOT_DIR/method/ATLAS/src/repl"
 lake exe cache get
 lake build repl
-cd /home/user
+cd "$ROOT_DIR"
 
 cp method/ATLAS/benchmarks/proofnet.jsonl data/benchmarks/proofnet.jsonl
 cp method/ATLAS/benchmarks/minif2f.jsonl data/benchmarks/minif2f.jsonl
