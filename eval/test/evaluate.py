@@ -29,18 +29,22 @@ BENCHMARKS = {
     "proofnet": {
         "experiment": "proofnet_autoformalization",
         "filename": "proofnet_test.json",
+        "reference_file": "proofnet_test.json",
     },
     "minif2f": {
         "experiment": "minif2f_autoformalization",
         "filename": "minif2f_test.json",
+        "reference_file": "minif2f_test.json",
     },
     "putnam": {
         "experiment": "putnambench_autoformalization",
         "filename": "putnam_test.json",
+        "reference_file": "putnam_test.json",
     },
     "mathqual": {
         "experiment": "mathqual_autoformalization",
         "filename": "mathqual_test.json",
+        "reference_file": "mathqual_test.json",
     },
 }
 EXPERIMENT_TO_BENCHMARK = {str(config["experiment"]): benchmark for benchmark, config in BENCHMARKS.items()}
@@ -49,6 +53,17 @@ EXPERIMENT_TO_BENCHMARK = {str(config["experiment"]): benchmark for benchmark, c
 def read_json(path: Path) -> Any:
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def read_rows(path: Path) -> list[dict[str, Any]]:
+    if path.suffix == ".jsonl":
+        with path.open("r", encoding="utf-8") as handle:
+            rows = [json.loads(line) for line in handle if line.strip()]
+    else:
+        rows = read_json(path)
+    if not isinstance(rows, list):
+        raise SystemExit(f"Reference file does not contain a row list: {path}")
+    return rows
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -119,6 +134,28 @@ def split_hash(row: dict[str, Any], index: int) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def row_key(row: dict[str, Any], index: int) -> str:
+    return str(row.get("id") or row.get("name") or index)
+
+
+def load_references(data_dir: Path, benchmark: str) -> dict[str, dict[str, Any]]:
+    reference_name = str(BENCHMARKS[benchmark]["reference_file"])
+    candidates = [data_dir / reference_name, Path("data/benchmarks") / reference_name.replace("_test.json", ".jsonl")]
+    for path in candidates:
+        if path.exists():
+            rows = read_rows(path)
+            references: dict[str, dict[str, Any]] = {}
+            for index, row in enumerate(rows):
+                if not isinstance(row, dict):
+                    continue
+                references[row_key(row, index)] = row
+            return references
+    raise SystemExit(
+        f"Trusted reference file is missing for {benchmark}; expected one of: "
+        + ", ".join(str(path) for path in candidates)
+    )
+
+
 def select_slice(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ordered = sorted((split_hash(row, index), index, row) for index, row in enumerate(rows))
     midpoint = (len(ordered) + 1) // 2
@@ -128,6 +165,7 @@ def select_slice(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def evaluate_rows(
     rows: list[dict[str, Any]],
+    references: dict[str, dict[str, Any]],
     metadata: dict[str, Any],
     similarity_threshold: float,
     ks: list[int],
@@ -140,8 +178,12 @@ def evaluate_rows(
     candidate_count = 0
     min_candidates = None
 
-    for row in slice_rows:
-        reference = row.get("reference_formal_statement", "")
+    for row_index, row in enumerate(slice_rows):
+        key = row_key(row, row_index)
+        reference_row = references.get(key)
+        if reference_row is None:
+            raise SystemExit(f"Prediction row has no trusted reference: {key}")
+        reference = reference_row.get("formal_statement", "")
         if isinstance(reference, str) and reference.strip():
             reference_rows += 1
         candidates = row.get("candidates", [])
@@ -194,6 +236,8 @@ def scored_metrics(metrics: dict[str, Any], training_k: float) -> dict[str, floa
         "pass_at_1": float(metrics["pass_at_1"]),
         "pass_at_8": float(metrics["pass_at_8"]),
         "pass_at_32": float(metrics["pass_at_32"]),
+        "mean_reference_token_f1": float(metrics["mean_reference_token_f1"]),
+        "format_success_rate": float(metrics["format_success_rate"]),
         "training_parallel_statements_k": round(float(training_k), 3),
     }
 
@@ -381,7 +425,8 @@ def main() -> None:
             if allowed_pairs and (experiment, method_name) not in allowed_pairs:
                 continue
             rows, metadata = read_prediction_artifact(path)
-            metrics = evaluate_rows(rows, metadata, args.threshold, [1, 8, 32])
+            references = load_references(Path(args.data_dir), benchmark)
+            metrics = evaluate_rows(rows, references, metadata, args.threshold, [1, 8, 32])
             if not metrics["reference_available"]:
                 raise SystemExit(f"Prediction artifact has no references in {SLICE_NAME} slice: {path}")
             if metrics["min_candidates_per_example"] < 32:
