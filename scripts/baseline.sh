@@ -20,16 +20,19 @@ cd /home/user
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
+export ATLAS_NUM_RETURN_SEQUENCES="${ATLAS_NUM_RETURN_SEQUENCES:-32}"
+export ATLAS_GENERATE_TEMPERATURE="${ATLAS_GENERATE_TEMPERATURE:-0.6}"
+export ATLAS_GENERATE_TOP_P="${ATLAS_GENERATE_TOP_P:-0.9}"
 
 python method/atlas_pipeline.py prepare \
-  --train-size "${ATLAS_TRAIN_SIZE:-2048}" \
-  --valid-size "${ATLAS_VALID_SIZE:-128}" \
-  --eval-size "${ATLAS_EVAL_SIZE:-32}"
+  --train-size "${ATLAS_TRAIN_SIZE:-8192}" \
+  --valid-size "${ATLAS_VALID_SIZE:-256}" \
+  --eval-size "${ATLAS_EVAL_SIZE:-64}"
 
 python method/atlas_pipeline.py generate \
-  --temperature "${ATLAS_GENERATE_TEMPERATURE:-0}" \
-  --top-p "${ATLAS_GENERATE_TOP_P:-0.9}" \
-  --num-return-sequences "${ATLAS_NUM_RETURN_SEQUENCES:-1}" \
+  --temperature "$ATLAS_GENERATE_TEMPERATURE" \
+  --top-p "$ATLAS_GENERATE_TOP_P" \
+  --num-return-sequences "$ATLAS_NUM_RETURN_SEQUENCES" \
   --output predictions/base_qwen/proofnet_test.json
 
 mkdir -p tmp scoring

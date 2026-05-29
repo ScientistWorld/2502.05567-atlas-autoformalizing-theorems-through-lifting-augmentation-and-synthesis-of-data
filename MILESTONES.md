@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -34,3 +34,8 @@
 - Resume job `275efea4-da1` wrote a valid 32-candidate ProofNet method artifact and passed `python validate.py --compare`.
 - The repaired ATLAS pipeline now supports the central claim on ProofNet: local baseline `pass_at_32 = 45.31`, repaired ATLAS translator `pass_at_32 = 75.00`, with `8.209k` mixed released plus locally generated Lean-checked training pairs.
 - Prepared a second-setting miniF2F generation job to test whether the repaired checkpoint supports `core_claim_plus`.
+
+### [2026-05-29 02:13] - core_claim_plus
+- miniF2F expansion job `e9a50621-e1c` generated 32-candidate baseline and repaired ATLAS method artifacts, then passed `python validate.py --compare`.
+- The repaired ATLAS translator improved over the local student on miniF2F as well: baseline `pass_at_1/8/32 = 18.75/51.56/65.62`, repaired ATLAS `37.50/62.50/71.88`.
+- Stopped at `core_claim_plus`: bundled PutnamBench and MathQual files do not include reference formal statements, and reproducing paper-level component ablations would require additional trained variants beyond the remaining high-value scope.

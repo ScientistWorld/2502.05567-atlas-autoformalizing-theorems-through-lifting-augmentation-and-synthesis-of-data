@@ -19,7 +19,7 @@ Tracks whether the improvement is data-efficient rather than obtained by scaling
 Checks whether the same autoformalization behavior transfers to a second reference-backed benchmark rather than overfitting the ProofNet distribution.
 
 - **Metric**: `pass_at_1`, `pass_at_8`, and `pass_at_32` (higher is better).
-- **How to run**: generate `predictions/atlas_qwen_lora/minif2f_test.json`, then run `bash scripts/evaluate.sh --method-minif2f predictions/atlas_qwen_lora/minif2f_test.json --score-optional-benchmarks`.
+- **How to run**: generate `predictions/base_qwen/minif2f_test.json` and `predictions/atlas_qwen_lora/minif2f_test.json`, then run `bash scripts/evaluate.sh --baseline-minif2f predictions/base_qwen/minif2f_test.json --method-minif2f predictions/atlas_qwen_lora/minif2f_test.json --score-optional-benchmarks`.
 
 ## Constraint: minif2f_autoformalization
 
