@@ -1,7 +1,8 @@
 #!/bin/bash
-# Final packaged job entry point. For iterative work this file may be replaced
-# before submission; the committed version runs the reusable reproduction script.
+# Designer pass: score the visible train split and held-out test split over all
+# discovered prediction artifacts. This is post-hoc scoring, so CPU is enough.
 set -e
 
 cd /home/user
-bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
