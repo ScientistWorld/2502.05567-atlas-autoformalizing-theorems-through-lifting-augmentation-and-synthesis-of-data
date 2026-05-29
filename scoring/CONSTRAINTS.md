@@ -6,7 +6,7 @@ Use `Qwen/Qwen2.5-1.5B-Instruct` as the student model for this scaled gym. The p
 
 ## Data
 
-Use the provided ATLAS parallel data and the included ProofNet benchmark file. Do not add external labeled autoformalization corpora, benchmark answers, or manually written benchmark training examples. The held-out examples in `data/processed/proofnet_test.json` must not be used for training or validation.
+Use the provided ATLAS parallel data and the included ProofNet and miniF2F benchmark files. Do not add external labeled autoformalization corpora, benchmark answers, or manually written benchmark training examples. The held-out examples in `data/processed/proofnet_test.json` and `data/processed/minif2f_test.json` must not be used for training or validation.
 
 ## Evaluation
 
@@ -16,5 +16,5 @@ Write predictions in the same JSON artifact format consumed by `eval/evaluate_pr
 
 - [ ] Student model is `Qwen/Qwen2.5-1.5B-Instruct`.
 - [ ] No additional labeled autoformalization corpus is used beyond the provided ATLAS data.
-- [ ] Held-out ProofNet test examples are not used for training or validation.
+- [ ] Held-out ProofNet and miniF2F test examples are not used for training or validation.
 - [ ] Scores are produced by `bash scripts/evaluate.sh` without evaluator modifications.

@@ -13,3 +13,17 @@ Tracks whether the improvement is data-efficient rather than obtained by scaling
 
 - **Metric**: `training_parallel_statements_k` (lower is better, subject to maintaining pass@k).
 - **How to run**: the evaluator infers this from `data/processed/train.json` when writing `scoring/scores.json`.
+
+## Secondary: minif2f_autoformalization
+
+Checks whether the same autoformalization behavior transfers to a second reference-backed benchmark rather than overfitting the ProofNet distribution.
+
+- **Metric**: `pass_at_1`, `pass_at_8`, and `pass_at_32` (higher is better).
+- **How to run**: generate `predictions/atlas_qwen_lora/minif2f_test.json`, then run `bash scripts/evaluate.sh --method-minif2f predictions/atlas_qwen_lora/minif2f_test.json --score-optional-benchmarks`.
+
+## Constraint: minif2f_autoformalization
+
+Uses the same fixed student model and training-data accounting as the primary ProofNet target.
+
+- **Metric**: `training_parallel_statements_k` (lower is better, subject to maintaining pass@k).
+- **How to run**: the evaluator reads this from the prediction sidecar or infers it from `data/processed/train.json`.

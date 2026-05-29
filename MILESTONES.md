@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -29,3 +29,8 @@
 ### [2026-05-29 01:15] - method_runs
 - Repaired GPU job completed the local ATLAS generation stage and LoRA training successfully, but hit the one-hour scheduler timeout during prediction generation before the 32-candidate method artifact was written.
 - Prepared a resume job that skips completed training and generates only the missing ProofNet method predictions from `checkpoints/atlas_lifted_qwen_lora`, then runs the standalone evaluator and score comparison.
+
+### [2026-05-29 01:42] - core_claim
+- Resume job `275efea4-da1` wrote a valid 32-candidate ProofNet method artifact and passed `python validate.py --compare`.
+- The repaired ATLAS pipeline now supports the central claim on ProofNet: local baseline `pass_at_32 = 45.31`, repaired ATLAS translator `pass_at_32 = 75.00`, with `8.209k` mixed released plus locally generated Lean-checked training pairs.
+- Prepared a second-setting miniF2F generation job to test whether the repaired checkpoint supports `core_claim_plus`.

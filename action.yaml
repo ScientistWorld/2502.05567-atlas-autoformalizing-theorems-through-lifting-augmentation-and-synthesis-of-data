@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Resume from checkpoints/atlas_lifted_qwen_lora and run only the missing 32-candidate ProofNet method generation, then scripts/evaluate.sh and validate.py --compare."
+milestone: core_claim
+notes: "Generate 32-candidate miniF2F baseline and repaired ATLAS method artifacts, then score ProofNet plus miniF2F with scripts/evaluate.sh and validate.py --compare."

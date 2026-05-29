@@ -165,6 +165,11 @@ def main() -> None:
         help="Optional miniF2F prediction artifact. Disabled by default because the scaled checkpoint is not close enough to the paper's miniF2F result for scored comparison.",
     )
     parser.add_argument(
+        "--baseline-minif2f",
+        default="",
+        help="Optional miniF2F baseline artifact for diagnostics.",
+    )
+    parser.add_argument(
         "--method-putnam",
         default="",
         help="Optional PutnamBench prediction artifact. Reported in diagnostics by default.",
@@ -212,6 +217,10 @@ def main() -> None:
         diagnostics["experiments"]["proofnet_autoformalization"]["results"]["atlas_scaled_qwen"] = metrics
 
     scores = {"experiments": {"proofnet_autoformalization": {"results": proofnet_results}}}
+    if args.baseline_minif2f:
+        baseline_minif2f_path = require_prediction(args.baseline_minif2f, "miniF2F baseline")
+        metrics = evaluate_file(baseline_minif2f_path, args.threshold, [1, 8, 32])
+        diagnostics["experiments"]["minif2f_autoformalization"]["results"]["base_qwen"] = metrics
     if args.method_minif2f:
         minif2f_path = require_prediction(args.method_minif2f, "miniF2F method")
         metrics = evaluate_file(minif2f_path, args.threshold, [1, 8, 32])
