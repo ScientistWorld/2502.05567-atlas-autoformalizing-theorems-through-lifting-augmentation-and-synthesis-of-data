@@ -49,6 +49,10 @@
           "pass_at_8": 42.75,
           "pass_at_32": 51.54
         },
+        "base_qwen": {
+          "type": "baseline",
+          "training_parallel_statements_k": 0.0
+        },
         "herald_translator": {
           "type": "baseline",
           "pass_at_1": 31.43,
@@ -108,6 +112,10 @@
           "pass_at_8": 93.44,
           "pass_at_32": 95.29,
           "training_parallel_statements_k": 1160.0
+        },
+        "base_qwen": {
+          "type": "baseline",
+          "training_parallel_statements_k": 0.0
         },
         "atlas_translator": {
           "type": "proposed",

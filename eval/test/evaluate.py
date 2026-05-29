@@ -48,6 +48,9 @@ BENCHMARKS = {
     },
 }
 EXPERIMENT_TO_BENCHMARK = {str(config["experiment"]): benchmark for benchmark, config in BENCHMARKS.items()}
+METHOD_ALIASES = {
+    "atlas_qwen_lora": "atlas_translator",
+}
 
 
 def read_json(path: Path) -> Any:
@@ -263,7 +266,11 @@ def add_artifact(
     path = Path(path_text)
     if not path.exists():
         raise SystemExit(f"Prediction artifact is missing: {path}")
-    specs.setdefault(method_name, {})[benchmark] = path
+    specs.setdefault(canonical_method_name(method_name), {})[benchmark] = path
+
+
+def canonical_method_name(name: str) -> str:
+    return METHOD_ALIASES.get(name, name)
 
 
 def discover_prediction_specs(predictions_dir: Path) -> dict[str, dict[str, Path]]:
@@ -274,7 +281,7 @@ def discover_prediction_specs(predictions_dir: Path) -> dict[str, dict[str, Path
         for benchmark, config in BENCHMARKS.items():
             path = method_dir / str(config["filename"])
             if path.exists():
-                specs.setdefault(method_dir.name, {})[benchmark] = path
+                specs.setdefault(canonical_method_name(method_dir.name), {})[benchmark] = path
     return specs
 
 
@@ -291,6 +298,7 @@ def add_group(
                 break
     if not method_name:
         return
+    method_name = canonical_method_name(method_name)
     for benchmark, path_text in artifacts.items():
         add_artifact(specs, method_name, benchmark, path_text)
 
