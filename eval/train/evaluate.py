@@ -230,6 +230,16 @@ def infer_training_k(data_dir: Path) -> float:
     return len(read_json(train_path)) / 1000.0
 
 
+def training_k_from_metadata(metadata: dict[str, Any], default_training_k: float) -> float:
+    if "training_parallel_statements_k" in metadata:
+        return float(metadata["training_parallel_statements_k"])
+    if "train_examples" in metadata:
+        return float(metadata["train_examples"]) / 1000.0
+    if str(metadata.get("adapter_path", "")).strip() == "":
+        return 0.0
+    return default_training_k
+
+
 def scored_metrics(metrics: dict[str, Any], training_k: float) -> dict[str, float]:
     return {
         "pass_at_1": float(metrics["pass_at_1"]),
@@ -359,7 +369,7 @@ def main() -> None:
                 )
 
             experiment = str(config["experiment"])
-            training_k = float(metrics.get("artifact_training_parallel_statements_k", default_training_k))
+            training_k = training_k_from_metadata(metadata, default_training_k)
             scores["experiments"].setdefault(experiment, {"results": {}})
             scores["experiments"][experiment]["results"][method_name] = scored_metrics(metrics, training_k)
             diagnostics["experiments"].setdefault(experiment, {"results": {}})
