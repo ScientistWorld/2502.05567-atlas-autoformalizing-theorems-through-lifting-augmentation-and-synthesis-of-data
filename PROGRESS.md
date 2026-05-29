@@ -34,6 +34,7 @@
 - Repaired ATLAS ProofNet result after local generation, Lean filtering, mixed-data training, and 32-candidate sampling: local zero-shot Qwen diagnostic baseline `pass_at_1 = 7.81`, `pass_at_8 = 26.56`, `pass_at_32 = 45.31`; repaired ATLAS translator `pass_at_1 = 32.81`, `pass_at_8 = 57.81`, `pass_at_32 = 75.00`, with `training_parallel_statements_k = 8.209`.
 - `python validate.py --compare` passes on the repaired scores. This restores `core_claim` under the stricter method-integrity and pass@32 scoring contract.
 - miniF2F expansion job `e9a50621-e1c` completed with 32 candidates per example for both the local student and repaired ATLAS translator. The repaired translator improved over the local student from `pass_at_1/8/32 = 18.75/51.56/65.62` to `37.50/62.50/71.88`, restoring `core_claim_plus`.
+- Final audit on 2026-05-29 02:37 UTC passed `python validate.py --compare`, including method/eval separation checks and train/test evaluator consistency.
 
 ## Remaining
 
@@ -41,6 +42,7 @@
 - Higher-fidelity evaluation remains possible by wiring Lean/Mathlib compilation and semantic checks from the official ATLAS repository into the container.
 - Higher milestones would require the expanded training job to improve the reference-backed miniF2F benchmark enough to score it, wiring Lean/Mathlib compilation plus back-translation/NLI for no-reference benchmarks such as the released PutnamBench file, or training ablation variants for the paper's component studies.
 - `scoring/scores.json` is current for the repaired ProofNet and miniF2F runs.
+- No additional GPU job is pending; the next useful expansion would require ablation training or a Lean/NLI evaluator rather than another duplicate run.
 
 ## Issues
 

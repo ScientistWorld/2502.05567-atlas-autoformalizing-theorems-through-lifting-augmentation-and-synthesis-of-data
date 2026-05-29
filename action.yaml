@@ -1,6 +1,5 @@
-# This iteration is complete.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited fresh-clone packaging; public fetch URLs resolve, paths line up, no shared paths in code, and download.sh is repo-root portable."
+notes: "Final verification passed with python validate.py --compare. Repaired ATLAS pipeline is packaged at core_claim_plus with scored ProofNet and miniF2F artifacts."

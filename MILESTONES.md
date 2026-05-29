@@ -39,3 +39,7 @@
 - miniF2F expansion job `e9a50621-e1c` generated 32-candidate baseline and repaired ATLAS method artifacts, then passed `python validate.py --compare`.
 - The repaired ATLAS translator improved over the local student on miniF2F as well: baseline `pass_at_1/8/32 = 18.75/51.56/65.62`, repaired ATLAS `37.50/62.50/71.88`.
 - Stopped at `core_claim_plus`: bundled PutnamBench and MathQual files do not include reference formal statements, and reproducing paper-level component ablations would require additional trained variants beyond the remaining high-value scope.
+
+### [2026-05-29 02:37] - core_claim_plus
+- Final verification audit passed with `python validate.py --compare`.
+- Confirmed the delivered environment remains at `core_claim_plus`: ProofNet and miniF2F both have 32-candidate scored artifacts from the repaired ATLAS pipeline, and evaluator separation checks pass.
