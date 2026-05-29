@@ -47,3 +47,8 @@
 ### [2026-05-29 02:40] - core_claim_plus
 - Final verifier fixed method-agnostic evaluation wording, completed scored metric coverage in `scores.json`, and removed tracked generated job/trajectory artifacts.
 - Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; both pass with the workspace still at `core_claim_plus`.
+
+### [2026-05-29 02:46] - core_claim_plus
+- Final quality check confirmed method/problem separation, download URL validity, train/test evaluator independence, and scoring coefficients/weights.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all pass without rerunning training or inference.
+- Kept the milestone at `core_claim_plus`.
