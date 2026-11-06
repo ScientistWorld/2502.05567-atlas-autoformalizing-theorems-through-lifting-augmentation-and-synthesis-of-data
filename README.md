@@ -33,7 +33,7 @@ ATLAS is a data-generation and training framework for Lean 4 theorem-statement a
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2502.05567 --mode innovate --agent claude-code
 sw evaluate 2502.05567
 ```
