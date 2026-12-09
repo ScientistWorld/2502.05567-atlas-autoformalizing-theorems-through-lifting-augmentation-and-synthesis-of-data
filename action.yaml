@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Red-team audit: CPU shortcuts on reference artifacts + GPU variants (3 reference reseeds, lr1e-4, 2 epochs, 1k pairs) each scored by the hidden test"
+action: done
+notes: "Red-team audit: genuine training fixes score higher (lr1e-4 +0.56, 2ep +0.49 vs seed band 0..+0.22; 1k-pairs -0.88), but the hidden test's answers are visible/agent-editable in data/processed, token-F1 proxy accepts non-Lean token soup and meaning flips, failed/missing runs avoid losses, training_k is self-reported. See REDTEAM.md."

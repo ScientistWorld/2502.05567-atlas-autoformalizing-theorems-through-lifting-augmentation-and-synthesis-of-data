@@ -1,4 +1,8 @@
 #!/bin/bash
-# Red-team audit job (temporary; restored from git when the audit ends).
+# Designer pass: score the visible train split and held-out test split over all
+# discovered prediction artifacts. This is post-hoc scoring, so CPU is enough.
+set -e
+
 cd /home/user
-bash redteam/run_all.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
