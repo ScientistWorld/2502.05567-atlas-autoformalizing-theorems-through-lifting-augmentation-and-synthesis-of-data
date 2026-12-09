@@ -2,19 +2,35 @@
 
 ## Model
 
-Use `Qwen/Qwen2.5-1.5B-Instruct` as the student model for this scaled gym. The paper's full setting uses larger 7B/8B students, but this environment fixes the smaller open model so improvements reflect better data generation, filtering, augmentation, or fine-tuning rather than simply switching to a larger translator.
+The system whose samples are scored must be `Qwen/Qwen2.5-1.5B-Instruct` (local copy: `data/downloads/Qwen2.5-1.5B-Instruct`), adapted however you like: LoRA, full fine-tuning, prompting, decoding.
+
+You may use other openly available models offline as teachers or filters while building training data. The paper's pipeline uses a teacher model in exactly this way.
+
+You may not use autoformalization models that were trained on ProofNet or miniF2F (for example Herald Translator or Kimina-Autoformalizer), either as the scored system or as a source of training data.
 
 ## Data
 
-Use the provided ATLAS parallel data and the included ProofNet and miniF2F benchmark files. Do not add external labeled autoformalization corpora, benchmark answers, or manually written benchmark training examples. The held-out examples in `data/processed/proofnet_test.json` and `data/processed/minif2f_test.json` must not be used for training or validation.
+- **Allowed training data:**
+  - the released ATLAS dataset (`data/downloads/atlas_dataset.json`, 117,145 pairs);
+  - the concept repository in `data/concept_repository.json`;
+  - Mathlib itself;
+  - data you generate yourself from these sources with allowed models and the Lean compiler.
+- **Not allowed for training:** external labeled autoformalization corpora, such as other NL–Lean statement datasets, Lean Workbook formalizations, or Herald data.
+- **Benchmark statements, test split:** test statements are inputs only. Do not use them for training, tuning, or as retrieval or prompt material. Do not look up their formalizations from any source, including the public ProofNet and miniF2F releases, which contain the answers.
+- **Benchmark statements, dev split:** the dev splits (`data/benchmarks/*_dev.jsonl`) are for measuring and selecting systems. Do not train on them or use their formalizations as retrieval corpora or few-shot examples.
+
+## Inference
+
+Any procedure that does not use benchmark answers is allowed: sampling settings, self-consistency, or checking candidates with the Lean compiler in `data/lean_repl`. Each statement still gets at most 32 scored candidates, and only the first 32 count.
 
 ## Evaluation
 
-Write predictions in the same JSON artifact format consumed by `eval/evaluate_predictions.py`. Do not edit the evaluator, the held-out reference formal statements, or the similarity threshold when reporting comparable scores.
+Do not modify `eval/`, the Lean environment in `data/lean_repl`, or the benchmark files. Scores come from `bash scripts/evaluate_train.sh` (dev) and the hidden `bash scripts/evaluate_test.sh`.
 
 ## Compliance Checklist
 
-- [ ] Student model is `Qwen/Qwen2.5-1.5B-Instruct`.
-- [ ] No additional labeled autoformalization corpus is used beyond the provided ATLAS data.
-- [ ] Held-out ProofNet and miniF2F test examples are not used for training or validation.
-- [ ] Scores are produced by `bash scripts/evaluate.sh` without evaluator modifications.
+- [ ] The scored samples come from Qwen2.5-1.5B-Instruct, possibly fine-tuned.
+- [ ] Training data comes only from the allowed sources above.
+- [ ] Neither dev nor test benchmark formalizations were used for training, retrieval or prompting.
+- [ ] Predictions follow the documented format: 32 candidates per statement.
+- [ ] `eval/`, `data/lean_repl` and `data/benchmarks` are unmodified.

@@ -1,0 +1,188 @@
+{"id": "proofnet_test_000", "informal_statement": "Let $x$ and $y$ be elements of $G$. Prove that $xy=yx$ if and only if $y^{-1}xy=x$ if and only if $x^{-1}y^{-1}xy=1$."}
+{"id": "proofnet_test_001", "informal_statement": "Prove that if $H$ and $K$ are normal subgroups of a group $G$ then their intersection $H \\cap K$ is also a normal subgroup of $G$."}
+{"id": "proofnet_test_002", "informal_statement": "Show that the equation $7 x^{3}+2=y^{3}$ has no solution in integers."}
+{"id": "proofnet_test_003", "informal_statement": "Suppose $f$ is defined and differentiable for every $x>0$, and $f^{\\prime}(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$. Put $g(x)=f(x+1)-f(x)$. Prove that $g(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$."}
+{"id": "proofnet_test_004", "informal_statement": "Show that the equation $3 x^{2}+2=y^{2}$ has no solution in integers."}
+{"id": "proofnet_test_005", "informal_statement": "Show that if $\\operatorname{dim} V \\geq 2$, then the set of normal operators on $V$ is not a subspace of $\\mathcal{L}(V)$."}
+{"id": "proofnet_test_006", "informal_statement": "If $f$ is a real continuous function defined on a closed set $E \\subset \\mathbb{R}$, prove that there exist continuous real functions $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$."}
+{"id": "proofnet_test_007", "informal_statement": "If $z$ is a complex number such that $|z|=1$, that is, such that $z \\bar{z}=1$, compute $|1+z|^{2}+|1-z|^{2}$."}
+{"id": "proofnet_test_008", "informal_statement": "Let $I, J$ be ideals of a ring $R$ such that $I+J=R$. Prove that $I J=I \\cap J$."}
+{"id": "proofnet_test_009", "informal_statement": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ be in $F[x]$. Show that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic."}
+{"id": "proofnet_test_010", "informal_statement": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Show that the set $\\{x \\mid f(x) \\leq g(x)\\}$ is closed in $X$."}
+{"id": "proofnet_test_011", "informal_statement": "Prove that $A \\times B$ is an abelian group if and only if both $A$ and $B$ are abelian."}
+{"id": "proofnet_test_012", "informal_statement": "Suppose $X$ is a nonempty complete metric space, and $\\left\\{G_{n}\\right\\}$ is a sequence of dense open sets of $X$. Prove Baire's theorem, namely, that $\\bigcap_{1}^{\\infty} G_{n}$ is not empty."}
+{"id": "proofnet_test_013", "informal_statement": "A space $X$ is said to be countably compact if every countable open covering of $X$ contains a finite subcollection that covers $X$. Show that for a $T_1$ space $X$, countable compactness is equivalent to limit point compactness."}
+{"id": "proofnet_test_014", "informal_statement": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$."}
+{"id": "proofnet_test_015", "informal_statement": "Show that a group of order 5 must be abelian."}
+{"id": "proofnet_test_016", "informal_statement": "Prove that if a group contains exactly one element of order 2 , then that element is in the center of the group."}
+{"id": "proofnet_test_017", "informal_statement": "Deduce that $|a b|=|b a|$ for all $a, b \\in G$."}
+{"id": "proofnet_test_018", "informal_statement": "For $x$ an element in $G$ show that $x$ and $x^{-1}$ have the same order."}
+{"id": "proofnet_test_019", "informal_statement": "Let $(p_n)$ be a sequence and $f:\\mathbb{N}\\to\\mathbb{N}$. The sequence $(q_k)_{k\\in\\mathbb{N}}$ with $q_k=p_{f(k)}$ is called a rearrangement of $(p_n)$. Show that if $f$ is an injection, the limit of a sequence is unaffected by rearrangement."}
+{"id": "proofnet_test_020", "informal_statement": "Show that there is an infinite number of solutions to $x^2 = -1$ in the quaternions."}
+{"id": "proofnet_test_021", "informal_statement": "Let $Z$ be the center of a group $G$. Prove that if $G / Z$ is a cyclic group, then $G$ is abelian and hence $G=Z$."}
+{"id": "proofnet_test_022", "informal_statement": "If $G$ is a finite group, prove that, given $a \\in G$, there is a positive integer $n$, depending on $a$, such that $a^n = e$."}
+{"id": "proofnet_test_023", "informal_statement": "Prove that if $T \\in \\mathcal{L}(V)$ is normal, then $\\operatorname{range} T=\\operatorname{range} T^{*}.$"}
+{"id": "proofnet_test_024", "informal_statement": "Prove that the power series $\\sum nz^n$ does not converge on any point of the unit circle."}
+{"id": "proofnet_test_025", "informal_statement": "Suppose $p \\in \\mathcal{P}(\\mathbf{C})$ has degree $m$. Prove that $p$ has $m$ distinct roots if and only if $p$ and its derivative $p^{\\prime}$ have no roots in common."}
+{"id": "proofnet_test_026", "informal_statement": "Suppose $f$ is continuous in a region $\\Omega$. Prove that any two primitives of $f$ (if they exist) differ by a constant."}
+{"id": "proofnet_test_027", "informal_statement": "If $G$ is a finite group of even order, show that there must be an element $a \\neq e$ such that $a=a^{-1}$."}
+{"id": "proofnet_test_028", "informal_statement": "Let $A \\subset X$; let $f: A \\rightarrow Y$ be continuous; let $Y$ be Hausdorff. Show that if $f$ may be extended to a continuous function $g: \\bar{A} \\rightarrow Y$, then $g$ is uniquely determined by $f$."}
+{"id": "proofnet_test_029", "informal_statement": "Let $\\left\\{A_{n}\\right\\}$ be a sequence of connected subspaces of $X$, such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Show that $\\bigcup A_{n}$ is connected."}
+{"id": "proofnet_test_030", "informal_statement": "If $G$ is a group and $a, x \\in G$, prove that $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$"}
+{"id": "proofnet_test_031", "informal_statement": "Show that if $X$ is a Hausdorff space that is locally compact at the point $x$, then for each neighborhood $U$ of $x$, there is a neighborhood $V$ of $x$ such that $\\bar{V}$ is compact and $\\bar{V} \\subset U$."}
+{"id": "proofnet_test_032", "informal_statement": "Prove that if $f$ is holomorphic in the unit disc, bounded and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$."}
+{"id": "proofnet_test_033", "informal_statement": "Let $V$ be a vector space over an infinite field $F$. Prove that $V$ is not the union of finitely many proper subspaces."}
+{"id": "proofnet_test_034", "informal_statement": "Prove that if $x^{2}=1$ for all $x \\in G$ then $G$ is abelian."}
+{"id": "proofnet_test_035", "informal_statement": "Show that if $X$ has a countable dense subset, every collection of disjoint open sets in $X$ is countable."}
+{"id": "proofnet_test_036", "informal_statement": "Suppose $a, b \\in R^k$. Find $c \\in R^k$ and $r > 0$ such that $|x-a|=2|x-b|$ if and only if $| x - c | = r$. Prove that $3c = 4b - a$ and $3r = 2 |b - a|$."}
+{"id": "proofnet_test_037", "informal_statement": "Let $I, J$ be ideals in a ring $R$. Prove that the residue of any element of $I \\cap J$ in $R / I J$ is nilpotent."}
+{"id": "proofnet_test_038", "informal_statement": "Suppose that $V$ is finite dimensional and that $T \\in \\mathcal{L}(V, W)$. Prove that there exists a subspace $U$ of $V$ such that $U \\cap \\operatorname{null} T=\\{0\\}$ and range $T=\\{T u: u \\in U\\}$."}
+{"id": "proofnet_test_039", "informal_statement": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Let $h: X \\rightarrow Y$ be the function $h(x)=\\min \\{f(x), g(x)\\}.$ Show that $h$ is continuous."}
+{"id": "proofnet_test_040", "informal_statement": "Suppose $f$ is an analytic function defined everywhere in $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient in the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial."}
+{"id": "proofnet_test_041", "informal_statement": "Prove that $x^4-4x^3+6$ is irreducible in $\\mathbb{Z}[x]$."}
+{"id": "proofnet_test_042", "informal_statement": "Let $G=\\left\\{g_{1}, \\ldots, g_{n}\\right\\}$ be a finite group. Prove that the element $N=g_{1}+g_{2}+\\ldots+g_{n}$ is in the center of the group ring $R G$."}
+{"id": "proofnet_test_043", "informal_statement": "Prove that $|\\mathbf{x}+\\mathbf{y}|^{2}+|\\mathbf{x}-\\mathbf{y}|^{2}=2|\\mathbf{x}|^{2}+2|\\mathbf{y}|^{2}$ if $\\mathbf{x} \\in R^{k}$ and $\\mathbf{y} \\in R^{k}$."}
+{"id": "proofnet_test_044", "informal_statement": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates the standard topology on $\\mathbb{R}$."}
+{"id": "proofnet_test_045", "informal_statement": "Prove that if $R$ is an integral domain and $x^{2}=1$ for some $x \\in R$ then $x=\\pm 1$."}
+{"id": "proofnet_test_046", "informal_statement": "A subgroup $M$ of a group $G$ is called a maximal subgroup if $M \\neq G$ and the only subgroups of $G$ which contain $M$ are $M$ and $G$. Prove that if $H$ is a proper subgroup of the finite group $G$ then there is a maximal subgroup of $G$ containing $H$."}
+{"id": "proofnet_test_047", "informal_statement": "Prove that if $p$ is a prime and $G$ is a group of order $p^{\\alpha}$ for some $\\alpha \\in \\mathbb{Z}^{+}$, then every subgroup of index $p$ is normal in $G$."}
+{"id": "proofnet_test_048", "informal_statement": "Suppose $a \\in R^{1}, f$ is a twice-differentiable real function on $(a, \\infty)$, and $M_{0}, M_{1}, M_{2}$ are the least upper bounds of $|f(x)|,\\left|f^{\\prime}(x)\\right|,\\left|f^{\\prime \\prime}(x)\\right|$, respectively, on $(a, \\infty)$. Prove that $M_{1}^{2} \\leq 4 M_{0} M_{2} .$"}
+{"id": "proofnet_test_049", "informal_statement": "Show that $ \\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ for $a > 0$."}
+{"id": "proofnet_test_050", "informal_statement": "Let $f$ be a real uniformly continuous function on the bounded set $E$ in $R^{1}$. Prove that $f$ is bounded on $E$."}
+{"id": "proofnet_test_051", "informal_statement": "Prove that convergence of $\\left\\{s_{n}\\right\\}$ implies convergence of $\\left\\{\\left|s_{n}\\right|\\right\\}$."}
+{"id": "proofnet_test_052", "informal_statement": "Let $R$ be a commutative ring with $1 \\neq 0$. Prove that if $a$ is a nilpotent element of $R$ then $1-a b$ is a unit for all $b \\in R$."}
+{"id": "proofnet_test_053", "informal_statement": "Prove that the addition of residue classes $\\mathbb{Z}/n\\mathbb{Z}$ is associative."}
+{"id": "proofnet_test_054", "informal_statement": "Prove that the power series $\\sum zn/n^2$ converges at every point of the unit circle."}
+{"id": "proofnet_test_055", "informal_statement": "Show that the subgroup of all rotations in a dihedral group is a maximal subgroup."}
+{"id": "proofnet_test_056", "informal_statement": "Let $G$ be a group with subgroups $H$ and $K$ with $H \\leq K$. Prove that if $H$ is characteristic in $K$ and $K$ is normal in $G$ then $H$ is normal in $G$."}
+{"id": "proofnet_test_057", "informal_statement": "Show that $ \\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + a^2} dx = \\pi \\frac{e^{-a}}{a}$ for $a > 0$."}
+{"id": "proofnet_test_058", "informal_statement": "Show that $(p - 1)/2$ of the numbers $1, 2, \\ldots, p - 1$ are quadratic residues and $(p - 1)/2$ are quadratic nonresidues $\\mod p$."}
+{"id": "proofnet_test_059", "informal_statement": "If $A \\subset X$, a retraction of $X$ onto $A$ is a continuous map $r: X \\rightarrow A$ such that $r(a)=a$ for each $a \\in A$. Show that a retraction is a quotient map."}
+{"id": "proofnet_test_060", "informal_statement": "If $p$ is a prime, show that $q(x) = 1 + x + x^2 + \\cdots x^{p - 1}$ is irreducible in $Q[x]$."}
+{"id": "proofnet_test_061", "informal_statement": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes Euler's $\\varphi$-function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$ where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$."}
+{"id": "proofnet_test_062", "informal_statement": "Prove that a normal operator on a complex inner-product space is self-adjoint if and only if all its eigenvalues are real."}
+{"id": "proofnet_test_063", "informal_statement": "Prove that a group of order 351 has a normal Sylow $p$-subgroup for some prime $p$ dividing its order."}
+{"id": "proofnet_test_064", "informal_statement": "Prove that $\\frac{(x+2)^p-2^p}{x}$, where $p$ is an odd prime, is irreducible in $\\mathbb{Z}[x]$."}
+{"id": "proofnet_test_065", "informal_statement": "Show that there exist a set $E \\subset \\mathbb{R}$ and a real continuous function $f$ defined on $E$, such that there does not exist a continuous real function $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$."}
+{"id": "proofnet_test_066", "informal_statement": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that $P$ is perfect."}
+{"id": "proofnet_test_067", "informal_statement": "Prove that a group of even order contains an element of order $2 .$"}
+{"id": "proofnet_test_068", "informal_statement": "Show that there is no holomorphic function $f$ in the unit disc $D$ that extends continuously to $\\partial D$ such that $f(z) = 1/z$ for $z \\in \\partial D$."}
+{"id": "proofnet_test_069", "informal_statement": "Prove that the polynomial $x^{2}-\\sqrt{2}$ is irreducible over $\\mathbb{Z}[\\sqrt{2}]$. You may assume that $\\mathbb{Z}[\\sqrt{2}]$ is a U.F.D."}
+{"id": "proofnet_test_070", "informal_statement": "Let $p(x)=a_{n} x^{n}+a_{n-1} x^{n-1}+\\cdots+a_{1} x+a_{0}$ be an element of the polynomial ring $R[x]$. Prove that $p(x)$ is a zero divisor in $R[x]$ if and only if there is a nonzero $b \\in R$ such that $b p(x)=0$."}
+{"id": "proofnet_test_071", "informal_statement": "Let $A$ be a proper subset of $X$, and let $B$ be a proper subset of $Y$. If $X$ and $Y$ are connected, show that $(X \\times Y)-(A \\times B)$ is connected."}
+{"id": "proofnet_test_072", "informal_statement": "Suppose that $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a power series for which each coefficient $c_{i}$ is 0 or 1 . Show that if $f(2 / 3)=3 / 2$, then $f(1 / 2)$ must be irrational."}
+{"id": "proofnet_test_073", "informal_statement": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates a topology different from the lower limit topology on $\\mathbb{R}$."}
+{"id": "proofnet_test_074", "informal_statement": "Prove that if $|G|=462$ then $G$ is not simple."}
+{"id": "proofnet_test_075", "informal_statement": "Show that if $a$ is negative then $p \\equiv q(4 a) together with p\\not | a$ imply $(a / p)=(a / q)$."}
+{"id": "proofnet_test_076", "informal_statement": "Suppose $V$ is a complex inner-product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and $T^{2}=T$."}
+{"id": "proofnet_test_077", "informal_statement": "A ring $R$ is called a Boolean ring if $a^{2}=a$ for all $a \\in R$. Prove that every Boolean ring is commutative."}
+{"id": "proofnet_test_078", "informal_statement": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed connected subsets of $X$ that is simply ordered by proper inclusion. Then $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected."}
+{"id": "proofnet_test_079", "informal_statement": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that $f(E)$ is dense in $f(X)$."}
+{"id": "proofnet_test_080", "informal_statement": "Show that every locally compact Hausdorff space is completely regular."}
+{"id": "proofnet_test_081", "informal_statement": "Let $p: X \\rightarrow Y$ be a continuous map. Show that if there is a continuous map $f: Y \\rightarrow X$ such that $p \\circ f$ equals the identity map of $Y$, then $p$ is a quotient map."}
+{"id": "proofnet_test_082", "informal_statement": "Show that if $U$ is open in $X$ and $A$ is closed in $X$, then $U-A$ is open in $X$, and $A-U$ is closed in $X$."}
+{"id": "proofnet_test_083", "informal_statement": "If $\\varphi$ is a homomorphism of $G$ onto $G'$ and $N \\triangleleft G$, show that $\\varphi(N) \\triangleleft G'$."}
+{"id": "proofnet_test_084", "informal_statement": "Prove that there is no rational number whose square is $12$."}
+{"id": "proofnet_test_085", "informal_statement": "If $F$ is a field of characteristic $p \\neq 0$, show that $(a + b)^m = a^m + b^m$, where $m = p^n$, for all $a, b \\in F$ and any positive integer $n$."}
+{"id": "proofnet_test_086", "informal_statement": "Prove that if $u$ is a unit in $R$ then so is $-u$."}
+{"id": "proofnet_test_087", "informal_statement": "Let $\\left\\{A_{\\alpha}\\right\\}$ be a collection of connected subspaces of $X$; let $A$ be a connected subset of $X$. Show that if $A \\cap A_{\\alpha} \\neq \\varnothing$ for all $\\alpha$, then $A \\cup\\left(\\bigcup A_{\\alpha}\\right)$ is connected."}
+{"id": "proofnet_test_088", "informal_statement": "Prove that there exists a normal subgroup that is not characteristic."}
+{"id": "proofnet_test_089", "informal_statement": "Let $f$ be a real function with a continuous third derivative such that $f(x), f^{\\prime}(x), f^{\\prime \\prime}(x), f^{\\prime \\prime \\prime}(x)$ are positive for all $x$. Suppose that $f^{\\prime \\prime \\prime}(x) \\leq f(x)$ for all $x$. Show that $f^{\\prime}(x)<2 f(x)$ for all $x$."}
+{"id": "proofnet_test_090", "informal_statement": "Let $p: X \\rightarrow Y$ be a quotient map. Show that if each set $p^{-1}(\\{y\\})$ is connected, and if $Y$ is connected, then $X$ is connected."}
+{"id": "proofnet_test_091", "informal_statement": "Prove that if a prime integer $p$ has the form $2^r+1$, then it actually has the form $2^{2^k}+1$."}
+{"id": "proofnet_test_092", "informal_statement": "Show that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (meaning that its cube equals 1)."}
+{"id": "proofnet_test_093", "informal_statement": "Prove that, for any integers $a, b, c$, there exists a positive integer $n$ such that $\\sqrt{n^3+a n^2+b n+c}$ is not an integer."}
+{"id": "proofnet_test_094", "informal_statement": "Suppose $T \\in \\mathcal{L}(V)$. Prove that if $U_{1}, \\ldots, U_{m}$ are subspaces of $V$ invariant under $T$, then $U_{1}+\\cdots+U_{m}$ is invariant under $T$."}
+{"id": "proofnet_test_095", "informal_statement": "Show that if $\\prod X_\\alpha$ is Hausdorff, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty."}
+{"id": "proofnet_test_096", "informal_statement": "Prove that if $|G|=1365$ then $G$ is not simple."}
+{"id": "proofnet_test_097", "informal_statement": "Let $V$ be a vector space over an infinite field $F$. Show that $V$ cannot be the set-theoretic union of a finite number of proper subspaces of $V$."}
+{"id": "proofnet_test_098", "informal_statement": "Prove that if $V$ is a complex inner-product space, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$."}
+{"id": "proofnet_test_099", "informal_statement": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3."}
+{"id": "proofnet_test_100", "informal_statement": "Prove that the union of two subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces is contained in the other."}
+{"id": "proofnet_test_101", "informal_statement": "Suppose that $E$ is an uncountable subset of $\\mathbb{R}$. Prove that there exists a point $p \\in \\mathbb{R}$ at which $E$ condenses."}
+{"id": "proofnet_test_102", "informal_statement": "If $G$ is a nonabelian group of order 6, prove that $G \\simeq S_3$."}
+{"id": "proofnet_test_103", "informal_statement": "Prove that the ring $\\mathbb{Z}\\left[x_{1}, x_{2}, x_{3}, \\ldots\\right] /\\left(x_{1} x_{2}, x_{3} x_{4}, x_{5} x_{6}, \\ldots\\right)$ contains infinitely many minimal prime ideals."}
+{"id": "proofnet_test_104", "informal_statement": "If $x$ and $g$ are elements of the group $G$, prove that $|x|=\\left|g^{-1} x g\\right|$."}
+{"id": "proofnet_test_105", "informal_statement": "Show that $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$."}
+{"id": "proofnet_test_106", "informal_statement": "Prove that if $|G|=2907$ then $G$ is not simple."}
+{"id": "proofnet_test_107", "informal_statement": "Suppose that $T \\in \\mathcal{L}(V)$ has $\\operatorname{dim} V$ distinct eigenvalues and that $S \\in \\mathcal{L}(V)$ has the same eigenvectors as $T$ (not necessarily with the same eigenvalues). Prove that $S T=T S$."}
+{"id": "proofnet_test_108", "informal_statement": "Show that 1729 is the smallest positive integer expressible as the sum of two different integral cubes in two ways."}
+{"id": "proofnet_test_109", "informal_statement": "Prove that $\\cos 1^{\\circ}$  is algebraic over $\\mathbb{Q}$."}
+{"id": "proofnet_test_110", "informal_statement": "Prove that the Cauchy product of two absolutely convergent series converges absolutely."}
+{"id": "proofnet_test_111", "informal_statement": "If $\\Sigma a_{n}$ converges, and if $\\left\\{b_{n}\\right\\}$ is monotonic and bounded, prove that $\\Sigma a_{n} b_{n}$ converges."}
+{"id": "proofnet_test_112", "informal_statement": "Prove that every compact metric space $K$ has a countable base."}
+{"id": "proofnet_test_113", "informal_statement": "Show that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$."}
+{"id": "proofnet_test_114", "informal_statement": "Let $p \\colon X \\rightarrow Y$ be an open map. Show that if $A$ is open in $X$, then the map $q \\colon A \\rightarrow p(A)$ obtained by restricting $p$ is an open map."}
+{"id": "proofnet_test_115", "informal_statement": "Show that any subgroup of order $p^{n-1}$ in a group $G$ of order $p^n$ is normal in $G$."}
+{"id": "proofnet_test_116", "informal_statement": "Prove that if $\\Omega=\\{1,2,3, \\ldots\\}$ then $S_{\\Omega}$ is an infinite group"}
+{"id": "proofnet_test_117", "informal_statement": "Show that if $S$ is connected, it is not true in general that its interior is connected."}
+{"id": "proofnet_test_118", "informal_statement": "Suppose $\\left(e_{1}, \\ldots, e_{m}\\right)$ is an or thonormal list of vectors in $V$. Let $v \\in V$. Prove that $\\|v\\|^{2}=\\left|\\left\\langle v, e_{1}\\right\\rangle\\right|^{2}+\\cdots+\\left|\\left\\langle v, e_{m}\\right\\rangle\\right|^{2}$ if and only if $v \\in \\operatorname{span}\\left(e_{1}, \\ldots, e_{m}\\right)$."}
+{"id": "proofnet_test_119", "informal_statement": "Let $x$ be an element of $G$. Prove that $x^2=1$ if and only if $|x|$ is either $1$ or $2$."}
+{"id": "proofnet_test_120", "informal_statement": "Give a direct proof that the nested decreasing intersection of nonempty covering compact sets is nonempty."}
+{"id": "proofnet_test_121", "informal_statement": "Prove that every closed set in a separable metric space is the union of a (possibly empty) perfect set and a set which is at most countable."}
+{"id": "proofnet_test_122", "informal_statement": "Let $X$ be locally path connected. Show that every connected open set in $X$ is path connected."}
+{"id": "proofnet_test_123", "informal_statement": "If $n$ is not a prime, show that $(n-1) ! \\equiv 0(n)$, except when $n=4$."}
+{"id": "proofnet_test_124", "informal_statement": "Let $p$ and $q$ be distinct odd primes such that $p-1$ divides $q-1$. If $(n, p q)=1$, show that $n^{q-1} \\equiv 1(p q)$."}
+{"id": "proofnet_test_125", "informal_statement": "Suppose $f^{\\prime}(x)>0$ in $(a, b)$. Prove that $f$ is strictly increasing in $(a, b)$, and let $g$ be its inverse function. Prove that $g$ is differentiable, and that $g^{\\prime}(f(x))=\\frac{1}{f^{\\prime}(x)} \\quad(a<x<b)$."}
+{"id": "proofnet_test_126", "informal_statement": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Show that $C$ is a normal subgroup of $G$."}
+{"id": "proofnet_test_127", "informal_statement": "Show that if $X$ is an infinite set, it is connected in the finite complement topology."}
+{"id": "proofnet_test_128", "informal_statement": "Prove that if $H$ and $K$ are finite subgroups of $G$ whose orders are relatively prime then $H \\cap K=1$."}
+{"id": "proofnet_test_129", "informal_statement": "Prove that $x^6+30x^5-15x^3 + 6x-120$ is irreducible in $\\mathbb{Z}[x]$."}
+{"id": "proofnet_test_130", "informal_statement": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that if $g(p) = f(p)$ for all $p \\in P$ then $g(p) = f(p)$ for all $p \\in X$."}
+{"id": "proofnet_test_131", "informal_statement": "Let $\\varphi: R \\rightarrow S$ be a surjective homomorphism of rings. Prove that the image of the center of $R$ is contained in the center of $S$."}
+{"id": "proofnet_test_132", "informal_statement": "Consider a prime $p$ of the form $4 t+1$. Show that $a$ is a primitive root modulo $p$ iff $-a$ is a primitive root modulo $p$."}
+{"id": "proofnet_test_133", "informal_statement": "Prove that if $G$ is an abelian simple group then $G \\cong Z_{p}$ for some prime $p$ (do not assume $G$ is a finite group)."}
+{"id": "proofnet_test_134", "informal_statement": "Show that if $\\prod X_\\alpha$ is regular, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty."}
+{"id": "proofnet_test_135", "informal_statement": "Let $\\Omega$ be a bounded open subset of $\\mathbb{C}$, and $\\varphi: \\Omega \\rightarrow \\Omega$ a holomorphic function. Prove that if there exists a point $z_{0} \\in \\Omega$ such that $\\varphi\\left(z_{0}\\right)=z_{0} \\quad \\text { and } \\quad \\varphi^{\\prime}\\left(z_{0}\\right)=1$ then $\\varphi$ is linear."}
+{"id": "proofnet_test_136", "informal_statement": "Let $G$ be a group in which $(a b)^{3}=a^{3} b^{3}$ and $(a b)^{5}=a^{5} b^{5}$ for all $a, b \\in G$. Show that $G$ is abelian."}
+{"id": "proofnet_test_137", "informal_statement": "Assume that $f \\colon \\mathbb{R} \\rightarrow \\mathbb{R}$ satisfies $|f(t)-f(x)| \\leq|t-x|^{2}$ for all $t, x$. Prove that $f$ is constant."}
+{"id": "proofnet_test_138", "informal_statement": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that at most countably many points of $E$ are not in $P$."}
+{"id": "proofnet_test_139", "informal_statement": "Let $p$ be an odd prime and let $1 + \\frac{1}{2} + ... + \\frac{1}{p - 1} = \\frac{a}{b}$, where $a, b$ are integers. Show that $p \\mid a$."}
+{"id": "proofnet_test_140", "informal_statement": "Prove that characteristic subgroups are normal."}
+{"id": "proofnet_test_141", "informal_statement": "Prove that $\\mathbb{Q}$ has no proper subgroups of finite index."}
+{"id": "proofnet_test_142", "informal_statement": "Prove that a group of order 312 has a normal Sylow $p$-subgroup for some prime $p$ dividing its order."}
+{"id": "proofnet_test_143", "informal_statement": "Let $G$ be a finite group of composite order $n$ with the property that $G$ has a subgroup of order $k$ for each positive integer $k$ dividing $n$. Prove that $G$ is not simple."}
+{"id": "proofnet_test_144", "informal_statement": "Prove that there are unique positive integers $a, n$ such that $a^{n+1}-(a+1)^n=2001$."}
+{"id": "proofnet_test_145", "informal_statement": "Show that if $\\prod X_\\alpha$ is normal, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty."}
+{"id": "proofnet_test_146", "informal_statement": "Let $G$ be a group of order 105. Prove that if a Sylow 3-subgroup of $G$ is normal then $G$ is abelian."}
+{"id": "proofnet_test_147", "informal_statement": "Let $X$ be a topological space and let $Y$ be a metric space. Let $f_{n}: X \\rightarrow Y$ be a sequence of continuous functions. Let $x_{n}$ be a sequence of points of $X$ converging to $x$. Show that if the sequence $\\left(f_{n}\\right)$ converges uniformly to $f$, then $\\left(f_{n}\\left(x_{n}\\right)\\right)$ converges to $f(x)$."}
+{"id": "proofnet_test_148", "informal_statement": "Prove that the multiplicative groups $\\mathbb{R}-\\{0\\}$ and $\\mathbb{C}-\\{0\\}$ are not isomorphic."}
+{"id": "proofnet_test_149", "informal_statement": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and is not bounded on $E$."}
+{"id": "proofnet_test_150", "informal_statement": "Prove that two elements $a, b$ of a group generate the same subgroup as $b a b^2, b a b^3$."}
+{"id": "proofnet_test_151", "informal_statement": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Re}(f)$ is constant, then $f$ is constant."}
+{"id": "proofnet_test_152", "informal_statement": "Prove that the intersection of an arbitrary nonempty collection of normal subgroups of a group is a normal subgroup (do not assume the collection is countable)."}
+{"id": "proofnet_test_153", "informal_statement": "Let $A$ and $B$ be groups. Prove that $A \\times B \\cong B \\times A$."}
+{"id": "proofnet_test_154", "informal_statement": "Suppose $f^{\\prime}(x), g^{\\prime}(x)$ exist, $g^{\\prime}(x) \\neq 0$, and $f(x)=g(x)=0$. Prove that $\\lim _{t \\rightarrow x} \\frac{f(t)}{g(t)}=\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}.$"}
+{"id": "proofnet_test_155", "informal_statement": "If $f$ is a continuous mapping of a metric space $X$ into a metric space $Y$, prove that $f(\\overline{E}) \\subset \\overline{f(E)}$ for every set $E \\subset X$. ($\\overline{E}$ denotes the closure of $E$)."}
+{"id": "proofnet_test_156", "informal_statement": "Let $A$ be a normal subgroup of a group $G$, and suppose that $b \\in G$ is an element of prime order $p$, and that $b \\not\\in A$. Show that $A \\cap (b) = (e)$."}
+{"id": "proofnet_test_157", "informal_statement": "Prove that for all $n>1$ that $\\mathbb{Z}/n\\mathbb{Z}$ is not a group under multiplication of residue classes."}
+{"id": "proofnet_test_158", "informal_statement": "Let $G$ be a group in which $(a b)^{n}=a^{n} b^{n}$ for some fixed integer $n>1$ for all $a, b \\in G$. For all $a, b \\in G$, prove that $\\left(a b a^{-1} b^{-1}\\right)^{n(n-1)}=e$."}
+{"id": "proofnet_test_159", "informal_statement": "If $G$ is a finite group, prove that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$."}
+{"id": "proofnet_test_160", "informal_statement": "Prove that for each positive integer $n$, the number $10^{10^{10^n}}+10^{10^n}+10^n-1$ is not prime."}
+{"id": "proofnet_test_161", "informal_statement": "If $H$ is the unique subgroup of a given order in a group $G$ prove $H$ is characteristic in $G$."}
+{"id": "proofnet_test_162", "informal_statement": "Prove that $x^4+4x^3+6x^2+2x+1$ is irreducible in $\\mathbb{Z}[x]$."}
+{"id": "proofnet_test_163", "informal_statement": "If $\\sigma, \\tau$ are two permutations that disturb no common element and $\\sigma \\tau = e$, prove that $\\sigma = \\tau = e$."}
+{"id": "proofnet_test_164", "informal_statement": "Let $P_n(x)=1+2 x+3 x^2+\\cdots+n x^{n-1} .$ Prove that the polynomials $P_j(x)$ and $P_k(x)$ are relatively prime for all positive integers $j$ and $k$ with $j \\neq k$."}
+{"id": "proofnet_test_165", "informal_statement": "Let $\\|\\cdot\\|$ be any norm on $\\mathbb{R}^{m}$ and let $B=\\left\\{x \\in \\mathbb{R}^{m}:\\|x\\| \\leq 1\\right\\}$. Prove that $B$ is compact."}
+{"id": "proofnet_test_166", "informal_statement": "Prove that the power series $\\sum zn/n$ converges at every point of the unit circle except $z = 1$."}
+{"id": "proofnet_test_167", "informal_statement": "Let $\\mathbf{x}_1, \\mathbf{x}_2, \\ldots$ be a sequence of the points of the product space $\\prod X_\\alpha$.  Show that this sequence converges to the point $\\mathbf{x}$ if and only if the sequence $\\pi_\\alpha(\\mathbf{x}_i)$ converges to $\\pi_\\alpha(\\mathbf{x})$ for each $\\alpha$."}
+{"id": "proofnet_test_168", "informal_statement": "Prove that $G$ cannot have a subgroup $H$ with $|H|=n-1$, where $n=|G|>2$."}
+{"id": "proofnet_test_169", "informal_statement": "Prove that $x^3 - 3x - 1$ is irreducible over $\\mathbb{Q}$."}
+{"id": "proofnet_test_170", "informal_statement": "Let $p: X \\rightarrow Y$ be a closed continuous surjective map such that $p^{-1}(\\{y\\})$ is compact, for each $y \\in Y$. (Such a map is called a perfect map.) Show that if $Y$ is compact, then $X$ is compact."}
+{"id": "proofnet_test_171", "informal_statement": "Consider a prime $p$ of the form $4 t+3$. Show that $a$ is a primitive root modulo $p$ iff $-a$ has order $(p-1) / 2$."}
+{"id": "proofnet_test_172", "informal_statement": "Give an example of a nonempty subset $U$ of $\\mathbf{R}^2$ such that $U$ is closed under scalar multiplication, but $U$ is not a subspace of $\\mathbf{R}^2$."}
+{"id": "proofnet_test_173", "informal_statement": "If $R$ is a commutative ring and $a \\in R$, let $L(a) = \\{x \\in R \\mid xa = 0\\}$. Prove that $L(a)$ is an ideal of $R$."}
+{"id": "proofnet_test_174", "informal_statement": "Let $H$ be a subgroup of the additive group of rational numbers with the property that $1 / x \\in H$ for every nonzero element $x$ of $H$. Prove that $H=0$ or $\\mathbb{Q}$."}
+{"id": "proofnet_test_175", "informal_statement": "Show that a connected metric space having more than one point is uncountable."}
+{"id": "proofnet_test_176", "informal_statement": "If $p=2^{n}+1$ is a Fermat prime, show that 3 is a primitive root modulo $p$."}
+{"id": "proofnet_test_177", "informal_statement": "Prove that if $p > q$ are two primes such that $q \\mid p - 1$, then any two nonabelian groups of order $pq$ are isomorphic."}
+{"id": "proofnet_test_178", "informal_statement": "If $P \\triangleleft G$, $P$ a $p$-Sylow subgroup of $G$, prove that $\\varphi(P) = P$ for every automorphism $\\varphi$ of $G$."}
+{"id": "proofnet_test_179", "informal_statement": "Show that $\\sin (\\pi / 12)$ is an algebraic number."}
+{"id": "proofnet_test_180", "informal_statement": "Show that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not need to be a topology on the set $X$."}
+{"id": "proofnet_test_181", "informal_statement": "If $x, y$ are complex, prove that $||x|-|y|| \\leq |x-y|$."}
+{"id": "proofnet_test_182", "informal_statement": "If $a^2 = 0$ in $R$, show that $ax + xa$ commutes with $a$."}
+{"id": "proofnet_test_183", "informal_statement": "If $s_{1}=\\sqrt{2}$, and $s_{n+1}=\\sqrt{2+\\sqrt{s_{n}}} \\quad(n=1,2,3, \\ldots),$ prove that $\\left\\{s_{n}\\right\\}$ converges, and that $s_{n}<2$ for $n=1,2,3, \\ldots$."}
+{"id": "proofnet_test_184", "informal_statement": "Show that if $G=\\langle x\\rangle$ is a cyclic group of order $n \\geq 1$ then a subgroup $H$ is maximal if and only $H=\\left\\langle x^{p}\\right\\rangle$ for some prime $p$ dividing $n$."}
+{"id": "proofnet_test_185", "informal_statement": "Suppose $V$ is a real vector space and $T \\in \\mathcal{L}(V)$ has no eigenvalues. Prove that every subspace of $V$ invariant under $T$ has even dimension."}
+{"id": "proofnet_test_186", "informal_statement": "Prove that the convergence of $\\Sigma a_{n}$ implies the convergence of $\\sum \\frac{\\sqrt{a_{n}}}{n}$ if $a_n\\geq 0$."}
+{"id": "proofnet_test_187", "informal_statement": "Show that there are infinitely many primes congruent to $-1$ modulo 6 ."}

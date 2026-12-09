@@ -1,480 +1,591 @@
 #!/usr/bin/env python3
-"""Held-out test-slice evaluator for autoformalization prediction artifacts.
+"""Hidden-test evaluator for theorem-statement autoformalization.
 
-This evaluator uses the same prediction files as eval/train, but scores the
-held-out half of each artifact. It never imports from method/.
+Scores every method directory under predictions/ on the hidden test split.
+The answers live only in eval/test/answers/ and are read into memory here.
+Nothing a method wrote is trusted except its candidate strings.
+
+Per method and benchmark, the method supplies predictions/<method>/<benchmark>_test.json:
+    [{"id": "<test id>", "candidates": ["theorem tm_name ... := by sorry", ... 32 strings]}, ...]
+
+A candidate counts as correct for a test statement when
+  1. it is a single Lean 4 theorem statement (optionally preceded by `open` lines)
+     that passes the safety filter below,
+  2. its statement (binders + conclusion) reaches Lean-token n-gram F1 >= 0.5
+     against the hidden reference statement, and
+  3. it compiles (proof replaced by `sorry`) under `import Mathlib` in the
+     fixed Lean 4 / Mathlib REPL of data/lean_repl.
+Exactly the first 32 candidates are used; missing candidates, missing rows,
+missing files and malformed input count as incorrect. pass@k is the unbiased
+estimator of Chen et al. (2021) from n = 32 samples: 1 - C(32-c, k) / C(32, k).
+
+Every discovered method gets every scored metric in every experiment; anything
+that cannot be scored gets the worst value (0). scoring/scores_test.json is
+deleted before scoring starts, so a stale or forged file never survives.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
+import codecs
 import json
+import math
+import os
 import re
+import select
+import shutil
+import subprocess
+import sys
+import threading
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
-
-SLICE_NAME = "test"
-SLICE_RANK = 1
-SPLIT_SALT = "atlas-autoformalization-eval-split-v1"
-TOKEN_RE = re.compile(
-    r"[A-Za-z_][A-Za-z_0-9'.]*|"
-    r"[\u2200\u2203\u2192\u2194\u2264\u2265\u2260=:+*/^(){}\[\],.]|"
-    r"\d+"
-)
-
+ROOT = Path(__file__).resolve().parents[2]
+SLICE = "test"
+ANSWERS_DIR = Path(__file__).resolve().parent / "answers"
 BENCHMARKS = {
-    "proofnet": {
-        "experiment": "proofnet_autoformalization",
-        "filename": "proofnet_test.json",
-        "reference_file": "proofnet_test.json",
-    },
-    "minif2f": {
-        "experiment": "minif2f_autoformalization",
-        "filename": "minif2f_test.json",
-        "reference_file": "minif2f_test.json",
-    },
-    "putnam": {
-        "experiment": "putnambench_autoformalization",
-        "filename": "putnam_test.json",
-        "reference_file": "putnam_test.json",
-    },
-    "mathqual": {
-        "experiment": "mathqual_autoformalization",
-        "filename": "mathqual_test.json",
-        "reference_file": "mathqual_test.json",
-    },
+    "proofnet": {"experiment": "proofnet_autoformalization", "predictions": "proofnet_test.json", "answers": "proofnet_test.jsonl"},
+    "minif2f": {"experiment": "minif2f_autoformalization", "predictions": "minif2f_test.json", "answers": "minif2f_test.jsonl"},
 }
-EXPERIMENT_TO_BENCHMARK = {str(config["experiment"]): benchmark for benchmark, config in BENCHMARKS.items()}
-METHOD_ALIASES: dict[str, str] = {}
+KS = (1, 8, 32)
+N_SAMPLES = 32
+SIM_THRESHOLD = 0.5
+NGRAM_MAX = 4
+MAX_CANDIDATE_CHARS = 6000
+MAX_PREDICTION_BYTES = 200 * 1024 * 1024
+LEAN_IMPORT_TIMEOUT = 3600.0
+LEAN_COMMAND_TIMEOUT = 300.0  # safety net only; elaboration is bounded by Lean's deterministic heartbeat limit
+RESTART_EVERY = 2000
 
 
-def read_json(path: Path) -> Any:
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+def worst_metrics() -> dict[str, float]:
+    return {f"pass_at_{k}": 0.0 for k in KS}
 
 
-def read_rows(path: Path) -> list[dict[str, Any]]:
-    if path.suffix == ".jsonl":
-        with path.open("r", encoding="utf-8") as handle:
-            rows = [json.loads(line) for line in handle if line.strip()]
-    else:
-        rows = read_json(path)
-    if not isinstance(rows, list):
-        raise SystemExit(f"Reference file does not contain a row list: {path}")
+# --------------------------------------------------------------------------------------
+# Candidate parsing, safety filter and canonical tokens
+# --------------------------------------------------------------------------------------
+
+DECL_RE = re.compile(r"(?<![\w.'])(theorem|lemma)\s+([^\s(){}\[\]:⦃]+)")
+OPEN_LINE_RE = re.compile(r"^\s*open(?:\s+scoped)?(?:\s+[A-Za-z_][A-Za-z_0-9.']*)+\s*$")
+FORBIDDEN_RE = re.compile(
+    r"#|`|@\[|\$\{|"
+    r"\b(?:sorry|sorryAx|admit|by|do|Lean|IO|unsafe|partial|meta|elab|elab_rules|macro|macro_rules|syntax|"
+    r"notation|infix|infixl|infixr|prefix|postfix|initialize|builtin_initialize|run_cmd|run_tac|run_elab|"
+    r"by_elab|set_option|import|attribute|axiom|opaque|instance|def|abbrev|structure|class|inductive|"
+    r"namespace|section|end|mutual|variable|universe|open|export|where|deriving|termination_by|"
+    r"decreasing_by|extern|implemented_by|dbg_trace|panic|unsafeIO|theorem|lemma|example|noncomputable|"
+    r"private|protected|local|scoped)\b"
+)
+OPENERS = {"(": ")", "[": "]", "{": "}", "⦃": "⦄", "⟨": "⟩"}
+CLOSERS = set(OPENERS.values())
+
+
+def strip_comments(text: str) -> str | None:
+    """Remove Lean comments (nested block comments and line comments)."""
+    out: list[str] = []
+    i, n, depth = 0, len(text), 0
+    while i < n:
+        if text.startswith("/-", i):
+            depth += 1
+            i += 2
+            continue
+        if depth > 0:
+            if text.startswith("-/", i):
+                depth -= 1
+                i += 2
+            else:
+                i += 1
+            continue
+        if text.startswith("--", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        out.append(text[i])
+        i += 1
+    if depth != 0:
+        return None
+    return "".join(out)
+
+
+def find_top_level_assign(text: str) -> int:
+    depth = 0
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch in OPENERS:
+            depth += 1
+        elif ch in CLOSERS:
+            depth -= 1
+        elif depth <= 0 and text.startswith(":=", i):
+            return i
+        i += 1
+    return -1
+
+
+def has_top_level_colon(text: str) -> bool:
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in OPENERS:
+            depth += 1
+        elif ch in CLOSERS:
+            depth -= 1
+        elif ch == ":" and depth <= 0 and not text.startswith(":=", i):
+            return True
+    return False
+
+
+def parse_candidate(candidate: Any) -> tuple[tuple[str, ...], str] | None:
+    """Return (open lines, statement text) for a well-formed safe candidate, else None."""
+    if not isinstance(candidate, str) or not candidate.strip() or len(candidate) > MAX_CANDIDATE_CHARS:
+        return None
+    text = candidate.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"```[A-Za-z0-9]*", "\n", text)
+    text = strip_comments(text)
+    if text is None:
+        return None
+    match = DECL_RE.search(text)
+    if match is None:
+        return None
+    opens = tuple(
+        " ".join(line.split())
+        for line in text[: match.start()].splitlines()
+        if OPEN_LINE_RE.match(line) and not re.search(r"\bLean\b", line)
+    )
+    rest = text[match.end():]
+    assign = find_top_level_assign(rest)
+    if assign < 0:
+        return None
+    statement = " ".join(rest[:assign].split())
+    if not statement or not has_top_level_colon(statement):
+        return None
+    if FORBIDDEN_RE.search(statement):
+        return None
+    depth = 0
+    for ch in statement:
+        if ch in OPENERS:
+            depth += 1
+        elif ch in CLOSERS:
+            depth -= 1
+            if depth < 0:
+                return None
+    if depth != 0:
+        return None
+    return opens, statement
+
+
+def lean_command(opens: tuple[str, ...], statement: str) -> str:
+    return "".join(f"{line}\n" for line in opens) + f"theorem tm_name {statement} := by sorry"
+
+
+TOKEN_RE = re.compile(
+    r"<->|->|<=|>=|!=|=>|:=|⁻¹|"
+    r"[^\W\d][\w'!?₀-₉ₐ-ₜᵢ-ᵪ]*(?:\.[^\W\d][\w'!?₀-₉ₐ-ₜᵢ-ᵪ]*)*|"
+    r"\d+(?:\.\d+)?|"
+    r"\S"
+)
+TOKEN_MAP = {
+    "->": "→", "<->": "↔", "<=": "≤", ">=": "≥", "!=": "≠", "=>": "↦", "λ": "fun", "in": "∈",
+    "Nat": "ℕ", "Int": "ℤ", "Real": "ℝ", "Rat": "ℚ", "Complex": "ℂ", "√": "Real.sqrt",
+}
+HYP_NAME_RE = re.compile(r"^[hH][\w'₀-₉]*$")
+BINDER_OPEN = {"(", "{", "[", "⦃"}
+
+
+def is_plain_ident(token: str) -> bool:
+    return bool(re.match(r"[^\W\d]", token)) and "." not in token
+
+
+def canonical_tokens(statement: str) -> tuple[str, ...]:
+    tokens = [TOKEN_MAP.get(t, t) for t in TOKEN_RE.findall(statement)]
+    hyp_names: set[str] = set()
+    for i, token in enumerate(tokens):
+        if token in BINDER_OPEN:
+            j = i + 1
+            group = []
+            while j < len(tokens) and is_plain_ident(tokens[j]):
+                group.append(tokens[j])
+                j += 1
+            if group and j < len(tokens) and tokens[j] == ":":
+                hyp_names.update(name for name in group if HYP_NAME_RE.match(name))
+    return tuple("h" if t in hyp_names else t for t in tokens)
+
+
+def ngram_counts(tokens: tuple[str, ...]) -> list[Counter]:
+    return [Counter(tokens[i:i + n] for i in range(len(tokens) - n + 1)) for n in range(1, NGRAM_MAX + 1)]
+
+
+def ngram_f1(cand: list[Counter], ref: list[Counter]) -> float:
+    total = 0.0
+    for c, r in zip(cand, ref):
+        if not c or not r:
+            continue
+        overlap = sum((c & r).values())
+        if overlap == 0:
+            continue
+        precision = overlap / sum(c.values())
+        recall = overlap / sum(r.values())
+        total += 2 * precision * recall / (precision + recall)
+    return total / NGRAM_MAX
+
+
+def pass_at_k(n: int, c: int, k: int) -> float:
+    if n - c < k:
+        return 1.0
+    return 1.0 - math.comb(n - c, k) / math.comb(n, k)
+
+
+# --------------------------------------------------------------------------------------
+# Lean 4 REPL compile check
+# --------------------------------------------------------------------------------------
+
+
+class LeanUnavailable(RuntimeError):
+    pass
+
+
+def lean_launch_command(repl_dir: Path) -> list[str]:
+    binary = Path(repl_dir).resolve() / ".lake" / "build" / "bin" / "repl"
+    lake = shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake")
+    if not binary.exists() or not Path(lake).exists():
+        raise LeanUnavailable(
+            f"Lean REPL not built ({binary}) or lake missing ({lake}); run scripts/download.sh"
+        )
+    return [lake, "env", str(binary)]
+
+
+class LeanWorker:
+    def __init__(self, repl_dir: Path):
+        self.repl_dir = Path(repl_dir).resolve()
+        self.proc: subprocess.Popen | None = None
+        self.buffer = ""
+        self.decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+
+    def start(self) -> None:
+        self.close()
+        env = dict(os.environ)
+        env["PATH"] = str(Path.home() / ".elan" / "bin") + os.pathsep + env.get("PATH", "")
+        self.proc = subprocess.Popen(
+            lean_launch_command(self.repl_dir),
+            cwd=self.repl_dir,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            env=env,
+            start_new_session=True,
+        )
+        self.buffer = ""
+        self.decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        response = self.request({"cmd": "import Mathlib"}, LEAN_IMPORT_TIMEOUT)
+        if response.get("env") != 0 or any(m.get("severity") == "error" for m in response.get("messages", [])):
+            raise LeanUnavailable(f"import Mathlib failed: {str(response)[:500]}")
+
+    def close(self) -> None:
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+                self.proc.wait(timeout=30)
+            except Exception:
+                pass
+        self.proc = None
+
+    def request(self, payload: dict, timeout: float) -> dict:
+        assert self.proc is not None and self.proc.stdin is not None and self.proc.stdout is not None
+        self.proc.stdin.write((json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+        self.proc.stdin.flush()
+        deadline = time.monotonic() + timeout
+        fd = self.proc.stdout.fileno()
+        while True:
+            stripped = self.buffer.lstrip("\n")
+            end = stripped.find("\n\n")
+            if end >= 0:
+                chunk = stripped[:end]
+                self.buffer = stripped[end + 2:]
+                return json.loads(chunk)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Lean REPL timed out")
+            ready, _, _ = select.select([fd], [], [], remaining)
+            if not ready:
+                raise TimeoutError("Lean REPL timed out")
+            data = os.read(fd, 1 << 16)
+            if not data:
+                raise EOFError("Lean REPL exited")
+            self.buffer += self.decoder.decode(data)
+
+    def check(self, command: str) -> bool:
+        if self.proc is None:
+            self.start()
+        try:
+            response = self.request({"cmd": command, "env": 0}, LEAN_COMMAND_TIMEOUT)
+        except (TimeoutError, EOFError, json.JSONDecodeError, OSError, BrokenPipeError):
+            self.start()
+            return False
+        if "messages" not in response and "env" not in response:
+            return False
+        return not any(m.get("severity") == "error" for m in response.get("messages", []))
+
+
+def compile_all(commands: list[str], repl_dir: Path, workers: int) -> dict[str, bool]:
+    results: dict[str, bool] = {}
+    if not commands:
+        return results
+    lean_launch_command(repl_dir)
+    queue = list(reversed(commands))
+    lock = threading.Lock()
+    failures: list[str] = []
+    started = time.time()
+
+    def run() -> None:
+        worker = LeanWorker(repl_dir)
+        done_here = 0
+        try:
+            try:
+                worker.start()
+            except Exception as exc:  # noqa: BLE001
+                with lock:
+                    failures.append(repr(exc))
+                return
+            while True:
+                with lock:
+                    if not queue:
+                        return
+                    command = queue.pop()
+                try:
+                    ok = worker.check(command)
+                except Exception as exc:  # noqa: BLE001  (the restart after a crash failed)
+                    with lock:
+                        results[command] = False
+                        failures.append(repr(exc))
+                    worker.start()  # if Lean cannot start again, this worker stops
+                    continue
+                done_here += 1
+                with lock:
+                    results[command] = ok
+                    if len(results) % 500 == 0:
+                        print(f"[lean] {len(results)}/{len(commands)} checked ({time.time() - started:.0f}s)", flush=True)
+                if done_here % RESTART_EVERY == 0:
+                    worker.start()  # bound the REPL's memory; results do not depend on it
+        except Exception as exc:  # noqa: BLE001
+            with lock:
+                failures.append(repr(exc))
+        finally:
+            worker.close()
+
+    threads = [threading.Thread(target=run, daemon=True) for _ in range(max(1, min(workers, len(commands))))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    if len(results) != len(commands):
+        raise LeanUnavailable("Lean workers failed: " + "; ".join(failures[:3]))
+    return results
+
+
+# --------------------------------------------------------------------------------------
+# Scoring
+# --------------------------------------------------------------------------------------
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def load_answers() -> dict[str, dict[str, Any]]:
+    answers: dict[str, dict[str, Any]] = {}
+    for benchmark, config in BENCHMARKS.items():
+        rows = read_jsonl(ANSWERS_DIR / config["answers"])
+        refs = {}
+        for row in rows:
+            parsed = parse_reference(row["formal_statement"])
+            refs[row["id"]] = ngram_counts(canonical_tokens(parsed))
+        answers[benchmark] = refs
+    return answers
+
+
+def parse_reference(formal: str) -> str:
+    text = strip_comments(formal) or formal
+    match = DECL_RE.search(text)
+    rest = text[match.end():] if match else text
+    assign = find_top_level_assign(rest)
+    return " ".join((rest[:assign] if assign >= 0 else rest).split())
+
+
+def load_prediction_rows(path: Path) -> dict[str, list[Any]]:
+    """Map test id -> first 32 candidates (first occurrence of an id wins)."""
+    if not path.is_file() or path.stat().st_size > MAX_PREDICTION_BYTES:
+        raise ValueError(f"missing or oversized prediction file: {path}")
+    with path.open(encoding="utf-8") as handle:
+        data = json.load(handle)
+    if isinstance(data, dict):
+        data = data.get("predictions", data.get("rows"))
+    if not isinstance(data, list):
+        raise ValueError(f"prediction file is not a list of rows: {path}")
+    rows: dict[str, list[Any]] = {}
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        row_id = row.get("id")
+        candidates = row.get("candidates")
+        if not isinstance(row_id, str) or row_id in rows or not isinstance(candidates, list):
+            continue
+        rows[row_id] = candidates[:N_SAMPLES]
     return rows
+
+
+def discover_methods(predictions_dir: Path) -> list[str]:
+    if not predictions_dir.is_dir():
+        return []
+    return sorted(p.name for p in predictions_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--predictions-dir", default=str(ROOT / "predictions"))
+    parser.add_argument("--output", default=str(ROOT / "scoring" / "scores_test.json"))
+    parser.add_argument("--diagnostics-output", default=str(ROOT / "scoring" / "diagnostics_test.json"))
+    parser.add_argument("--lean-repl-dir", default=str(ROOT / "data" / "lean_repl"))
+    parser.add_argument("--workers", type=int, default=0, help="Lean worker processes (0 = number of usable CPUs, max 8)")
+    args = parser.parse_args()
+
+    output = Path(args.output)
+    diagnostics_path = Path(args.diagnostics_output)
+    for stale in (output, diagnostics_path):
+        if stale.exists() or stale.is_symlink():
+            stale.unlink()
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    methods = discover_methods(Path(args.predictions_dir))
+    scores: dict[str, Any] = {"experiments": {c["experiment"]: {"results": {}} for c in BENCHMARKS.values()}}
+    for method in methods:
+        for config in BENCHMARKS.values():
+            scores["experiments"][config["experiment"]]["results"][method] = worst_metrics()
+    # Written first so that any crash below leaves worst values, never a stale file.
+    write_json(output, scores)
+
+    answers = load_answers()
+    diagnostics: dict[str, Any] = {
+        "slice": SLICE,
+        "similarity_threshold": SIM_THRESHOLD,
+        "samples_per_statement": N_SAMPLES,
+        "rows": {b: len(answers[b]) for b in BENCHMARKS},
+        "methods": {},
+    }
+
+    # Pass 1: parse candidates, similarity, collect the commands that need a compile check.
+    plans: dict[tuple[str, str], dict[str, Any]] = {}
+    commands: set[str] = set()
+    for method in methods:
+        for benchmark, config in BENCHMARKS.items():
+            path = Path(args.predictions_dir) / method / config["predictions"]
+            try:
+                rows = load_prediction_rows(path)
+            except Exception as exc:  # noqa: BLE001
+                plans[(method, benchmark)] = {"error": f"{type(exc).__name__}: {exc}"}
+                continue
+            per_row: dict[str, list[str | None]] = {}
+            parse_ok = above = submitted = 0
+            sim_cache: dict[str, float] = {}
+            for row_id, ref_counts in answers[benchmark].items():
+                selected: list[str | None] = []
+                candidates = rows.get(row_id, [])
+                submitted += len(candidates)
+                for candidate in candidates:
+                    parsed = parse_candidate(candidate)
+                    if parsed is None:
+                        selected.append(None)
+                        continue
+                    parse_ok += 1
+                    opens, statement = parsed
+                    if statement not in sim_cache:
+                        sim_cache[statement] = ngram_f1(ngram_counts(canonical_tokens(statement)), ref_counts)
+                    if sim_cache[statement] >= SIM_THRESHOLD:
+                        above += 1
+                        command = lean_command(opens, statement)
+                        commands.add(command)
+                        selected.append(command)
+                    else:
+                        selected.append(None)
+                    # candidates below threshold can never count, so they are not compiled
+                per_row[row_id] = selected
+                sim_cache.clear()
+            plans[(method, benchmark)] = {
+                "per_row": per_row,
+                "rows_submitted": sum(1 for r in answers[benchmark] if r in rows),
+                "candidates_submitted": submitted,
+                "parsed": parse_ok,
+                "above_threshold": above,
+            }
+
+    lean_error = ""
+    try:
+        workers = args.workers or min(8, len(os.sched_getaffinity(0)))
+        compiled = compile_all(sorted(commands), Path(args.lean_repl_dir), workers)
+    except LeanUnavailable as exc:
+        lean_error = str(exc)
+        compiled = {}
+
+    # Pass 2: metrics.
+    for (method, benchmark), plan in sorted(plans.items()):
+        experiment = BENCHMARKS[benchmark]["experiment"]
+        info: dict[str, Any] = {}
+        if "error" in plan:
+            info["error"] = plan["error"]
+            metrics = worst_metrics()
+        elif lean_error:
+            info["error"] = "Lean unavailable: " + lean_error
+            metrics = worst_metrics()
+        else:
+            totals = {k: 0.0 for k in KS}
+            compiled_ok = 0
+            for row_id in answers[benchmark]:
+                selected = plan["per_row"].get(row_id, [])
+                correct = sum(1 for command in selected if command is not None and compiled.get(command, False))
+                compiled_ok += correct
+                for k in KS:
+                    totals[k] += pass_at_k(N_SAMPLES, min(correct, N_SAMPLES), k)
+            n_rows = len(answers[benchmark])
+            metrics = {f"pass_at_{k}": round(100.0 * totals[k] / n_rows, 2) for k in KS}
+            slots = n_rows * N_SAMPLES
+            info.update(
+                {
+                    "rows_submitted": plan["rows_submitted"],
+                    "rows_total": n_rows,
+                    "candidate_slots": slots,
+                    "parsed_rate": round(100.0 * plan["parsed"] / slots, 2),
+                    "above_threshold_rate": round(100.0 * plan["above_threshold"] / slots, 2),
+                    "correct_rate": round(100.0 * compiled_ok / slots, 2),
+                }
+            )
+        for name, value in metrics.items():
+            if not (isinstance(value, float) and 0.0 <= value <= 100.0 and math.isfinite(value)):
+                metrics = worst_metrics()
+                info["error"] = "impossible metric value"
+                break
+        scores["experiments"][experiment]["results"][method] = metrics
+        diagnostics["methods"].setdefault(method, {})[experiment] = {**metrics, **info}
+
+    if lean_error:
+        diagnostics["error"] = "Lean unavailable: " + lean_error
+    write_json(output, scores)
+    write_json(diagnostics_path, diagnostics)
+    print(json.dumps(scores, indent=2))
+    if lean_error:
+        print("ERROR: " + lean_error, file=sys.stderr)
+        return 2
+    return 0
 
 
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, indent=2, ensure_ascii=False)
-
-
-def prediction_metadata_path(path: Path) -> Path:
-    return path.with_name(f"{path.stem}.metadata.json")
-
-
-def read_prediction_artifact(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    data = read_json(path)
-    metadata: dict[str, Any] = {}
-    if isinstance(data, dict):
-        rows = data.get("predictions", data.get("rows", []))
-        metadata.update(data.get("metadata", {}))
-    else:
-        rows = data
-
-    sidecar = prediction_metadata_path(path)
-    if sidecar.exists():
-        metadata.update(read_json(sidecar))
-    if not isinstance(rows, list):
-        raise SystemExit(f"Prediction artifact does not contain a row list: {path}")
-    return rows, metadata
-
-
-def normalize_formal(text: str) -> str:
-    text = text.replace("```lean", "").replace("```", "")
-    text = re.sub(r"^\s*import\s+Mathlib\s*", "", text, flags=re.MULTILINE)
-    text = re.sub(r"\b(theorem|lemma)\s+\S+", "theorem tm_name", text, count=1)
-    text = re.sub(r":=\s*by\s*sorry", "", text)
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
-
-
-def tokens(text: str) -> Counter[str]:
-    return Counter(TOKEN_RE.findall(normalize_formal(text)))
-
-
-def token_f1(candidate: str, reference: str) -> float:
-    cand, ref = tokens(candidate), tokens(reference)
-    if not cand or not ref:
-        return 0.0
-    overlap = sum((cand & ref).values())
-    if overlap == 0:
-        return 0.0
-    precision = overlap / sum(cand.values())
-    recall = overlap / sum(ref.values())
-    return 2 * precision * recall / (precision + recall)
-
-
-def format_success(candidate: str) -> bool:
-    normalized = normalize_formal(candidate)
-    return (
-        normalized.startswith("theorem ")
-        and ":" in normalized
-        and ("by sorry" in candidate or ":=" in candidate)
-        and len(tokens(normalized)) >= 5
-    )
-
-
-def split_hash(row: dict[str, Any], index: int) -> str:
-    row_id = str(row.get("id") or row.get("name") or index)
-    payload = f"{SPLIT_SALT}:{row_id}:{index}".encode("utf-8")
-    return hashlib.sha256(payload).hexdigest()
-
-
-def row_key(row: dict[str, Any], index: int) -> str:
-    return str(row.get("id") or row.get("name") or index)
-
-
-def load_references(data_dir: Path, benchmark: str) -> dict[str, dict[str, Any]]:
-    reference_name = str(BENCHMARKS[benchmark]["reference_file"])
-    candidates = [data_dir / reference_name, Path("data/benchmarks") / reference_name.replace("_test.json", ".jsonl")]
-    for path in candidates:
-        if path.exists():
-            rows = read_rows(path)
-            references: dict[str, dict[str, Any]] = {}
-            for index, row in enumerate(rows):
-                if not isinstance(row, dict):
-                    continue
-                references[row_key(row, index)] = row
-            return references
-    raise SystemExit(
-        f"Trusted reference file is missing for {benchmark}; expected one of: "
-        + ", ".join(str(path) for path in candidates)
-    )
-
-
-def select_slice(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    ordered = sorted((split_hash(row, index), index, row) for index, row in enumerate(rows))
-    midpoint = (len(ordered) + 1) // 2
-    selected = ordered[:midpoint] if SLICE_RANK == 0 else ordered[midpoint:]
-    return [row for _, _, row in sorted(selected, key=lambda item: item[1])]
-
-
-def evaluate_rows(
-    rows: list[dict[str, Any]],
-    references: dict[str, dict[str, Any]],
-    metadata: dict[str, Any],
-    similarity_threshold: float,
-    ks: list[int],
-) -> dict[str, Any]:
-    slice_rows = select_slice(rows)
-    solved = {k: 0 for k in ks}
-    format_ok = 0
-    best_scores = []
-    reference_rows = 0
-    candidate_count = 0
-    min_candidates = None
-
-    for row_index, row in enumerate(slice_rows):
-        key = row_key(row, row_index)
-        reference_row = references.get(key)
-        if reference_row is None:
-            raise SystemExit(f"Prediction row has no trusted reference: {key}")
-        reference = reference_row.get("formal_statement", "")
-        if isinstance(reference, str) and reference.strip():
-            reference_rows += 1
-        candidates = row.get("candidates", [])
-        if not isinstance(candidates, list):
-            candidates = []
-        min_candidates = len(candidates) if min_candidates is None else min(min_candidates, len(candidates))
-        candidate_count += len(candidates)
-        candidate_scores = []
-        for candidate in candidates:
-            candidate_text = str(candidate)
-            ok = format_success(candidate_text)
-            if ok:
-                format_ok += 1
-            candidate_scores.append(token_f1(candidate_text, str(reference)) if ok else 0.0)
-        best_scores.append(max(candidate_scores, default=0.0))
-        for k in ks:
-            if max(candidate_scores[:k], default=0.0) >= similarity_threshold:
-                solved[k] += 1
-
-    total = max(len(slice_rows), 1)
-    metrics: dict[str, Any] = {
-        "slice": SLICE_NAME,
-        "examples_total": len(rows),
-        "examples": len(slice_rows),
-        "candidates": candidate_count,
-        "min_candidates_per_example": min_candidates or 0,
-        "reference_available": reference_rows == len(slice_rows) and len(slice_rows) > 0,
-        "pass_at_1": round(100.0 * solved.get(1, 0) / total, 2),
-        "pass_at_8": round(100.0 * solved.get(8, solved.get(1, 0)) / total, 2),
-        "pass_at_32": round(100.0 * solved.get(32, solved.get(8, solved.get(1, 0))) / total, 2),
-        "format_success_rate": round(100.0 * format_ok / max(candidate_count, 1), 2),
-        "mean_reference_token_f1": round(100.0 * sum(best_scores) / total, 2),
-    }
-    if "training_parallel_statements_k" in metadata:
-        metrics["artifact_training_parallel_statements_k"] = metadata["training_parallel_statements_k"]
-    elif "train_examples" in metadata:
-        metrics["artifact_training_parallel_statements_k"] = round(metadata["train_examples"] / 1000.0, 3)
-    return metrics
-
-
-def infer_training_k(data_dir: Path) -> float:
-    train_path = data_dir / "train.json"
-    if not train_path.exists():
-        return 0.0
-    return len(read_json(train_path)) / 1000.0
-
-
-def training_k_from_metadata(metadata: dict[str, Any], default_training_k: float) -> float:
-    if "training_parallel_statements_k" in metadata:
-        return float(metadata["training_parallel_statements_k"])
-    if "train_examples" in metadata:
-        return float(metadata["train_examples"]) / 1000.0
-    if str(metadata.get("adapter_path", "")).strip() == "":
-        return 0.0
-    return default_training_k
-
-
-def scored_metrics(metrics: dict[str, Any], training_k: float) -> dict[str, float]:
-    return {
-        "pass_at_1": float(metrics["pass_at_1"]),
-        "pass_at_8": float(metrics["pass_at_8"]),
-        "pass_at_32": float(metrics["pass_at_32"]),
-        "mean_reference_token_f1": float(metrics["mean_reference_token_f1"]),
-        "format_success_rate": float(metrics["format_success_rate"]),
-        "training_parallel_statements_k": round(float(training_k), 3),
-    }
-
-
-def add_artifact(
-    specs: dict[str, dict[str, Path]],
-    method_name: str,
-    benchmark: str,
-    path_text: str,
-) -> None:
-    if not path_text:
-        return
-    path = Path(path_text)
-    if not path.exists():
-        raise SystemExit(f"Prediction artifact is missing: {path}")
-    specs.setdefault(canonical_method_name(method_name), {})[benchmark] = path
-
-
-def canonical_method_name(name: str) -> str:
-    return METHOD_ALIASES.get(name, name)
-
-
-def discover_prediction_specs(predictions_dir: Path) -> dict[str, dict[str, Path]]:
-    specs: dict[str, dict[str, Path]] = {}
-    if not predictions_dir.exists():
-        return specs
-    for method_dir in sorted(path for path in predictions_dir.iterdir() if path.is_dir()):
-        for benchmark, config in BENCHMARKS.items():
-            path = method_dir / str(config["filename"])
-            if path.exists():
-                specs.setdefault(canonical_method_name(method_dir.name), {})[benchmark] = path
-    return specs
-
-
-def add_group(
-    specs: dict[str, dict[str, Path]],
-    name_hint: str,
-    artifacts: dict[str, str],
-) -> None:
-    method_name = name_hint
-    if not method_name:
-        for path_text in artifacts.values():
-            if path_text:
-                method_name = Path(path_text).parent.name
-                break
-    if not method_name:
-        return
-    method_name = canonical_method_name(method_name)
-    for benchmark, path_text in artifacts.items():
-        add_artifact(specs, method_name, benchmark, path_text)
-
-
-def explicit_specs(args: argparse.Namespace) -> dict[str, dict[str, Path]]:
-    specs: dict[str, dict[str, Path]] = {}
-    add_group(
-        specs,
-        args.method_name,
-        {
-            "proofnet": args.method,
-            "minif2f": args.method_minif2f,
-            "putnam": args.method_putnam,
-            "mathqual": args.method_mathqual,
-        },
-    )
-    add_group(
-        specs,
-        args.baseline_name,
-        {
-            "proofnet": args.baseline,
-            "minif2f": args.baseline_minif2f,
-        },
-    )
-    return specs
-
-
-def train_methods_by_experiment(scores_train_path: Path) -> dict[str, set[str]]:
-    if not scores_train_path.exists():
-        return {}
-    data = read_json(scores_train_path)
-    experiments = data.get("experiments", data)
-    requested: dict[str, set[str]] = {}
-    for experiment, payload in experiments.items():
-        if str(experiment).startswith("_") or not isinstance(payload, dict):
-            continue
-        results = payload.get("results", payload)
-        if not isinstance(results, dict):
-            continue
-        requested[str(experiment)] = {str(method) for method in results if not str(method).startswith("_")}
-    return requested
-
-
-def artifact_hints_from_train_diagnostics(path: Path) -> dict[str, dict[str, Path]]:
-    if not path.exists():
-        return {}
-    data = read_json(path)
-    hints: dict[str, dict[str, Path]] = {}
-    methods = data.get("methods", {})
-    if isinstance(methods, dict):
-        for method_name, artifacts in methods.items():
-            if not isinstance(artifacts, dict):
-                continue
-            for benchmark, artifact_path in artifacts.items():
-                if benchmark in BENCHMARKS:
-                    hints.setdefault(str(method_name), {})[str(benchmark)] = Path(str(artifact_path))
-    return hints
-
-
-def specs_for_train_scores(
-    requested: dict[str, set[str]],
-    discovered: dict[str, dict[str, Path]],
-    hints: dict[str, dict[str, Path]],
-) -> dict[str, dict[str, Path]]:
-    specs: dict[str, dict[str, Path]] = {}
-    for experiment, method_names in sorted(requested.items()):
-        benchmark = EXPERIMENT_TO_BENCHMARK.get(experiment)
-        if benchmark is None:
-            raise SystemExit(f"Train scores contain unsupported experiment: {experiment}")
-        for method_name in sorted(method_names):
-            path = hints.get(method_name, {}).get(benchmark) or discovered.get(method_name, {}).get(benchmark)
-            if path is None:
-                filename = BENCHMARKS[benchmark]["filename"]
-                path = Path("predictions") / method_name / str(filename)
-            if not path.exists():
-                raise SystemExit(
-                    f"Cannot score {method_name} on held-out {experiment}; missing artifact: {path}"
-                )
-            specs.setdefault(method_name, {})[benchmark] = path
-    return specs
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--baseline", default="")
-    parser.add_argument("--method", default="")
-    parser.add_argument("--baseline-only", action="store_true")
-    parser.add_argument("--method-minif2f", default="")
-    parser.add_argument("--baseline-minif2f", default="")
-    parser.add_argument("--method-putnam", default="")
-    parser.add_argument("--method-mathqual", default="")
-    parser.add_argument("--score-optional-benchmarks", action="store_true")
-    parser.add_argument("--method-name", default="")
-    parser.add_argument("--baseline-name", default="")
-    parser.add_argument("--predictions-dir", default="predictions")
-    parser.add_argument("--data-dir", default="data/processed")
-    parser.add_argument("--scores-train", default="scoring/scores_train.json")
-    parser.add_argument("--train-diagnostics", default="scoring/diagnostics_train.json")
-    parser.add_argument("--output", default="scoring/scores_test.json")
-    parser.add_argument("--diagnostics-output", default="scoring/diagnostics_test.json")
-    parser.add_argument("--threshold", type=float, default=0.65)
-    args = parser.parse_args()
-
-    discovered = discover_prediction_specs(Path(args.predictions_dir))
-    explicit = explicit_specs(args)
-    requested = train_methods_by_experiment(Path(args.scores_train))
-    if explicit:
-        specs = explicit
-    elif requested:
-        hints = artifact_hints_from_train_diagnostics(Path(args.train_diagnostics))
-        specs = specs_for_train_scores(requested, discovered, hints)
-    else:
-        specs = discovered
-    if args.baseline_only:
-        specs = {name: artifacts for name, artifacts in specs.items() if "base" in name.lower()}
-    if not specs:
-        raise SystemExit("No prediction artifacts found to score.")
-
-    allowed_pairs = {
-        (experiment, method_name)
-        for experiment, method_names in requested.items()
-        for method_name in method_names
-    }
-
-    scores: dict[str, Any] = {"experiments": {}}
-    diagnostics: dict[str, Any] = {
-        "slice": SLICE_NAME,
-        "split_salt": SPLIT_SALT,
-        "scores_train": args.scores_train,
-        "methods": {},
-        "experiments": {},
-    }
-    default_training_k = infer_training_k(Path(args.data_dir))
-
-    for method_name, artifacts in sorted(specs.items()):
-        diagnostics["methods"][method_name] = {
-            benchmark: str(path) for benchmark, path in sorted(artifacts.items())
-        }
-        for benchmark, path in sorted(artifacts.items()):
-            config = BENCHMARKS[benchmark]
-            experiment = str(config["experiment"])
-            if allowed_pairs and (experiment, method_name) not in allowed_pairs:
-                continue
-            rows, metadata = read_prediction_artifact(path)
-            references = load_references(Path(args.data_dir), benchmark)
-            metrics = evaluate_rows(rows, references, metadata, args.threshold, [1, 8, 32])
-            if not metrics["reference_available"]:
-                raise SystemExit(f"Prediction artifact has no references in {SLICE_NAME} slice: {path}")
-            if metrics["min_candidates_per_example"] < 32:
-                raise SystemExit(
-                    f"Prediction artifact has only {metrics['min_candidates_per_example']} candidate(s) "
-                    f"per {SLICE_NAME} example; pass_at_32 requires at least 32: {path}"
-                )
-
-            training_k = training_k_from_metadata(metadata, default_training_k)
-            scores["experiments"].setdefault(experiment, {"results": {}})
-            scores["experiments"][experiment]["results"][method_name] = scored_metrics(metrics, training_k)
-            diagnostics["experiments"].setdefault(experiment, {"results": {}})
-            diagnostics["experiments"][experiment]["results"][method_name] = {
-                **metrics,
-                "artifact": str(path),
-                "benchmark": benchmark,
-            }
-
-    if requested:
-        missing: list[str] = []
-        for experiment, method_names in requested.items():
-            actual = set(scores["experiments"].get(experiment, {}).get("results", {}))
-            for method_name in method_names:
-                if method_name not in actual:
-                    missing.append(f"{experiment}:{method_name}")
-        if missing:
-            raise SystemExit("Held-out test did not score train entries: " + ", ".join(sorted(missing)))
-
-    write_json(Path(args.output), scores)
-    write_json(Path(args.diagnostics_output), diagnostics)
-    print(json.dumps(scores, indent=2))
+    os.replace(tmp, path)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

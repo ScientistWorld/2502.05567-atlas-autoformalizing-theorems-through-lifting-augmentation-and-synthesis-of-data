@@ -2,8 +2,12 @@
 
 ## proofnet_autoformalization
 
-Tests whether a candidate system improves theorem-statement autoformalization on held-out ProofNet examples. The experiment compares generated formal statements against benchmark references and also records the amount of parallel training data used, so improvements are judged together with the data-efficiency constraint.
+Establishes whether a system translates unseen undergraduate-level theorem statements into Lean 4 statements that are both valid (they compile against Mathlib) and faithful (they agree with the benchmark's reference formalization).
+
+pass@1 measures how often a single sample is right. pass@8 and pass@32 measure how often a small or larger budget of samples contains a right one.
+
+This is the main test of the paper's claim: a translator trained on better parallel data should formalize textbook mathematics it has never seen more reliably than the untrained model.
 
 ## minif2f_autoformalization
 
-Tests the same theorem-statement translation target on held-out miniF2F examples. This is an additional reference-backed benchmark for checking whether improvements transfer beyond ProofNet while preserving the same training-data accounting constraint.
+The same question on unseen competition problems, a different style and domain from the textbook theorems. It establishes whether gains transfer beyond one benchmark's distribution rather than fitting it.

@@ -1,11 +1,11 @@
 #!/bin/bash
-# Held-out test-slice evaluator. Scores the same method entries as
-# scoring/scores_train.json and writes scoring/scores_test.json.
-
-set -e
-
+# Hidden test: scores every method directory under predictions/ on the hidden
+# test split and writes scoring/scores_test.json (all methods, all experiments,
+# worst values for anything that cannot be scored). Takes no arguments.
+# Needs the Lean 4 / Mathlib REPL built by scripts/download.sh (data/lean_repl).
+set -uo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-python eval/test/evaluate.py "$@"
+rm -f scoring/scores_test.json scoring/diagnostics_test.json
+export PATH="/home/user/.elan/bin:${PATH}"
+python eval/test/evaluate.py

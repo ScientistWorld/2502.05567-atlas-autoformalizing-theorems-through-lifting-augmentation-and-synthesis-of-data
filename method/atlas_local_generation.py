@@ -8,6 +8,10 @@ filter aligned pairs, and create proof/contraposition augmentations. The
 teacher used here is a deterministic local rule set over lifted concepts so the
 gym is reproducible without paid APIs; every retained Lean statement is still
 checked by the bundled Lean REPL when available.
+
+Not used by the gym's reference run: the reference (method/atlas_pipeline.py)
+trains on the released 117k-pair ATLAS dataset, i.e. the output of the paper's
+full generation loop. This file only illustrates the loop's steps at toy scale.
 """
 
 from __future__ import annotations
@@ -23,7 +27,7 @@ from pathlib import Path
 
 
 WORKSPACE = Path(__file__).resolve().parents[1]
-REPL_DIR = WORKSPACE / "method" / "ATLAS" / "src" / "repl"
+REPL_DIR = WORKSPACE / "data" / "lean_repl"
 
 
 THEOREM_FAMILIES = [

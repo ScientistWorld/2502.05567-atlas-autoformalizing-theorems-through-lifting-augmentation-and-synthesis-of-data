@@ -1,22 +1,22 @@
 # Problem Definition
 
-The benchmark problem is theorem-statement autoformalization for Lean 4. Given a natural-language mathematical theorem statement, a system must output a Lean 4 formal theorem statement that compiles and preserves the mathematical meaning of the original statement.
+The problem is theorem-statement autoformalization for Lean 4. Given a natural-language mathematical theorem statement, a system must output a Lean 4 theorem statement. The output must compile against Mathlib and preserve the meaning of the original.
 
 ## Research Question
 
-Can a system reliably translate undergraduate- and graduate-level natural-language theorem statements into Lean 4 formal statements that are both syntactically valid and semantically faithful?
+How can a small open language model be trained to translate natural-language theorem statements into Lean 4 statements that are both valid and faithful?
 
-The gap is that formal mathematical libraries and high-quality parallel corpora are limited, while raw mathematical text is difficult to filter into statements that can be formalized. A good solution should generalize across mathematical domains and difficulty levels, not only memorize existing formal-library statements.
+The bottleneck is data. Parallel corpora that pair informal theorem statements with formal ones are scarce. Raw mathematical text is also hard to filter into statements that can be formalized at all.
 
 ## Why It Matters
 
-Accurate autoformalization reduces the manual effort required to move ordinary mathematical writing into machine-checkable theorem prover languages. This supports formal verification, theorem-proving datasets, and more reliable computer-assisted mathematics.
+Accurate autoformalization reduces the manual effort of moving ordinary mathematical writing into machine-checkable form. That supports formal verification, theorem-proving datasets, and more reliable computer-assisted mathematics.
 
 ## Success Criteria
 
-A successful solution should:
+A successful system:
 
-- Produce Lean 4 statements that compile under a fixed Mathlib environment.
-- Preserve the semantic content of the source natural-language theorem.
-- Achieve high pass@k on held-out theorem-statement benchmarks such as ProofNet, PutnamBench, and MathQual.
-- Maintain fair comparison conditions across methods, including the same prompts, sampling settings where applicable, validation pipeline, seeds, and benchmark exclusions for methods trained on a test set.
+- produces Lean 4 statements that compile under the fixed Lean/Mathlib environment of `data/lean_repl`;
+- preserves the mathematical content of the source statement, as measured against the benchmark's reference formalization;
+- raises pass@1, pass@8 and pass@32 on held-out ProofNet (undergraduate textbook theorems) and miniF2F (competition problems) statements;
+- does so under the fixed conditions in `scoring/CONSTRAINTS.md`: the same student model and training-data rules, and no use of benchmark answers.

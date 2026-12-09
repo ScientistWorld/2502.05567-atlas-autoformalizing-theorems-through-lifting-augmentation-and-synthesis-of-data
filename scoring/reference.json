@@ -1,324 +1,363 @@
 {
   "experiments": {
     "proofnet_autoformalization": {
-      "description": "ProofNet theorem-statement autoformalization results from Table 2.",
-      "weight": 0.1666666667,
+      "description": "Theorem-statement autoformalization on ProofNet (undergraduate textbook theorems): translate each natural-language statement into a Lean 4 / Mathlib theorem statement; 32 samples per statement. Hidden test: 188 statements (exercise groups disjoint from the 183-statement visible dev split). Paper: Table 2 (main comparison) and Table 4.",
+      "weight": 0.625,
       "primary_metric": "pass_at_1",
       "metrics": {
         "pass_at_1": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
+          "description": "Percentage of hidden statements, averaged, of the probability that one sampled statement is correct (unbiased estimate from the method's 32 samples per statement). A sample is correct when it is a single Lean 4 theorem statement that compiles against Mathlib with its proof replaced by `sorry` and matches the statement's reference formalization (normalised Lean-token n-gram F1 >= 0.5)."
         },
         "pass_at_8": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
+          "description": "Percentage of hidden statements, averaged, of the probability that at least one of 8 sampled statements is correct (unbiased estimate from the method's 32 samples per statement; same correctness test as pass_at_1)."
         },
         "pass_at_32": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "training_parallel_statements_k": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Thousands of parallel theorem-statement training examples used by the method, preserving the paper's data-efficiency constraint."
-        },
-        "mean_reference_token_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Average best-candidate normalized Lean-token F1 against trusted benchmark references."
-        },
-        "format_success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Percentage of generated candidates that look like parseable Lean theorem or lemma statements with a proof placeholder."
+          "description": "Percentage of hidden statements, averaged, of the probability that at least one of 32 sampled statements is correct (unbiased estimate from the method's 32 samples per statement; same correctness test as pass_at_1)."
         }
       },
       "results": {
-        "deepseek_v3": {
+        "atlas_qwen_lora": {
+          "type": "baseline"
+        },
+        "base_qwen": {
+          "type": "baseline"
+        },
+        "_paper_atlas_translator_llama3_1_8b_lora": {
+          "type": "proposed",
+          "pass_at_1": 39.46,
+          "pass_at_8": 67.28,
+          "pass_at_32": 78.71
+        },
+        "_paper_atlas_translator_llama3_1_8b_full_ft": {
+          "type": "proposed",
+          "pass_at_1": 47.98,
+          "pass_at_8": 74.66,
+          "pass_at_32": 86.52
+        },
+        "_paper_herald_translator": {
+          "type": "baseline",
+          "pass_at_1": 31.43,
+          "pass_at_8": 64.85,
+          "pass_at_32": 78.57
+        },
+        "_paper_deepseek_v3": {
           "type": "baseline",
           "pass_at_1": 18.82,
           "pass_at_8": 34.07,
           "pass_at_32": 41.35
         },
-        "llama3_1_initialization": {
+        "_paper_llama3_1_8b_initialization": {
           "type": "baseline",
           "pass_at_1": 23.56,
           "pass_at_8": 42.75,
           "pass_at_32": 51.54
-        },
-        "base_qwen": {
-          "type": "baseline",
-          "training_parallel_statements_k": 0.0
-        },
-        "atlas_qwen_lora": {
-          "type": "baseline",
-          "training_parallel_statements_k": 8.209
-        },
-        "herald_translator": {
-          "type": "baseline",
-          "pass_at_1": 31.43,
-          "pass_at_8": 64.85,
-          "pass_at_32": 78.57,
-          "training_parallel_statements_k": 1160.0
-        },
-        "atlas_translator": {
-          "type": "proposed",
-          "pass_at_1": 39.46,
-          "pass_at_8": 67.28,
-          "pass_at_32": 78.71,
-          "training_parallel_statements_k": 117.0
         }
-      }
+      },
+      "_notes": "Scaled setting: the student is Qwen2.5-1.5B-Instruct (paper: Llama-3.1-8B-Instruct) and correctness is Lean compile + reference-statement similarity (paper: Lean compile + DeepSeek-V3 back-translation + NLI). `_paper_*` entries are the paper's numbers under its own setting and are not comparable in absolute value; they are kept for provenance. atlas_qwen_lora (ATLAS Translator recipe: LoRA, 3 epochs, batch 128, lr 1e-5 cosine on the released 117k ATLAS pairs) and base_qwen (same student, zero-shot) are the gym's reference runs; their scores are in scores_train.json / scores_test.json."
     },
     "minif2f_autoformalization": {
-      "description": "miniF2F theorem-statement autoformalization results from Table 4.",
-      "weight": 0.1,
+      "description": "Theorem-statement autoformalization on miniF2F (competition mathematics), same protocol. Hidden test: the 244 statements of miniF2F's official test split; the 244 official valid statements are the visible dev split. Paper: Table 4.",
+      "weight": 0.375,
       "primary_metric": "pass_at_1",
       "metrics": {
         "pass_at_1": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
+          "description": "Percentage of hidden statements, averaged, of the probability that one sampled statement is correct (unbiased estimate from the method's 32 samples per statement). A sample is correct when it is a single Lean 4 theorem statement that compiles against Mathlib with its proof replaced by `sorry` and matches the statement's reference formalization (normalised Lean-token n-gram F1 >= 0.5)."
         },
         "pass_at_8": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
+          "description": "Percentage of hidden statements, averaged, of the probability that at least one of 8 sampled statements is correct (unbiased estimate from the method's 32 samples per statement; same correctness test as pass_at_1)."
         },
         "pass_at_32": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "training_parallel_statements_k": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Thousands of parallel theorem-statement training examples used by the method, preserving the paper's data-efficiency constraint."
-        },
-        "mean_reference_token_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Average best-candidate normalized Lean-token F1 against trusted benchmark references."
-        },
-        "format_success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Percentage of generated candidates that look like parseable Lean theorem or lemma statements with a proof placeholder."
+          "description": "Percentage of hidden statements, averaged, of the probability that at least one of 32 sampled statements is correct (unbiased estimate from the method's 32 samples per statement; same correctness test as pass_at_1)."
         }
       },
       "results": {
-        "herald_translator": {
-          "type": "baseline",
-          "pass_at_1": 76.02,
-          "pass_at_8": 93.44,
-          "pass_at_32": 95.29,
-          "training_parallel_statements_k": 1160.0
+        "atlas_qwen_lora": {
+          "type": "baseline"
         },
         "base_qwen": {
-          "type": "baseline",
-          "training_parallel_statements_k": 0.0
+          "type": "baseline"
         },
-        "atlas_qwen_lora": {
-          "type": "baseline",
-          "training_parallel_statements_k": 8.209
-        },
-        "atlas_translator": {
+        "_paper_atlas_translator_llama3_1_8b_lora": {
           "type": "proposed",
           "pass_at_1": 66.6,
           "pass_at_8": 88.52,
-          "pass_at_32": 93.24,
-          "training_parallel_statements_k": 117.0
+          "pass_at_32": 93.24
+        },
+        "_paper_atlas_translator_llama3_1_8b_full_ft": {
+          "type": "proposed",
+          "pass_at_1": 69.67,
+          "pass_at_8": 92.42,
+          "pass_at_32": 96.93
+        },
+        "_paper_herald_translator": {
+          "type": "baseline",
+          "pass_at_1": 76.02,
+          "pass_at_8": 93.44,
+          "pass_at_32": 95.29
         }
-      }
+      },
+      "_notes": "Same scaled setting as proofnet_autoformalization."
+    }
+  },
+  "_paper_results_not_scored": {
+    "_about": "Paper results the gym does not score: these benchmarks (PutnamBench, MathQual) are not shipped, and the ablations need the full ATLAS data-generation loop at Llama-3.1-8B scale. Values are the paper's, unchanged. training_parallel_statements_k is the training-set size in thousands of statement pairs (ATLAS 117k, Herald 1.16M); it is no longer a scored metric because a method can only self-report it, and the gym fixes the training data instead.",
+    "training_parallel_statements_k": {
+      "atlas_translator": 117.0,
+      "herald_translator": 1160.0
+    },
+    "table4_full_vs_lora": {
+      "note": "Table 4. '*' = full-parameter fine-tuning. L = Llama-3.1-8B-Instruct, D = DeepSeek-Prover-V1.5-7B-Base, Q = Qwen2.5-Coder-7B-Instruct.",
+      "ATLAS Translator (L)": {
+        "minif2f": [
+          66.6,
+          88.52,
+          93.24
+        ],
+        "proofnet": [
+          39.46,
+          67.28,
+          78.71
+        ],
+        "putnambench": [
+          23.16,
+          55.51,
+          72.93
+        ],
+        "mathqual": [
+          22.75,
+          45.85,
+          58.23
+        ]
+      },
+      "ATLAS Translator* (L)": {
+        "minif2f": [
+          69.67,
+          92.42,
+          96.93
+        ],
+        "proofnet": [
+          47.98,
+          74.66,
+          86.52
+        ],
+        "putnambench": [
+          38.54,
+          73.29,
+          84.98
+        ],
+        "mathqual": [
+          40.22,
+          65.81,
+          75.48
+        ]
+      },
+      "ATLAS Translator (D)": {
+        "minif2f": [
+          67.01,
+          90.98,
+          96.31
+        ],
+        "proofnet": [
+          39.51,
+          69.49,
+          81.62
+        ],
+        "putnambench": [
+          25.64,
+          59.03,
+          75.75
+        ],
+        "mathqual": [
+          24.3,
+          49.59,
+          63.74
+        ]
+      },
+      "ATLAS Translator* (D)": {
+        "minif2f": [
+          77.25,
+          93.65,
+          95.9
+        ],
+        "proofnet": [
+          54.99,
+          80.86,
+          88.95
+        ],
+        "putnambench": [
+          42.49,
+          76.93,
+          87.86
+        ],
+        "mathqual": [
+          38.92,
+          67.31,
+          79.78
+        ]
+      },
+      "ATLAS Translator (Q)": {
+        "minif2f": [
+          66.6,
+          91.8,
+          96.72
+        ],
+        "proofnet": [
+          38.81,
+          71.43,
+          84.1
+        ],
+        "putnambench": [
+          29.29,
+          66.77,
+          82.25
+        ],
+        "mathqual": [
+          28.17,
+          54.19,
+          68.17
+        ]
+      },
+      "ATLAS Translator* (Q)": {
+        "minif2f": [
+          69.88,
+          89.75,
+          92.62
+        ],
+        "proofnet": [
+          50.67,
+          79.51,
+          86.25
+        ],
+        "putnambench": [
+          39.91,
+          76.93,
+          87.56
+        ],
+        "mathqual": [
+          37.63,
+          65.59,
+          76.34
+        ]
+      },
+      "Herald Translator": {
+        "minif2f": [
+          76.02,
+          93.44,
+          95.29
+        ],
+        "proofnet": [
+          31.43,
+          64.85,
+          78.57
+        ],
+        "putnambench": [
+          20.36,
+          52.56,
+          71.35
+        ],
+        "mathqual": [
+          10.92,
+          31.83,
+          45.33
+        ]
+      },
+      "Kimina-Autoformalizer": {
+        "mathqual": [
+          19.01,
+          38.97,
+          50.71
+        ]
+      },
+      "columns": "pass@1, pass@8, pass@32 (%)"
     },
     "putnambench_autoformalization": {
       "description": "PutnamBench theorem-statement autoformalization results from Table 2.",
-      "weight": 0.1666666667,
-      "primary_metric": "pass_at_1",
-      "metrics": {
-        "pass_at_1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
-        },
-        "pass_at_8": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "pass_at_32": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "training_parallel_statements_k": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Thousands of parallel theorem-statement training examples used by the method, preserving the paper's data-efficiency constraint."
-        },
-        "mean_reference_token_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Average best-candidate normalized Lean-token F1 against trusted benchmark references."
-        },
-        "format_success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Percentage of generated candidates that look like parseable Lean theorem or lemma statements with a proof placeholder."
-        }
-      },
       "results": {
         "deepseek_v3": {
-          "type": "baseline",
           "pass_at_1": 11.53,
           "pass_at_8": 27.74,
           "pass_at_32": 37.33
         },
         "llama3_1_initialization": {
-          "type": "baseline",
           "pass_at_1": 19.3,
           "pass_at_8": 45.58,
           "pass_at_32": 62.16
         },
         "herald_translator": {
-          "type": "baseline",
           "pass_at_1": 20.36,
           "pass_at_8": 52.56,
-          "pass_at_32": 71.35,
-          "training_parallel_statements_k": 1160.0
+          "pass_at_32": 71.35
         },
         "atlas_translator": {
-          "type": "proposed",
           "pass_at_1": 23.16,
           "pass_at_8": 55.51,
-          "pass_at_32": 72.93,
-          "training_parallel_statements_k": 117.0
+          "pass_at_32": 72.93
         }
       }
     },
     "mathqual_autoformalization": {
       "description": "MathQual theorem-statement autoformalization results from Table 2.",
-      "weight": 0.1666666666,
-      "primary_metric": "pass_at_1",
-      "metrics": {
-        "pass_at_1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
-        },
-        "pass_at_8": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "pass_at_32": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "training_parallel_statements_k": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Thousands of parallel theorem-statement training examples used by the method, preserving the paper's data-efficiency constraint."
-        },
-        "uses_human_expert_feedback": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Indicator for whether the method relies on human-expert feedback beyond the automatic pipeline."
-        },
-        "mean_reference_token_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Average best-candidate normalized Lean-token F1 against trusted benchmark references."
-        },
-        "format_success_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Percentage of generated candidates that look like parseable Lean theorem or lemma statements with a proof placeholder."
-        }
-      },
       "results": {
         "deepseek_v3": {
-          "type": "baseline",
           "pass_at_1": 4.9,
           "pass_at_8": 13.42,
           "pass_at_32": 17.29
         },
         "llama3_1_initialization": {
-          "type": "baseline",
           "pass_at_1": 6.97,
           "pass_at_8": 15.61,
           "pass_at_32": 22.02
         },
         "herald_translator": {
-          "type": "baseline",
           "pass_at_1": 10.92,
           "pass_at_8": 31.83,
-          "pass_at_32": 45.33,
-          "training_parallel_statements_k": 1160.0
+          "pass_at_32": 45.33
         },
         "kimina_autoformalizer": {
-          "type": "baseline",
           "pass_at_1": 19.01,
           "pass_at_8": 38.97,
           "pass_at_32": 50.71,
           "uses_human_expert_feedback": 1.0
         },
         "atlas_translator": {
-          "type": "proposed",
           "pass_at_1": 22.75,
           "pass_at_8": 45.85,
           "pass_at_32": 58.23,
-          "training_parallel_statements_k": 117.0,
           "uses_human_expert_feedback": 0.0
         }
       }
     },
     "proofnet_component_ablation": {
       "description": "ProofNet ablation results for the ATLAS data-generation components from Table 3.",
-      "weight": 0.1333333333,
-      "primary_metric": "pass_at_1",
-      "metrics": {
-        "pass_at_1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
-        },
-        "pass_at_8": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "pass_at_32": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        }
-      },
       "results": {
         "atlas_without_synthetic": {
-          "type": "proposed",
           "pass_at_1": 24.1,
           "pass_at_8": 51.86,
           "pass_at_32": 67.06
         },
         "atlas_without_proof_augmentation": {
-          "type": "proposed",
           "pass_at_1": 37.41,
           "pass_at_8": 64.85,
           "pass_at_32": 76.39
         },
         "atlas_without_contraposition_augmentation": {
-          "type": "proposed",
           "pass_at_1": 39.03,
           "pass_at_8": 66.09,
           "pass_at_32": 77.79
         },
         "atlas_translator": {
-          "type": "proposed",
           "pass_at_1": 39.46,
           "pass_at_8": 67.28,
           "pass_at_32": 78.71
@@ -327,46 +366,23 @@
     },
     "putnambench_component_ablation": {
       "description": "PutnamBench ablation results for the ATLAS data-generation components from Table 3.",
-      "weight": 0.1333333333,
-      "primary_metric": "pass_at_1",
-      "metrics": {
-        "pass_at_1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
-        },
-        "pass_at_8": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "pass_at_32": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        }
-      },
       "results": {
         "atlas_without_synthetic": {
-          "type": "proposed",
           "pass_at_1": 15.99,
           "pass_at_8": 42.46,
           "pass_at_32": 58.15
         },
         "atlas_without_proof_augmentation": {
-          "type": "proposed",
           "pass_at_1": 22.88,
           "pass_at_8": 53.23,
           "pass_at_32": 70.71
         },
         "atlas_without_contraposition_augmentation": {
-          "type": "proposed",
           "pass_at_1": 22.7,
           "pass_at_8": 52.56,
           "pass_at_32": 69.56
         },
         "atlas_translator": {
-          "type": "proposed",
           "pass_at_1": 23.16,
           "pass_at_8": 55.51,
           "pass_at_32": 72.93
@@ -375,46 +391,23 @@
     },
     "mathqual_component_ablation": {
       "description": "MathQual ablation results for the ATLAS data-generation components from Table 3.",
-      "weight": 0.1333333334,
-      "primary_metric": "pass_at_1",
-      "metrics": {
-        "pass_at_1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of examples where the first generated formal statement clears the normalized Lean-token match threshold."
-        },
-        "pass_at_8": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Percentage of examples where at least one of the first eight generated formal statements clears the normalized Lean-token match threshold."
-        },
-        "pass_at_32": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Percentage of examples where at least one of the first thirty-two generated formal statements clears the normalized Lean-token match threshold."
-        }
-      },
       "results": {
         "atlas_without_synthetic": {
-          "type": "proposed",
           "pass_at_1": 11.79,
           "pass_at_8": 29.76,
           "pass_at_32": 40.82
         },
         "atlas_without_proof_augmentation": {
-          "type": "proposed",
           "pass_at_1": 22.97,
           "pass_at_8": 44.69,
           "pass_at_32": 56.13
         },
         "atlas_without_contraposition_augmentation": {
-          "type": "proposed",
           "pass_at_1": 22.97,
           "pass_at_8": 44.95,
           "pass_at_32": 57.2
         },
         "atlas_translator": {
-          "type": "proposed",
           "pass_at_1": 22.75,
           "pass_at_8": 45.85,
           "pass_at_32": 58.23

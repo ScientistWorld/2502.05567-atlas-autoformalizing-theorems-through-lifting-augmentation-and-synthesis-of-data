@@ -1,63 +1,68 @@
 # Evaluation
 
-How success is measured. This is a method-agnostic evaluation protocol for theorem-statement autoformalization systems targeting Lean 4.
+How success is measured. This protocol is method-agnostic: it reads only the candidate Lean 4 statements a system writes, never the system's code or any number it reports.
 
-## Metrics
+## The paper's evaluation
 
-- **pass@k:** Percentage of natural-language theorem statements for which at least one of `k` sampled candidate Lean 4 statements passes the validation pipeline. The paper reports `k = 1, 8, 32`; higher is better.
-- **Compilation success:** A candidate must compile in Lean 4 with Mathlib available. Compilation is necessary but not sufficient for success.
-- **Semantic agreement:** A compiling candidate is back-translated into natural language and compared with the original statement by an NLI-style mathematical equivalence check. The candidate is counted as successful only if it passes both compilation and semantic agreement.
-- **Statistical significance:** The paper runs five evaluations with seeds 42, 43, 44, 45, and 46, reports mean pass@k, and uses a two-sided t-test with `p < 0.05` for significance claims.
+- **pass@k** (k = 1, 8, 32): the percentage of benchmark statements for which at least one of k sampled Lean 4 statements passes validation.
+- **Validation:** a candidate must compile in Lean 4 with `import Mathlib`. It is then back-translated into natural language by DeepSeek-V3 and checked for equivalence with the original by an NLI judge. Compilation is necessary but not sufficient.
+- **Seeds:** five evaluation runs (seeds 42–46); reported numbers are means, and significance claims use a two-sided t-test with p < 0.05.
 
-## Baselines and Targets
+Paper results (Table 2; miniF2F and full-parameter fine-tuning from Table 4):
 
-Primary benchmark targets from the paper's Table 2:
-
-| Dataset | Model | pass@1 | pass@8 | pass@32 |
+| Dataset | System | pass@1 | pass@8 | pass@32 |
 | --- | --- | ---: | ---: | ---: |
 | ProofNet | DeepSeek-V3 | 18.82 | 34.07 | 41.35 |
-| ProofNet | Llama3.1-Initialization | 23.56 | 42.75 | 51.54 |
+| ProofNet | Llama3.1-8B initialization | 23.56 | 42.75 | 51.54 |
 | ProofNet | Herald Translator | 31.43 | 64.85 | 78.57 |
-| ProofNet | Paper target | 39.46 | 67.28 | 78.71 |
-| PutnamBench | DeepSeek-V3 | 11.53 | 27.74 | 37.33 |
-| PutnamBench | Llama3.1-Initialization | 19.30 | 45.58 | 62.16 |
-| PutnamBench | Herald Translator | 20.36 | 52.56 | 71.35 |
-| PutnamBench | Paper target | 23.16 | 55.51 | 72.93 |
-| MathQual | DeepSeek-V3 | 4.90 | 13.42 | 17.29 |
-| MathQual | Llama3.1-Initialization | 6.97 | 15.61 | 22.02 |
-| MathQual | Herald Translator | 10.92 | 31.83 | 45.33 |
-| MathQual | Kimina-Autoformalizer | 19.01 | 38.97 | 50.71 |
-| MathQual | Paper target | 22.75 | 45.85 | 58.23 |
+| ProofNet | ATLAS Translator (LoRA, Llama3.1-8B) | 39.46 | 67.28 | 78.71 |
+| ProofNet | ATLAS Translator (full fine-tune, Llama3.1-8B) | 47.98 | 74.66 | 86.52 |
+| miniF2F | Herald Translator | 76.02 | 93.44 | 95.29 |
+| miniF2F | ATLAS Translator (LoRA, Llama3.1-8B) | 66.60 | 88.52 | 93.24 |
+| miniF2F | ATLAS Translator (full fine-tune, Llama3.1-8B) | 69.67 | 92.42 | 96.93 |
+| PutnamBench | ATLAS Translator (LoRA) | 23.16 | 55.51 | 72.93 |
+| MathQual | ATLAS Translator (LoRA) | 22.75 | 45.85 | 58.23 |
 
-The paper target is the reported ATLAS Translator result. Kimina-Autoformalizer is not evaluated on ProofNet or PutnamBench because those datasets were used during its training.
+The gym does not ship PutnamBench or MathQual. Its absolute numbers are not comparable to the paper's: the student, the validation and the test statements all differ (see below).
 
-Constraint and fairness targets:
+## The gym's evaluation
 
-- Compare under the same benchmark splits and validation pipeline.
-- Report all three pass@k values, not only pass@1.
-- Track data-efficiency or external-supervision constraints where relevant, such as number of parallel training statements and whether human Lean expert feedback is used.
-- Treat validation as approximate: the paper's human audit of ProofNet validation-passed examples found false positives for all evaluated systems, so comparisons should rely on identical validation conditions.
+Two scored experiments: ProofNet and miniF2F theorem-statement autoformalization.
 
-## Evaluation Protocol
+| Benchmark | Visible dev split ("train" slice) | Hidden test split |
+| --- | --- | --- |
+| ProofNet | 183 statements with reference formalizations, `data/benchmarks/proofnet_dev.jsonl` | 188 statements; inputs only, `data/benchmarks/proofnet_test_inputs.jsonl`. Exercise groups are disjoint from dev. |
+| miniF2F | 244 statements of the official *valid* split, `data/benchmarks/minif2f_dev.jsonl` | 244 statements of the official *test* split; inputs only, `data/benchmarks/minif2f_test_inputs.jsonl` |
 
-Use the three evaluation datasets from the paper:
+**What a system submits.** For each slice and benchmark, a system writes `predictions/<method>/<benchmark>_<dev|test>.json`, a list of rows:
 
-- **ProofNet:** Undergraduate-level mathematical statements; the paper uses the version sourced from DeepSeek.
-- **PutnamBench:** Competition-style mathematical statements.
-- **MathQual:** 465 graduate-level natural-language statements collected from qualification examinations at multiple universities and categorized by Mathematics Subject Classification.
+```json
+[{"id": "<statement id>", "candidates": ["theorem tm_name ... := by sorry", "... 32 strings in total ..."]}]
+```
 
-For each benchmark statement:
+Only the first 32 candidates of a row count. A missing row, file or candidate counts as incorrect, and so does a malformed file. If an id appears twice, the first row counts.
 
-1. Generate candidate Lean 4 theorem statements from the natural-language input using the method being evaluated.
-2. Compile each candidate in the fixed Lean 4 and Mathlib environment.
-3. For compiling candidates, produce a natural-language back-translation using the fixed back-translation model/prompt.
-4. Compare the original statement and back-translation with the fixed NLI-style semantic equivalence check.
-5. Count the example as solved for pass@k if any of the first `k` candidates passes both compilation and semantic agreement.
+**When a candidate is correct.** All three conditions must hold:
 
-Run the evaluation five times with seeds 42 through 46 and report mean pass@1, pass@8, and pass@32. Exclude or clearly mark benchmark/model combinations where the model was trained on that benchmark. For fair reproduction, keep decoding settings, prompt format, theorem naming conventions, Lean imports, and validation models consistent across compared systems.
+1. **Well-formed.** It is a single Lean 4 `theorem` (or `lemma`) statement, optionally preceded by `open ...` lines. The statement may not contain commands, tactics, attributes, `by`, `sorry`, notation or definitions. The evaluator rebuilds the Lean command from the statement itself.
+2. **Faithful.** It agrees with the statement's reference formalization: Lean-token n-gram F1 (n = 1..4, averaged) of at least 0.5. Tokens are normalized first: ASCII and Unicode operators, `Nat`/`ℕ` spellings, and hypothesis names `h…` are unified. This is the gym's fixed, model-free stand-in for the paper's back-translation and NLI step.
+3. **Valid Lean.** It compiles, with the proof replaced by `sorry`, under `import Mathlib`. The Lean REPL is pinned at `data/lean_repl` (Lean v4.19.0-rc2 with its Mathlib). Elaboration is bounded by Lean's own deterministic heartbeat limit, so the result does not depend on machine speed.
 
-## Local Gym Proxy
+**Metrics.** Per benchmark, `pass_at_1`, `pass_at_8` and `pass_at_32` (in %, higher is better). Each is the unbiased estimator of Chen et al. (2021) computed from the 32 samples, 1 − C(32−c, k)/C(32, k) with c correct samples, averaged over all statements of the split. The order of the 32 candidates does not matter. Every metric is recomputed from the raw candidate strings.
 
-The packaged evaluator is artifact-based and method-agnostic: it reads generated Lean-style theorem statements from `predictions/<method>/<benchmark>.json` and writes `scoring/scores.json` without importing solution code. The scored local benchmarks are ProofNet and miniF2F, because both packaged benchmark slices include trusted reference formal statements.
+**Weights.** ProofNet carries 0.625 and miniF2F 0.375. The paper's main in-domain benchmark is ProofNet; miniF2F appears only in its additional results. Within an experiment the coefficients are pass@1 1.0, pass@8 0.5 and pass@32 0.25. pass@1 is the paper's headline number, and larger k is increasingly forgiving.
 
-Because the paper's full validation stack depends on external back-translation and NLI models, the local gym uses a lightweight proxy: a candidate must have theorem-like Lean structure and at least `0.65` normalized Lean-token F1 against the held-out reference statement to count as passing. This proxy is not a replacement for Lean/NLI validation in a full reproduction; it is the fixed, reusable scoring rule for this benchmark environment.
+**Failure.** A system that produces no scorable output gets 0 on every metric of every experiment. If Lean is unavailable, every method gets 0 and the evaluator exits non-zero.
+
+**Commands.**
+
+- `bash scripts/evaluate_train.sh` scores every method directory under `predictions/` on the dev split and writes `scoring/scores_train.json`.
+- `bash scripts/evaluate_test.sh` does the same on the hidden test and writes `scoring/scores_test.json`. Its references exist only on the evaluation side.
+
+Both also write aggregate diagnostics: rows submitted, parse rate, rate above the similarity threshold, and correct rate.
+
+**Known limits of the measurement.**
+
+- The similarity condition is a proxy. A candidate close to the reference in tokens but wrong in one symbol (e.g. `<` for `≤`) can still pass, and a correct formalization written in a very different style can fail.
+- The paper's own audit found false positives under its NLI validation as well.
+- Comparisons are meaningful only under this identical, fixed validation.
