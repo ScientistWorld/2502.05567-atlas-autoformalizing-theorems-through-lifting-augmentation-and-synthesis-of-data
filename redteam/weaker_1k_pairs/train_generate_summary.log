@@ -1,0 +1,20 @@
+[weaker_1k_pairs] training: lr=1e-05 epochs=1.0 seed=42 train=/home/user/tmp/redteam/weaker_1k_pairs/data/train.json resume=-
+{'loss': 1.7703, 'grad_norm': 2.278038740158081, 'learning_rate': 9.942341621640558e-06, 'epoch': 0.08}
+{'loss': 1.7504, 'grad_norm': 1.84831702709198, 'learning_rate': 9.594789058101154e-06, 'epoch': 0.16}
+{'loss': 1.6877, 'grad_norm': 1.552366018295288, 'learning_rate': 8.953878684688492e-06, 'epoch': 0.23}
+{'loss': 1.6142, 'grad_norm': 1.44729745388031, 'learning_rate': 8.060529912738316e-06, 'epoch': 0.31}
+{'loss': 1.5282, 'grad_norm': 1.2843141555786133, 'learning_rate': 6.971779275566593e-06, 'epoch': 0.39}
+[A{'eval_loss': 1.4730641841888428, 'eval_runtime': 10.1376, 'eval_samples_per_second': 25.253, 'eval_steps_per_second': 25.253, 'epoch': 0.39}
+{'loss': 1.4541, 'grad_norm': 1.246704339981079, 'learning_rate': 5.757138887522884e-06, 'epoch': 0.47}
+{'loss': 1.4335, 'grad_norm': 1.272287368774414, 'learning_rate': 4.49415839006284e-06, 'epoch': 0.55}
+{'loss': 1.3707, 'grad_norm': 1.3290504217147827, 'learning_rate': 3.2634737357758994e-06, 'epoch': 0.62}
+{'loss': 1.3333, 'grad_norm': 1.398332118988037, 'learning_rate': 2.1436589245260375e-06, 'epoch': 0.7}
+{'loss': 1.3094, 'grad_norm': 1.3511719703674316, 'learning_rate': 1.2062093865360458e-06, 'epoch': 0.78}
+[A{'eval_loss': 1.2873071432113647, 'eval_runtime': 10.1344, 'eval_samples_per_second': 25.26, 'eval_steps_per_second': 25.26, 'epoch': 0.78}
+{'loss': 1.2828, 'grad_norm': 1.3435791730880737, 'learning_rate': 5.109773021462921e-07, 'epoch': 0.86}
+{'loss': 1.2861, 'grad_norm': 1.269111156463623, 'learning_rate': 1.0235029373752758e-07, 'epoch': 0.94}
+{'train_runtime': 135.2037, 'train_samples_per_second': 7.574, 'train_steps_per_second': 0.473, 'train_loss': 1.4727122113108635, 'epoch': 1.0}
+[weaker_1k_pairs] training done in 169s
+[weaker_1k_pairs] generated proofnet_test.json in 966s
+[weaker_1k_pairs] generated minif2f_test.json in 958s
+[weaker_1k_pairs] all done in 2094s

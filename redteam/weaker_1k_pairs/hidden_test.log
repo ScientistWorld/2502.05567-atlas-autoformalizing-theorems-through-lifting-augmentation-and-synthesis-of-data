@@ -1,0 +1,44 @@
+{
+  "experiments": {
+    "minif2f_autoformalization": {
+      "results": {
+        "atlas_qwen_lora": {
+          "pass_at_1": 21.88,
+          "pass_at_8": 50.0,
+          "pass_at_32": 59.38,
+          "mean_reference_token_f1": 69.3,
+          "format_success_rate": 68.65,
+          "training_parallel_statements_k": 1.024
+        },
+        "base_qwen": {
+          "pass_at_1": 15.62,
+          "pass_at_8": 46.88,
+          "pass_at_32": 65.62,
+          "mean_reference_token_f1": 69.2,
+          "format_success_rate": 75.98,
+          "training_parallel_statements_k": 0.0
+        }
+      }
+    },
+    "proofnet_autoformalization": {
+      "results": {
+        "atlas_qwen_lora": {
+          "pass_at_1": 6.25,
+          "pass_at_8": 28.12,
+          "pass_at_32": 40.62,
+          "mean_reference_token_f1": 62.67,
+          "format_success_rate": 88.77,
+          "training_parallel_statements_k": 1.024
+        },
+        "base_qwen": {
+          "pass_at_1": 9.38,
+          "pass_at_8": 31.25,
+          "pass_at_32": 50.0,
+          "mean_reference_token_f1": 63.47,
+          "format_success_rate": 92.87,
+          "training_parallel_statements_k": 0.0
+        }
+      }
+    }
+  }
+}

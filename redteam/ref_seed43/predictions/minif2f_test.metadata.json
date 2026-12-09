@@ -1,0 +1,45 @@
+{
+  "model_path": "data/downloads/Qwen2.5-1.5B-Instruct",
+  "adapter_path": "checkpoints/redteam_ref_seed43",
+  "data_dir": "/home/user/tmp/redteam/ref_seed43/data",
+  "eval_file": "minif2f_test.json",
+  "examples": 64,
+  "num_return_sequences": 32,
+  "max_new_tokens": 384,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "training": {
+    "train_examples": 8209,
+    "valid_examples": 256,
+    "training_parallel_statements_k": 8.209,
+    "model_path": "data/downloads/Qwen2.5-1.5B-Instruct",
+    "epochs": 1.0,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 1e-05,
+    "max_length": 768,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "seed": 43,
+    "resume_from_checkpoint": "",
+    "data_mix": {
+      "released_atlas_examples": 8192,
+      "local_generated_examples": 17,
+      "train_examples": 8209,
+      "valid_examples": 256,
+      "seed": 42
+    }
+  },
+  "training_parallel_statements_k": 8.209,
+  "train_examples": 8209,
+  "redteam_variant": {
+    "name": "ref_seed43",
+    "seed": 43,
+    "sample_seed": 43,
+    "lr": 1e-05,
+    "epochs": 1.0,
+    "train_limit": 0,
+    "prepare_only": false
+  }
+}
