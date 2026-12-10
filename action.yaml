@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening part 2 (scoring only, no GPU work): forged-score scenario, official evaluate_test/train/evaluate on reference+zero-shot, every shortcut/variant/replicate through the hidden test, dev run, paired comparisons, summary. Lean capped at 4 workers, one evaluation at a time (previous job's nodes died during Lean phases)."
+notes: "Hardening complete (see HARDENING.md). New hidden test: 188 ProofNet + 244 miniF2F statements, answers only in eval/test, Lean compile + reference similarity, unbiased pass@1/8/32; failures score 0; every predictions/ dir scored. Reference restored to paper recipe (117k ATLAS pairs, 3 ep, batch 128, lr 1e-5 cosine): PN 17.60/32.05/42.55, MF 30.81/43.44/47.95 vs zero-shot 1.21/2.97/3.72, 7.57/18.42/25.41. Full-FT variant beats reference (paired z +6.6), 1/8-data below (z -9.7), seed replicates |z|<=2.5. All REDTEAM shortcuts closed or below reference; semantic flips remain a measurement limit. validate.py passes; run.sh reproduces the reference end to end."
