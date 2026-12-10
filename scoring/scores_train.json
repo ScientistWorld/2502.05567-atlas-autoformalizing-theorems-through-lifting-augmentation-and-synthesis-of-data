@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "proofnet_autoformalization": {
+      "results": {
+        "atlas_qwen_lora": {
+          "pass_at_1": 12.48,
+          "pass_at_8": 25.63,
+          "pass_at_32": 31.15
+        },
+        "base_qwen": {
+          "pass_at_1": 0.07,
+          "pass_at_8": 0.52,
+          "pass_at_32": 1.64
+        }
+      }
+    },
+    "minif2f_autoformalization": {
+      "results": {
+        "atlas_qwen_lora": {
+          "pass_at_1": 28.04,
+          "pass_at_8": 40.08,
+          "pass_at_32": 43.44
+        },
+        "base_qwen": {
+          "pass_at_1": 7.98,
+          "pass_at_8": 18.62,
+          "pass_at_32": 24.59
+        }
+      }
+    }
+  }
+}

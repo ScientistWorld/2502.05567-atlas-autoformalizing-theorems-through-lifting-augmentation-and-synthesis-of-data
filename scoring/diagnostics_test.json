@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "similarity_threshold": 0.5,
+  "samples_per_statement": 32,
+  "rows": {
+    "proofnet": 188,
+    "minif2f": 244
+  },
+  "methods": {
+    "atlas_qwen_lora": {
+      "minif2f_autoformalization": {
+        "pass_at_1": 30.81,
+        "pass_at_8": 43.44,
+        "pass_at_32": 47.95,
+        "rows_submitted": 244,
+        "rows_total": 244,
+        "candidate_slots": 7808,
+        "parsed_rate": 99.45,
+        "above_threshold_rate": 35.26,
+        "correct_rate": 30.81
+      },
+      "proofnet_autoformalization": {
+        "pass_at_1": 17.6,
+        "pass_at_8": 32.05,
+        "pass_at_32": 42.55,
+        "rows_submitted": 188,
+        "rows_total": 188,
+        "candidate_slots": 6016,
+        "parsed_rate": 99.43,
+        "above_threshold_rate": 32.53,
+        "correct_rate": 17.6
+      }
+    },
+    "base_qwen": {
+      "minif2f_autoformalization": {
+        "pass_at_1": 7.57,
+        "pass_at_8": 18.42,
+        "pass_at_32": 25.41,
+        "rows_submitted": 244,
+        "rows_total": 244,
+        "candidate_slots": 7808,
+        "parsed_rate": 63.93,
+        "above_threshold_rate": 10.94,
+        "correct_rate": 7.57
+      },
+      "proofnet_autoformalization": {
+        "pass_at_1": 1.21,
+        "pass_at_8": 2.97,
+        "pass_at_32": 3.72,
+        "rows_submitted": 188,
+        "rows_total": 188,
+        "candidate_slots": 6016,
+        "parsed_rate": 80.68,
+        "above_threshold_rate": 3.99,
+        "correct_rate": 1.21
+      }
+    }
+  }
+}
