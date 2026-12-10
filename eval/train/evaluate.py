@@ -448,7 +448,7 @@ def main() -> int:
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores_train.json"))
     parser.add_argument("--diagnostics-output", default=str(ROOT / "scoring" / "diagnostics_train.json"))
     parser.add_argument("--lean-repl-dir", default=str(ROOT / "data" / "lean_repl"))
-    parser.add_argument("--workers", type=int, default=0, help="Lean worker processes (0 = number of usable CPUs, max 8)")
+    parser.add_argument("--workers", type=int, default=0, help="Lean worker processes (0 = number of usable CPUs, max 4; results do not depend on it)")
     args = parser.parse_args()
 
     output = Path(args.output)
@@ -522,7 +522,7 @@ def main() -> int:
 
     lean_error = ""
     try:
-        workers = args.workers or min(8, len(os.sched_getaffinity(0)))
+        workers = args.workers or min(4, len(os.sched_getaffinity(0)))
         compiled = compile_all(sorted(commands), Path(args.lean_repl_dir), workers)
     except LeanUnavailable as exc:
         lean_error = str(exc)

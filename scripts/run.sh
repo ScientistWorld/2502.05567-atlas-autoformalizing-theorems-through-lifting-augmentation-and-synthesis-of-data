@@ -1,6 +1,6 @@
 #!/bin/bash
-# Hardening job (see hardening/run_job.sh): reference + baseline + variants, then
-# every shortcut through the hidden test.
+# Hardening, part 2: all GPU work of hardening/run_job.sh is done (reference, zero-shot,
+# variants, replicates); score everything through the hidden test (CPU + Lean only).
 set -u
 cd /home/user
-bash hardening/run_job.sh
+bash hardening/score_all.sh
