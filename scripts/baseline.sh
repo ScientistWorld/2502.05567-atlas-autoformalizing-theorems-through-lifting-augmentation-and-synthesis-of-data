@@ -7,6 +7,7 @@ set -e
 cd /home/user
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 DEVICE="${ATLAS_DEVICE:-cuda:0}"
+if [ "${ATLAS_FRESH:-0}" = "1" ]; then rm -rf predictions/base_qwen; fi
 
 python method/atlas_pipeline.py generate --output-dir predictions/base_qwen --device "$DEVICE"
 bash scripts/evaluate_train.sh

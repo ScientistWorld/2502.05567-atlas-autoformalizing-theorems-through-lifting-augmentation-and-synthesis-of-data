@@ -52,3 +52,10 @@
 - Final quality check confirmed method/problem separation, download URL validity, train/test evaluator independence, and scoring coefficients/weights.
 - Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all pass without rerunning training or inference.
 - Kept the milestone at `core_claim_plus`.
+
+### [2026-12-10 03:10] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`):
+  - **Test.** New hidden test: 188 ProofNet + 244 miniF2F statements; answers only in `eval/test/`; correctness = Lean compile + reference similarity; unbiased pass@1/8/32 from 32 samples. Every shortcut from `REDTEAM.md` is closed or scores below the reference, except single-symbol semantic flips (a measurement limit).
+  - **Reference.** Restored to the paper's final re-training recipe: the full 117k ATLAS release, 3 epochs, batch 128, lr 1e-5 cosine. Hidden-test pass@1/8/32: ProofNet 17.60 / 32.05 / 42.55 and miniF2F 30.81 / 43.44 / 47.95. Zero-shot: 1.21 / 2.97 / 3.72 and 7.57 / 18.42 / 25.41.
+  - **Variants.** Full-parameter fine-tuning beats LoRA (paper Table 4 direction): paired combined z = +6.6. A 1/8-data run scores lower: z = −9.7. Seed replicates: |z| ≤ 2.5.
+  - **Milestone.** Kept at `core_claim_plus`: the ATLAS data-generation loop itself is not re-run, and the paper's NLI validation is not reproduced.

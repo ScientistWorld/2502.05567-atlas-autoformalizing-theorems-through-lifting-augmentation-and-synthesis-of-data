@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded.** This file describes the gym before the hardening iteration (2026-12-09/10). The evaluator, splits, metrics and reference run described here were replaced; see `HARDENING.md` for the current gym and `REDTEAM.md` for the audit that motivated the change.
+
 ## Initial Assessment
 
 The workspace entered this final verification at `core_claim_plus`. The claimed milestone is justified: the repaired reproduction has scored 32-candidate artifacts for ProofNet and miniF2F, the method output improves over the local baseline in the train/test diagnostics, and `python validate.py --compare` passes.

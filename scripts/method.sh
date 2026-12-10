@@ -10,6 +10,9 @@ set -e
 cd /home/user
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 DEVICE="${ATLAS_DEVICE:-cuda:0}"
+# ATLAS_FRESH=1 retrains and resamples from scratch; otherwise finished steps are kept
+# (training and sampling both resume from their own partial outputs).
+if [ "${ATLAS_FRESH:-0}" = "1" ]; then rm -rf checkpoints/atlas_qwen_lora predictions/atlas_qwen_lora; fi
 
 python method/atlas_pipeline.py train --output-dir checkpoints/atlas_qwen_lora --device "$DEVICE"
 python method/atlas_pipeline.py generate --adapter-path checkpoints/atlas_qwen_lora \

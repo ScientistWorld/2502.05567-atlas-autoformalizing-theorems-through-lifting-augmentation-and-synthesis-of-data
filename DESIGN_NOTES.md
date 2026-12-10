@@ -1,5 +1,7 @@
 # Train/Test Evaluation Design Notes
 
+> **Superseded.** This file describes the gym before the hardening iteration (2026-12-09/10). The evaluator, splits, metrics and reference run described here were replaced; see `HARDENING.md` for the current gym and `REDTEAM.md` for the audit that motivated the change.
+
 ## Checks and Changes
 
 - Checked `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`; both point to their own slice evaluator and write `scores_train.json` / `scores_test.json` through the Python defaults.
